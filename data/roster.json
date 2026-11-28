@@ -2086,23 +2086,24 @@
       "age_category": "juvenil"
     },
     {
-      "team_id": "23622",
-      "team": "C.D.F. Canet 'B'",
+      "team_id": "14352",
+      "team": "C.F. At. Bº La Luz - Xirivella 'A'",
       "player_id": "901397314",
       "official_name": "NACHER SANCHIS, RUBEN",
       "competition_id": "905431880",
-      "group_id": "905431881",
+      "group_id": "905431882",
       "season_id": "22",
-      "competition_label": "Primera FFCV Juvenil · Grup - 1",
+      "competition_label": "Primera FFCV Juvenil · Grup - 2",
       "team_age_category": "juvenil",
-      "source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=23622",
+      "source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=14352",
       "id": "p-8f5b0309-8c77-4269-a3bc-644f1c3228e1",
       "name": "Ruben Nacher Sanchis",
       "federation": "valencia",
       "collaborator": "Carlos Baena",
       "match_duration": 90,
-      "active": false,
-      "age_category": "juvenil"
+      "active": true,
+      "age_category": "juvenil",
+      "identity_revision": 24
     },
     {
       "team_id": "28403",
