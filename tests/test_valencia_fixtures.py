@@ -28,6 +28,11 @@ class API:
 
 
 class ValenciaFixturesTests(unittest.TestCase):
+    def test_successful_read_clears_the_previous_pause_error(self):
+        feed=copy.deepcopy(F);feed['federations'][0]['fixtures_errors']=[{'error':'pausa antigua'}]
+        result=refresh(feed,R,R,API(),today=date(2026,11,26),clock=lambda:AT)
+        self.assertEqual(result['federations'][0]['fixtures_status'],'ok')
+        self.assertEqual(result['federations'][0]['fixtures_errors'],[])
     def test_live_hours_and_real_match_date_replace_old_values_without_touching_stats(self):
         api=API();original=copy.deepcopy(F)
         result=refresh(F,R,R,api,today=date(2026,11,26),clock=lambda:AT)

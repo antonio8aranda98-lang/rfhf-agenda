@@ -11,3 +11,9 @@ Los partidos conservan `schedule_provider`, `schedule_upstream_checked_at` y `sc
 El respaldo guarda fechas, horas y campos, conserva resultados/participaciones ya confirmados e identifica el mismo partido por equipo/rival/jornada/grupo. No permite dar por resuelto el acceso a actas o estadísticas de la FCF. Si también falla el respaldo, se conserva el último dato y se marca sin confirmar. No ocultar ese estado para satisfacer una promesa de cero errores externos.
 
 Fuente: [Calendaris FCF](https://calendaris.cat/fcf/). No añade servicios contratados ni utiliza credenciales de otros proyectos.
+
+## Alta de Ignacio Lautaro Barzola
+
+Su identidad se comprobó directamente en la plantilla y en el acta oficial pública del 28/11/2026: jugador53887090, equipo34032, grupo58161931. La evidencia exacta está en `data/reviewed-fcf-identities.json`; no contiene asignaciones ni inicia altas. El registro propietario sigue siendo quien autoriza el alta y el colaborador.
+
+Solo ante403 y coincidencia exacta de nombre/equipo/temporada se acepta esa evidencia revisada, durante30d, y aun así se exige leer un calendario válido. Se conserva el enlace y la fecha de revisión. Esto permite el primer calendario de la alta solicitada sin inventar ceros estadísticos ni afirmar que se han descargado actas nuevas. Las demás identidades siguen su verificación habitual.

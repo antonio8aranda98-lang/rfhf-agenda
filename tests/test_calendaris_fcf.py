@@ -64,5 +64,13 @@ class CalendarisTests(unittest.TestCase):
         self.assertEqual(result['matches'][0]['time'],'18:00')
         self.assertEqual(result['matches'][0]['schedule_status'],'unconfirmed')
         self.assertEqual(result['federations'][0]['fixtures_groups_checked'],0)
+    def test_old_historical_disagreement_does_not_block_upcoming_fixtures(self):
+        m=parse_calendar(ICS,P,S,UP,AT)[0]
+        historical={**m,'id':'old','round':1,'date':'2026-09-20','time':'18:00','schedule_upstream_checked_at':AT.isoformat(),'player_ids':['p']}
+        copy_old={**historical,'time':'16:00','schedule_upstream_checked_at':UP['last_updated']}
+        f={'season':'2026-2027','players':[P],'matches':[historical],'federations':[{'id':'catalunya'}]};r={'season':'2026-2027','players':[P]}
+        result=refresh_region(f,r,r,'catalunya',client=object(),reader=lambda *a:[m,copy_old],clock=lambda:AT.isoformat(),today=date(2026,11,30))
+        self.assertEqual(result['federations'][0]['fixtures_groups_checked'],1)
+        self.assertEqual(next(x for x in result['matches'] if x['id']=='old')['time'],'18:00')
 
 if __name__=='__main__':unittest.main()

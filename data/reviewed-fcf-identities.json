@@ -1,0 +1,22 @@
+{
+  "season": "2026-2027",
+  "identities": [
+    {
+      "name": "Ignacio Lautaro Barzola",
+      "official_name": "BARZOLA, IGNACIO LAUTARO",
+      "player_id": "53887090",
+      "team_id": "34032",
+      "club_id": "4028",
+      "group_id": "58161931",
+      "team": "MOLLERUSSA C.F.J. \"A\"",
+      "competition_label": "PREFERENT JUVENILS · GRUP 3",
+      "team_age_category": "juvenil",
+      "sources": [
+        "https://www.fcf.cat/ca/clubs/mollerussa-cfj/categories/mollerussa-cfj-a-pj",
+        "https://www.fcf.cat/ca/clubs/mollerussa-cfj/categories/mollerussa-cfj-a-1j"
+      ],
+      "reviewed_on": "2026-11-30",
+      "evidence": "https://www.fcf.cat/ca/partit/2026-2027/preferent-juvenils/grup-3/jornada-11/molletense-ud-a-pj-vs-mollerussa-cfj-a-pj"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import os
 import re
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
+from urllib.error import HTTPError
 
 from bs4 import BeautifulSoup
 from sync import ROOT, Client, FEDERATIONS, ADAPTERS, initial_data, normalized, now, apply_roster
@@ -101,7 +102,7 @@ def resolve_player(request, roster, client=None):
     u = official_url(request.get('source'), fid)
     client = client or Client(FEDERATIONS[fid][2])
     try:
-        if fid != 'murcia':
+        if fid not in ('murcia','catalunya'):
             client.get(FEDERATIONS[fid][2])
     except Exception:
         pass
@@ -153,34 +154,43 @@ def resolve_player(request, roster, client=None):
                 x=other[0];registered=str(x['codequipo']);other_category=team_category(x['nombre_competicion'])
                 result['additional_teams']=[{'team_id':registered,'team':x['nombre_equipo'],'competition_id':str(x['codigo_competicion']),'group_id':str(x['codgrupo']),'season_id':str(pdata['codigo_temporada']),'competition_label':x['nombre_competicion']+' · '+x['nombre_grupo'],'team_age_category':other_category,'match_duration':verify_category(request.get('age_category'),other_category),'team_source':'https://www.rffm.es/fichaequipo/'+registered,'role':'additional'}]
     elif fid == 'catalunya':
-        data = initial_data(client.get(u.geturl()))
-        member_name = unique_name([p['NOMBRE'] for p in data.get('players', [])], name)
-        team_slug = u.path.rsplit('/', 1)[1]
-        sides = [(m, side) for m in data.get('matches', []) for side in ('CASA', 'FUERA') if m.get('SLUG_' + side) == team_slug]
-        team_ids = {str(m['CODEQUIPO_' + side]) for m, side in sides}
-        groups = {str(m['CODGRUPO']) for m, _ in sides}
-        if len(team_ids) != 1 or len(groups) != 1:
-            raise ValueError('No se puede verificar un calendario y grupo únicos del equipo')
-        m, side = sides[0]
-        # Team roster uses given-name order; match reports use surname order.
-        # Verify the player's report identity before activating the record.
-        from federation_acts import flight_players
-        report_members = {}
-        slug = lambda s: re.sub(r'[^a-z0-9]+', '-', normalized(s).lower()).strip('-')
-        for game, _ in sides:
-            if str(game.get('CERRADA')) != '1':
-                continue
-            report = f"https://www.fcf.cat/ca/partit/{roster['season']}/{slug(game['NOMBRE_COMPETICION'])}/{slug(game['GRUPO'])}/jornada-{game['JORNADA']}/{game['SLUG_CASA']}-vs-{game['SLUG_FUERA']}"
-            report_members, _ = flight_players(client.get(report))
-            candidates = [p for p in report_members.values() if name_key(p['nombre']) == name_key(member_name)]
-            if len(candidates) == 1:
-                target = candidates[0]
-                break
+        try:
+            data = initial_data(client.get(u.geturl()))
+        except HTTPError as error:
+            if error.code!=403:raise
+            from fcf_reviewed_identity import reviewed
+            result=reviewed(request,roster['season'])
+            if not result:raise
+            duration=verify_category(request.get('age_category'),result['team_age_category'])
+            client._fcf_primary_unavailable=True
         else:
-            raise ValueError('Plantilla localizada; falta una identidad individual verificable en las actas. Alta pendiente.')
-        result = {'team_id': next(iter(team_ids)), 'club_id': str(data['info']['CODCLUB']), 'group_id': next(iter(groups)),
-                  'player_id': str(target['id']), 'team': m['NOMBRE_' + side], 'source': u.geturl(),
-                  'official_name': target['nombre'], 'competition_label': m['NOMBRE_COMPETICION'] + ' · ' + m['GRUPO']}
+            member_name = unique_name([p['NOMBRE'] for p in data.get('players', [])], name)
+            team_slug = u.path.rsplit('/', 1)[1]
+            sides = [(m, side) for m in data.get('matches', []) for side in ('CASA', 'FUERA') if m.get('SLUG_' + side) == team_slug]
+            team_ids = {str(m['CODEQUIPO_' + side]) for m, side in sides}
+            groups = {str(m['CODGRUPO']) for m, _ in sides}
+            if len(team_ids) != 1 or len(groups) != 1:
+                raise ValueError('No se puede verificar un calendario y grupo únicos del equipo')
+            m, side = sides[0]
+            # Team roster uses given-name order; match reports use surname order.
+            # Verify the player's report identity before activating the record.
+            from federation_acts import flight_players
+            report_members = {}
+            slug = lambda s: re.sub(r'[^a-z0-9]+', '-', normalized(s).lower()).strip('-')
+            for game, _ in sides:
+                if str(game.get('CERRADA')) != '1':
+                    continue
+                report = f"https://www.fcf.cat/ca/partit/{roster['season']}/{slug(game['NOMBRE_COMPETICION'])}/{slug(game['GRUPO'])}/jornada-{game['JORNADA']}/{game['SLUG_CASA']}-vs-{game['SLUG_FUERA']}"
+                report_members, _ = flight_players(client.get(report))
+                candidates = [p for p in report_members.values() if name_key(p['nombre']) == name_key(member_name)]
+                if len(candidates) == 1:
+                    target = candidates[0]
+                    break
+            else:
+                raise ValueError('Plantilla localizada; falta una identidad individual verificable en las actas. Alta pendiente.')
+            result = {'team_id': next(iter(team_ids)), 'club_id': str(data['info']['CODCLUB']), 'group_id': next(iter(groups)),
+                      'player_id': str(target['id']), 'team': m['NOMBRE_' + side], 'source': u.geturl(),
+                      'official_name': target['nombre'], 'competition_label': m['NOMBRE_COMPETICION'] + ' · ' + m['GRUPO']}
     elif fid == 'murcia':
         team_id = q.get('Codigo_Equipo', [''])[0]
         if not team_id.isdigit():

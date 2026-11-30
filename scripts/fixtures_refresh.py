@@ -99,6 +99,11 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             if not matches:raise ValueError('Calendario vacío; se conserva el anterior')
             for m in matches:
                 if fid=='murcia' or m.get('schedule_provider'):m['id']=known.get(event(m),m['id'])
+            # A game moved beyond the window must replace its old weekend entry too.
+            scoped=[m for m in matches if start<=(m.get('date') or '')<=end or
+                    start<=(games.get(m['id'],{}).get('date') or '')<=end]
+            if any(not m.get('date') for m in scoped):raise ValueError('No se confirma la fecha del partido')
+            for m in scoped:
                 old=games.get(m['id'])
                 if old and m.get('schedule_provider'):
                     old_stamp=old.get('schedule_upstream_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
@@ -106,10 +111,6 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                     except (ValueError,TypeError):older=False
                     conflict=any(old.get(k)!=m.get(k) for k in ('date','time')) or normalized(old.get('venue'))!=normalized(m.get('venue'))
                     if older and conflict:raise ValueError('El respaldo es anterior al dato guardado y difiere; se conserva el más reciente')
-            # A game moved beyond the window must replace its old weekend entry too.
-            scoped=[m for m in matches if start<=(m.get('date') or '')<=end or
-                    start<=(games.get(m['id'],{}).get('date') or '')<=end]
-            if any(not m.get('date') for m in scoped):raise ValueError('No se confirma la fecha del partido')
             seen={m['id'] for m in matches}
             for old in games.values():
                 if old['federation']==fid and start<=(old.get('date') or '')<=end and old['id'] not in seen and any(

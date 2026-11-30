@@ -58,7 +58,7 @@ def refresh(feed, roster, desired, api, today=None, clock=now):
     groups=scopes_for(roster,desired,feed)
     games={m['id']:copy.deepcopy(m) for m in feed['matches']}
     players={p['id']:p for p in result['players']}
-    failed=[];success=0;changed=0;yielded=False
+    failed=[];errors=[];success=0;changed=0;yielded=False
     for key,scopes in groups.items():
         try:
             rounds=api.get('filtros/jornadas_fetch.php',cod_grupo=key[2]).get('jornadas',[])
@@ -97,10 +97,10 @@ def refresh(feed, roster, desired, api, today=None, clock=now):
         except IntakeYield:
             yielded=True;break
         except Exception as error:
-            failed.append(key[2]);print('::warning::FFCV horarios '+key[2]+': '+str(error)[:160],flush=True)
+            failed.append(key[2]);errors.append({'group':key[2],'error':str(error)[:140]});print('::warning::FFCV horarios '+key[2]+': '+str(error)[:160],flush=True)
     meta=next(f for f in result['federations'] if f['id']=='valencia')
     meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if success==len(groups) and groups else 'partial' if success else 'error',
-                fixtures_failed_groups=failed,fixtures_groups_checked=success,fixtures_groups_total=len(groups))
+                fixtures_failed_groups=failed,fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     if yielded:meta['fixtures_status']='partial'

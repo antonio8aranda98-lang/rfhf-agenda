@@ -321,6 +321,18 @@ def madrid(client, player):
 
 
 def catalunya(client, player):
+    if player.get('_calendar_only') and player.get('reviewed_identity'):
+        from calendaris_fcf import calendar
+        # The identity was reviewed in an official public act. This calendar
+        # contains no current act data and must not generate zero statistics.
+        matches=calendar(client,player)
+        return {'matches':matches,'stats':new_stats(),'logo':None,'calendar_complete':False,
+                'stats_note':'Identidad comprobada en acta oficial. Calendario de respaldo de Calendaris.cat; actas y estadísticas pendientes de lectura directa de la FCF.',
+                'source_warning':True}
+    return _catalunya_team(client,player)
+
+
+def _catalunya_team(client, player):
     data = initial_data(client.get(player['source']))
     wanted = normalized(player['name'])
     if not any(normalized(p.get('NOMBRE')) == wanted for p in data.get('players', [])):
