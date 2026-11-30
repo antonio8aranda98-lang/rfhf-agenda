@@ -1,0 +1,70 @@
+{
+  "season": "2026-2027",
+  "reviewed_at": "2026-11-30",
+  "provider": "https://calendaris.cat/fcf/",
+  "teams": {
+    "44581": {
+      "id": 940643,
+      "team": "UNIO F. BASE JABAC I TERRASSA A",
+      "group_id": "58161945",
+      "competition": "JUVENIL PRIMERA DIVISIÓ",
+      "group": "GRUP 8"
+    },
+    "33091": {
+      "id": 940233,
+      "team": "RIUDEBITLLES, C.E. \"A\"",
+      "group_id": "58161921",
+      "competition": "QUARTA CATALANA",
+      "group": "GRUP 28"
+    },
+    "28484298": {
+      "id": 940548,
+      "team": "AQUA HOTEL FUTBOL CLUB \"B\"",
+      "group_id": "58161940",
+      "competition": "JUVENIL PRIMERA DIVISIÓ",
+      "group": "GRUP 3"
+    },
+    "33960": {
+      "id": 940486,
+      "team": "SAN MAURO, U.D. \"A\"",
+      "group_id": "58161931",
+      "competition": "PREFERENT JUVENILS",
+      "group": "GRUP 3"
+    },
+    "34028": {
+      "id": 940584,
+      "team": "CERDANYOLA VALLES, F.C.  \"B\"",
+      "group_id": "58161942",
+      "competition": "JUVENIL PRIMERA DIVISIÓ",
+      "group": "GRUP 5"
+    },
+    "40788987": {
+      "id": 940617,
+      "team": "ESCOLA DE FUTBOL STOITCHKOV-RACING SARRIA  \"A\"",
+      "group_id": "58161944",
+      "competition": "JUVENIL PRIMERA DIVISIÓ",
+      "group": "GRUP 7"
+    },
+    "25685008": {
+      "id": 940476,
+      "team": "GIMNASTIC TARRAGONA, C. \"C\"",
+      "group_id": "58161931",
+      "competition": "PREFERENT JUVENILS",
+      "group": "GRUP 3"
+    },
+    "54319905": {
+      "id": 941725,
+      "team": "MANRESA, C.E. \"A\"",
+      "group_id": "58268583",
+      "competition": "PREFERENT CADET S16",
+      "group": "GRUP 3"
+    },
+    "34788204": {
+      "id": 940431,
+      "team": "FUNDACIÓ P. F.BASE REUS \"A\"",
+      "group_id": "58161927",
+      "competition": "LLIGA NACIONAL JUVENIL",
+      "group": "GRUP 7"
+    }
+  }
+}

@@ -41,7 +41,18 @@ def read_calendar(client,p):
     if p['federation']=='murcia':
         url='https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'+urlencode(dict(cod_primaria='1000120',codtemporada=p['season_id'],codcompeticion=p['competition_id'],codgrupo=p['group_id'],CodJornada='1',CDetalle='1'))
         return parse_murcia_calendar(client.get(url),p,url)
-    # FCF's public interface works in ordinary Chrome; do not retry or solve a challenge.
+    # One official attempt per run; no fingerprint, proxy or credential retries.
+    from calendaris_fcf import calendar as backup_calendar
+    if getattr(client,'_fcf_primary_unavailable',False):return backup_calendar(client,p)
+    try:return _fcf_calendar(client,p)
+    except IntakeYield:raise
+    except Exception as error:
+        client._fcf_primary_unavailable=True
+        client._fcf_primary_error=str(error)[:140]
+        return backup_calendar(client,p)
+
+
+def _fcf_calendar(client,p):
     from official_sources import browser_page
     if p['source'] not in client.cache:client.cache[p['source']]=browser_page(p['source'])
     data=sync.initial_data(client.cache[p['source']])
@@ -75,7 +86,7 @@ def targets(roster,desired,feed,fid):
 def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,clock=now,today=None):
     today=today or datetime.now(sync.MADRID).date();start=(today-timedelta(days=2)).isoformat();end=(today+timedelta(days=14)).isoformat()
     result=copy.deepcopy(feed);groups=targets(roster,desired,feed,fid);client=client or Client(FEDERATIONS[fid][2])
-    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];errors=[];success=0
+    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];errors=[];success=0;backups=[]
     # Oldest unchecked teams first, including after a time-budget checkpoint.
     checked={p['id']:p.get('fixtures_checked_at') or '' for p in feed['players']}
     ordered=sorted(groups.values(),key=lambda owners:min(checked.get(p['id'],'') for p in owners))
@@ -87,7 +98,14 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             matches=reader(client,p)
             if not matches:raise ValueError('Calendario vacío; se conserva el anterior')
             for m in matches:
-                if fid=='murcia':m['id']=known.get(event(m),m['id'])
+                if fid=='murcia' or m.get('schedule_provider'):m['id']=known.get(event(m),m['id'])
+                old=games.get(m['id'])
+                if old and m.get('schedule_provider'):
+                    old_stamp=old.get('schedule_upstream_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
+                    try:older=datetime.fromisoformat(m['schedule_upstream_checked_at'])<datetime.fromisoformat(old_stamp)
+                    except (ValueError,TypeError):older=False
+                    conflict=any(old.get(k)!=m.get(k) for k in ('date','time')) or normalized(old.get('venue'))!=normalized(m.get('venue'))
+                    if older and conflict:raise ValueError('El respaldo es anterior al dato guardado y difiere; se conserva el más reciente')
             # A game moved beyond the window must replace its old weekend entry too.
             scoped=[m for m in matches if start<=(m.get('date') or '')<=end or
                     start<=(games.get(m['id'],{}).get('date') or '')<=end]
@@ -98,6 +116,8 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                         o['id'] in old.get('player_ids',[]) and str(o.get('group_id'))==str(old.get('group_id')) for o in owners):
                     old['schedule_status']='unconfirmed'
             stamp=clock()
+            if matches[0].get('schedule_provider'):
+                backups.append({'team':p['team'],'provider':matches[0]['schedule_provider'],'upstream_checked_at':matches[0]['schedule_upstream_checked_at']})
             for m in scoped:
                 m['player_ids']=[o['id'] for o in owners]
                 if m['id'] in fresh:m['player_ids']=sorted(set(m['player_ids']+fresh[m['id']]['player_ids']))
@@ -126,9 +146,13 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             m[side+'_player_ids']=sorted({p['id'] for p in all_scopes if str(p['team_id'])==str(m.get(side+'_team_id')) or (normalized(p['team'])==normalized(m[side]) and str(p.get('group_id'))==str(m.get('group_id')))})
         m['player_ids']=sorted(set(m['player_ids']+m['home_player_ids']+m['away_player_ids']))
         m['is_internal_matchup']=bool(m['home_player_ids'] and m['away_player_ids'])
+        if old and m.get('schedule_provider') and old.get('status')=='finished':
+            for key in ('status','score_home','score_away'):m[key]=old.get(key)
         games[m['id']]=merge_fixture(old,m,clock())
     meta=next(f for f in result['federations'] if f['id']==fid)
-    meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if success==len(groups) and groups else 'partial' if success else 'error',fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors)
+    meta.update(fixtures_checked_at=clock(),fixtures_status=('backup' if backups else 'ok') if success==len(groups) and groups else 'partial' if success else 'error',fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors,fixtures_backup_groups=backups)
+    if fid=='catalunya':
+        meta['fixtures_primary_error']=getattr(client,'_fcf_primary_error',None)
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))
