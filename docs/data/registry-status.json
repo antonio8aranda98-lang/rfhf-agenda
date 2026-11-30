@@ -1,22 +1,16 @@
 {
   "schema_version": 1,
   "resolver_version": 11,
-  "revision": 27,
-  "checked_at": "2026-11-30T09:09:49+00:00",
+  "revision": 28,
+  "checked_at": "2026-11-30T11:29:14+00:00",
   "players": [
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
-      "checked_at": "2026-11-30T09:09:28+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
-    },
-    {
-      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
-      "state": "pending",
-      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
-      "checked_at": "2026-11-30T09:09:49+00:00",
-      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
+      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
+      "state": "verified",
+      "checked_at": "2026-11-30T11:29:14+00:00",
+      "control_fingerprint": "eb4d652f5188c5c587f6cfdcbc25c97f70c4d1f4e8a42f606c7ee966f8b49811",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-11-30T11:34:16+00:00"
     },
     {
       "id": "jorge-martin-andres",
@@ -349,6 +343,13 @@
       "state": "verified"
     },
     {
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "state": "pending",
+      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
+      "checked_at": "2026-11-30T09:09:28+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
+    },
+    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -394,6 +395,13 @@
     {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
       "state": "verified"
+    },
+    {
+      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
+      "state": "pending",
+      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
+      "checked_at": "2026-11-30T09:09:49+00:00",
+      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
     },
     {
       "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
@@ -671,5 +679,7 @@
     }
   ],
   "intake_mode": "processed",
-  "intake_ids": []
+  "intake_ids": [
+    "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90"
+  ]
 }

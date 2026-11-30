@@ -2873,7 +2873,29 @@
       "collaborator": "JOSEJA",
       "match_duration": 90,
       "active": true
+    },
+    {
+      "team_id": "34032",
+      "player_id": "53887090",
+      "club_id": "4028",
+      "group_id": "58161931",
+      "team": "MOLLERUSSA C.F.J. \"A\"",
+      "official_name": "BARZOLA, IGNACIO LAUTARO",
+      "competition_label": "PREFERENT JUVENILS · GRUP 3",
+      "team_age_category": "juvenil",
+      "source": "https://www.fcf.cat/ca/clubs/mollerussa-cfj/categories/mollerussa-cfj-a-pj",
+      "reviewed_identity": {
+        "reviewed_on": "2026-11-30",
+        "source": "https://www.fcf.cat/ca/partit/2026-2027/preferent-juvenils/grup-3/jornada-11/molletense-ud-a-pj-vs-mollerussa-cfj-a-pj",
+        "method": "official_public_browser_review"
+      },
+      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
+      "name": "Ignacio Lautaro Barzola",
+      "federation": "catalunya",
+      "collaborator": "Miquel Mayor",
+      "match_duration": 90,
+      "active": true
     }
   ],
-  "registry_revision": 27
+  "registry_revision": 28
 }
