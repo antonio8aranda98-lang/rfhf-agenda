@@ -2,15 +2,21 @@
   "schema_version": 1,
   "resolver_version": 11,
   "revision": 28,
-  "checked_at": "2026-11-30T11:29:14+00:00",
+  "checked_at": "2026-11-30T21:23:40+00:00",
   "players": [
     {
-      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
-      "state": "verified",
-      "checked_at": "2026-11-30T11:29:14+00:00",
-      "control_fingerprint": "eb4d652f5188c5c587f6cfdcbc25c97f70c4d1f4e8a42f606c7ee966f8b49811",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-11-30T11:34:16+00:00"
+      "id": "p-c263c5a6-b2b8-446a-b380-55d530629551",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-11-30T21:23:40+00:00",
+      "control_fingerprint": "4d63e78cbacccc007bfb80e7c8537587c81b962dbe88bc04347a06d66830753c"
+    },
+    {
+      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
+      "state": "pending",
+      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
+      "checked_at": "2026-11-30T21:23:40+00:00",
+      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
     },
     {
       "id": "jorge-martin-andres",
@@ -87,13 +93,6 @@
     {
       "id": "p-a53947ba-45d7-4e5a-962f-26696e074f29",
       "state": "verified"
-    },
-    {
-      "id": "p-c263c5a6-b2b8-446a-b380-55d530629551",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-11-30T00:26:55+00:00",
-      "control_fingerprint": "4d63e78cbacccc007bfb80e7c8537587c81b962dbe88bc04347a06d66830753c"
     },
     {
       "id": "p-01ac3a21-0ef4-4ec6-a54d-f7e88384342c",
@@ -386,13 +385,6 @@
       "state": "verified"
     },
     {
-      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
-      "state": "pending",
-      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
-      "checked_at": "2026-11-29T18:53:45+00:00",
-      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
-    },
-    {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
       "state": "verified"
     },
@@ -676,10 +668,16 @@
       "control_fingerprint": "2c3a2f2b26dcca618afa40ee54168159a5d18784e12f0fd17d799fcd953f6d38",
       "priority_calendar": false,
       "calendar_attempted_at": "2026-11-25T14:49:19+00:00"
+    },
+    {
+      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
+      "state": "verified",
+      "checked_at": "2026-11-30T11:29:14+00:00",
+      "control_fingerprint": "eb4d652f5188c5c587f6cfdcbc25c97f70c4d1f4e8a42f606c7ee966f8b49811",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-11-30T11:34:16+00:00"
     }
   ],
-  "intake_mode": "processed",
-  "intake_ids": [
-    "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90"
-  ]
+  "intake_mode": "backfill",
+  "intake_ids": []
 }
