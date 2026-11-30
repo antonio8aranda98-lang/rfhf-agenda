@@ -7,6 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from calendaris_fcf import parse_calendar,reviewed_scope
 from fixtures_refresh import refresh_region,read_calendar
+from sync import apply_roster
 
 P={'id':'p','federation':'catalunya','team_id':'44581','group_id':'58161945','team':'UNIO F. BASE JABAC I TERRASSA A','source':'https://www.fcf.cat/ca/clubs/u/categories/u-a-1j','season':'2026-2027','competition_id':None}
 S={'id':940643,'team':P['team'],'competition':'JUVENIL PRIMERA DIVISIÓ','group':'GRUP 8'}
@@ -64,6 +65,22 @@ class CalendarisTests(unittest.TestCase):
         self.assertEqual(result['matches'][0]['time'],'18:00')
         self.assertEqual(result['matches'][0]['schedule_status'],'unconfirmed')
         self.assertEqual(result['federations'][0]['fixtures_groups_checked'],0)
+    def test_official_and_backup_ids_merge_without_erasing_verified_results(self):
+        primary={**parse_calendar(ICS,P,S,UP,AT)[0],'id':'catalunya-official','schedule_provider':None,'schedule_upstream_checked_at':None,'updated_at':AT.isoformat(),'status':'finished','score_home':2,'score_away':0,'player_ids':['p'],'participation':{'p':{'minutes':90}}}
+        backup={**parse_calendar(ICS,P,S,UP,AT)[0],'player_ids':['other'],'updated_at':'2026-12-01T12:00:00+00:00'}
+        other={**P,'id':'other','team':'SURIA, C.E. A','team_id':'2'}
+        feed={'players':[P,other],'matches':[primary,backup]}
+        result=apply_roster(feed,{'players':[P,other]})
+        self.assertEqual(len(result['matches']),1)
+        m=result['matches'][0];self.assertEqual(m['id'],'catalunya-official')
+        self.assertEqual(m['score_home'],2);self.assertEqual(m['participation']['p']['minutes'],90)
+        self.assertEqual(set(m['player_ids']),{'p','other'});self.assertTrue(m['is_internal_matchup'])
+    def test_newer_calendar_without_results_cannot_remove_an_older_closed_act(self):
+        primary={**parse_calendar(ICS,P,S,UP,AT)[0],'id':'catalunya-official','schedule_provider':None,'schedule_upstream_checked_at':None,'updated_at':UP['last_updated'],'status':'finished','score_home':2,'score_away':0,'player_ids':['p'],'participation':{'p':{'minutes':90}}}
+        backup={**parse_calendar(ICS,P,S,{**UP,'last_updated':AT.isoformat()},AT)[0],'player_ids':['p'],'updated_at':AT.isoformat()}
+        result=apply_roster({'players':[P],'matches':[primary,backup]},{'players':[P]})
+        self.assertEqual(result['matches'][0]['status'],'finished')
+        self.assertEqual(result['matches'][0]['participation']['p']['minutes'],90)
     def test_old_historical_disagreement_does_not_block_upcoming_fixtures(self):
         m=parse_calendar(ICS,P,S,UP,AT)[0]
         historical={**m,'id':'old','round':1,'date':'2026-09-20','time':'18:00','schedule_upstream_checked_at':AT.isoformat(),'player_ids':['p']}

@@ -176,6 +176,7 @@ def main(watch=False):
                     meta=next(f for f in feed['federations'] if f['id']==fid);meta.update(fixtures_status='error',fixtures_checked_at=now(),fixtures_errors=[{'error':str(e)[:140]}])
             else:feed=refresh_region(feed,roster,desired,fid)
             atomic_json(path,feed)
+        atomic_json(path,sync.apply_roster(feed,roster))
     finally:sync.REQUEST_GUARD=previous
 
 

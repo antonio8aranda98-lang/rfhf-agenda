@@ -17,3 +17,5 @@ Fuente: [Calendaris FCF](https://calendaris.cat/fcf/). No añade servicios contr
 Su identidad se comprobó directamente en la plantilla y en el acta oficial pública del 28/11/2026: jugador53887090, equipo34032, grupo58161931. La evidencia exacta está en `data/reviewed-fcf-identities.json`; no contiene asignaciones ni inicia altas. El registro propietario sigue siendo quien autoriza el alta y el colaborador.
 
 Solo ante403 y coincidencia exacta de nombre/equipo/temporada se acepta esa evidencia revisada, durante30d, y aun así se exige leer un calendario válido. Se conserva el enlace y la fecha de revisión. Esto permite el primer calendario de la alta solicitada sin inventar ceros estadísticos ni afirmar que se han descargado actas nuevas. Las demás identidades siguen su verificación habitual.
+
+Las representaciones oficial e ICS de un mismo partido FCF se agrupan por grupo, jornada, local y visitante. Para elegir la versión se usa la sincronización del origen, no la descarga reciente de una copia. Un calendario sin resultados no elimina un acta finalizada; se conservan participaciones y ambos jugadores de la cartera.

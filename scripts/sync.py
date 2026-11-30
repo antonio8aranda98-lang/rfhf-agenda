@@ -720,16 +720,21 @@ def apply_roster(feed, roster):
             continue
         if m.get('besoccer_match_id'):
             key = (m['federation'], 'besoccer', m['besoccer_match_id'])
-        elif m['federation'] == 'murcia':
+        elif m['federation'] == 'murcia' or (m['federation']=='catalunya' and m.get('group_id') and m.get('round') is not None):
             config = next((p for p in configs if p['id'] in m['player_ids']), {})
-            key = ('murcia', m.get('group_id') or config.get('group_id'), m.get('round'), normalized(m['home']), normalized(m['away']))
+            key = (m['federation'], m.get('group_id') or config.get('group_id'), m.get('round'), normalized(m['home']), normalized(m['away']))
         else:
             key = (m['federation'], m['id'])
         if key in merged:
             old = merged[key]
             # Prefer the latest fixture details when one player's refresh failed.
-            older, newer = (old, m) if (m.get('updated_at') or '') >= (old.get('updated_at') or '') else (m, old)
+            def schedule_age(game):
+                if game['federation']=='catalunya':return game.get('schedule_upstream_checked_at') or game.get('schedule_checked_at') or game.get('updated_at') or ''
+                return game.get('updated_at') or ''
+            older, newer = (old, m) if schedule_age(m) >= schedule_age(old) else (m, old)
             preferred = next((x for x in (newer,older) if x.get('provider') != 'besoccer'), newer)
+            if newer.get('schedule_provider') and older.get('status')=='finished' and newer.get('score_home') is None:
+                preferred=older  # Calendar-only feeds cannot erase a verified result.
             combined = copy.deepcopy(preferred)
             combined['player_ids'] = sorted(set(old['player_ids'] + m['player_ids']))
             if (older.get('status'), older.get('score_home'), older.get('score_away')) == (newer.get('status'), newer.get('score_home'), newer.get('score_away')):
