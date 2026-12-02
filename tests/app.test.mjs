@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { weekend, madridToday, filterMatches, calendarICS, overlaps, matchups, applyPublicRegistry, displayStat, escapeHTML, safeURL } from '../docs/model.mjs';
+import { weekend, madridToday, filterMatches, calendarICS, overlaps, matchups, applyPublicRegistry, displayStat, escapeHTML, safeURL, clubLogoURL } from '../docs/model.mjs';
+
+test('legacy RFFM crests use the federation image host without redirecting other images or unsafe URLs',()=>{
+  assert.equal(clubLogoURL('https://www.rffm.es/pnfg/pimg/Clubes/escudo.png'),'https://appweb.rffm.es/pnfg/pimg/Clubes/escudo.png');
+  for(const url of ['https://files.fcf.cat/escudos/club.png','https://www.ffrm.es/pnfg/club.png','https://www.rffm.es/actual/image.png'])assert.equal(clubLogoURL(url),url);
+  for(const url of [null,'','javascript:alert(1)','https://www.rffm.es/'])assert.equal(clubLogoURL(url),null);
+});
 
 test('the weekend contains Saturday and Sunday only, including while browsing on Sunday',()=>{
   for(const day of ['2026-11-17','2026-11-20','2026-11-21','2026-11-22'])assert.deepEqual(weekend(day),['2026-11-21','2026-11-22']);

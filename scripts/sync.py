@@ -706,6 +706,8 @@ def sync(browser=False, registry_changes=False, intake=False, watch_intake=False
 
 def apply_roster(feed, roster):
     """Remove inactive players even from stale/shared fixtures and detect both sides."""
+    from club_logos import restore_logos
+    restore_logos(feed)
     configs = [p for p in roster['players'] if p.get('active', True)]
     active = {p['id'] for p in configs}
     feed['players'] = [p for p in feed['players'] if p['id'] in active]

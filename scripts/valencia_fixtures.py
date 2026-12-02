@@ -44,6 +44,8 @@ def merge_fixture(previous, fresh, checked_at):
     if previous and (previous.get('competition_id')!=fresh['competition_id'] or previous.get('group_id')!=fresh['group_id'] or previous.get('season')!=fresh['season']):
         raise ValueError('El identificador del partido corresponde a otra competición o temporada')
     result=copy.deepcopy(fresh)
+    from club_logos import retain_logos
+    retain_logos(previous,result)
     for pid in fresh['player_ids']:
         retain_participation(result,previous,pid)
     if previous and previous.get('participation_attempted_at'):

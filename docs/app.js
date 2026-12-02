@@ -1,4 +1,4 @@
-import { madridToday, shiftDate, weekend, filterMatches, overlaps, matchups, applyPublicRegistry, displayStat, statEvidence, escapeHTML as e, safeURL, calendarICS } from './model.mjs';
+import { madridToday, shiftDate, weekend, filterMatches, overlaps, matchups, applyPublicRegistry, displayStat, statEvidence, escapeHTML as e, safeURL, clubLogoURL, calendarICS } from './model.mjs';
 const $ = s => document.querySelector(s);
 let data, rawData, registryData, settings, region = 'madrid', collaborator = '', view = 'agenda', offset = 0, query = '', planOnly = false, sort = 'name';
 let planned = new Set();
@@ -11,7 +11,7 @@ const dateText = (iso, opts = {}) => new Intl.DateTimeFormat('es-ES', { timeZone
 const timestamp = iso => iso ? new Intl.DateTimeFormat('es-ES', { timeZone:'Europe/Madrid', day:'2-digit', month:'2-digit', ...(iso.length>10?{hour:'2-digit',minute:'2-digit'}:{}) }).format(new Date(iso)) : 'sin actualización';
 function urlLink(url, text, cls = '') { const href = safeURL(url); return href ? `<a class="${cls}" href="${e(href)}" target="_blank" rel="noopener noreferrer">${text}</a>` : `<span>${text}</span>`; }
 function initials(name) { return name.split(/\s+/).filter(Boolean).slice(0,2).map(s=>s[0]).join(''); }
-function logo(src, name) { const url = safeURL(src); return url ? `<img class="club-logo" src="${e(url)}" alt="Escudo de ${e(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<span class="logo-fallback" aria-hidden="true">${e(initials(name))}</span>`; }
+function logo(src, name) { const url = clubLogoURL(src); return url ? `<img class="club-logo" src="${e(url)}" alt="Escudo de ${e(name)}" loading="lazy" referrerpolicy="no-referrer">` : `<span class="logo-fallback" aria-hidden="true">${e(initials(name))}</span>`; }
 function maps(m) {
   if (m.latitude && m.longitude && Number.isFinite(Number(m.latitude)) && Number.isFinite(Number(m.longitude))) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.latitude + ',' + m.longitude)}`;
   return m.venue ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([m.venue,m.locality,m.address].filter(Boolean).join(', '))}` : '';

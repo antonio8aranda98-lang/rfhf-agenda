@@ -58,6 +58,13 @@ export function matchups(matches, players, dates) {
   });
 }
 export function escapeHTML(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+export function clubLogoURL(value) {
+  const safe=safeURL(value);if(!safe)return null;
+  const url=new URL(safe);
+  if(url.pathname==='/')return null;
+  if(url.hostname==='www.rffm.es'&&url.pathname.startsWith('/pnfg/')){url.protocol='https:';url.hostname='appweb.rffm.es';return url.href;}
+  return safe;
+}
 export function safeURL(url) { try { const u = new URL(url); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } }
 export function icsEscape(s) { return String(s ?? '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
 export function calendarICS(matches, now = new Date()) {
