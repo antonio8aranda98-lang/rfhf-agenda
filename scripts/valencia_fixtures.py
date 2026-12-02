@@ -54,15 +54,18 @@ def merge_fixture(previous, fresh, checked_at):
     return result
 
 
-def refresh(feed, roster, desired, api, today=None, clock=now):
+def refresh(feed, roster, desired, api=None, today=None, clock=now):
     today=today or datetime.now(MADRID).date()
     result=copy.deepcopy(feed)
     groups=scopes_for(roster,desired,feed)
     games={m['id']:copy.deepcopy(m) for m in feed['matches']}
     players={p['id']:p for p in result['players']}
+    client=api.client if api is not None else Client(BASE)
+    successful=set()
     failed=[];errors=[];success=0;changed=0;yielded=False
     for key,scopes in groups.items():
         try:
+            if api is None:api=PublicFFCV(client)
             rounds=api.get('filtros/jornadas_fetch.php',cod_grupo=key[2]).get('jornadas',[])
             if not rounds:raise ValueError('La FFCV no devuelve jornadas verificables')
             chosen=select_rounds(rounds,feed['matches'],key,today)
@@ -94,19 +97,29 @@ def refresh(feed, roster, desired, api, today=None, clock=now):
                             m.get('status')!='finished' and m['id'] not in fresh):
                         m['schedule_status']='unconfirmed'
             success+=1
+            successful.add(key)
             for p in scopes:players[p['id']]['fixtures_checked_at']=clock()
             print('FFCV horarios: grupo '+key[2]+' · '+str(len(chosen))+' jornadas',flush=True)
         except IntakeYield:
             yielded=True;break
         except Exception as error:
             failed.append(key[2]);errors.append({'group':key[2],'error':str(error)[:140]});print('::warning::FFCV horarios '+key[2]+': '+str(error)[:160],flush=True)
+            # One source-wide refusal stops this batch; never probe every group
+            # after an access denial or a persisted rate-limit pause.
+            retry=getattr(client,'retry_after',None)
+            if (retry and datetime.fromisoformat(retry)>datetime.now(MADRID)) or getattr(error,'code',None) in (403,429):
+                failed.extend(k[2] for k in groups if k not in successful and k[2] not in failed)
+                break
+    for m in games.values():
+        if m.get('federation')=='valencia' and str(m.get('group_id')) in failed and today.isoformat()<=(m.get('date') or '')<=(today+timedelta(days=14)).isoformat() and m.get('status')!='finished':
+            m['schedule_status']='unconfirmed'
     meta=next(f for f in result['federations'] if f['id']=='valencia')
     meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if success==len(groups) and groups else 'partial' if success else 'error',
                 fixtures_failed_groups=failed,fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     if yielded:meta['fixtures_status']='partial'
-    if getattr(api.client,'retry_after',None):meta['retry_after']=api.client.retry_after
+    if getattr(client,'retry_after',None):meta['retry_after']=client.retry_after
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))
     result['generated_at']=clock()
     print('FFCV horarios: '+str(success)+'/'+str(len(groups))+' grupos; '+str(changed)+' horarios/campos/estados corregidos.',flush=True)

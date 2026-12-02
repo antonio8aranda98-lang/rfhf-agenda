@@ -116,7 +116,7 @@ class Client:
         try:
             response = self.opener.open(request, timeout=35)
         except urllib.error.HTTPError as error:
-            if urllib.parse.urlparse(self.base).hostname != 'ffcv.es' or error.code != 429:
+            if urllib.parse.urlparse(self.base).hostname != 'ffcv.es' or error.code not in (403,429):
                 raise
             value = error.headers.get('Retry-After', '')
             try:
@@ -535,7 +535,7 @@ def retain_participation(match, previous, player_id, allow_secondary=True):
         if old_source: match.setdefault('participation_source', {})[player_id] = old_source
 
 
-def _sync(browser=False, registry_changes=False, intake=False, federation=None):
+def _sync(browser=False, registry_changes=False, intake=False, federation=None, due_only=False):
     roster = json.loads((ROOT / 'data/roster.json').read_text())
     path = ROOT / 'docs/data/feed.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
@@ -549,6 +549,9 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
         with_matches={id for m in previous.get('matches',[]) for id in m['player_ids']}
         focus = {p['id'] for p in roster['players'] if p.get('active',True) and (p['id'] not in old_players or not old_players[p['id']].get('updated_at') or p['id'] not in with_matches or any(p.get(k) != old_players[p['id']].get(k) for k in identity_fields))}
     if intake:focus=set(status.get('intake_ids',[]))
+    if due_only:
+        from intake_priority import due_statistics
+        focus=due_statistics(previous)
     if federation:
         regional={p['id'] for p in roster['players'] if p['federation']==federation}
         focus=regional if focus is None else focus & regional
@@ -581,7 +584,7 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
             configs.sort(key=recovery_priority)
         # Normal public landing establishes the same public session as website navigation.
         try:
-            if not preempted and fid not in ('valencia', 'murcia') and (focus is None or any(p['id'] in focus for p in configs)):
+            if not preempted and fid not in ('valencia', 'murcia','catalunya') and (focus is None or any(p['id'] in focus for p in configs)):
                 client.get(base)
         except IntakeYield:
             preempted=True
@@ -590,6 +593,7 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
         old_fed = next((f for f in previous.get('federations', []) if f['id'] == fid), {})
         errors = []
         successes = 0
+        denied=False
         for config in configs:
             config = {**config, 'season': roster['season']}
             old_player = next((p for p in previous.get('players', []) if p['id'] == config['id']), {})
@@ -599,7 +603,8 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
             public.update({k:copy.deepcopy(config[k]) for k in ('team_id','competition_id','group_id','additional_teams') if config.get(k)})
             public.update({k:config[k] for k in ('age_category','team_age_category','source_acronym','official_adapter_version','official_display_name') if config.get(k)})
             public.update({k:config[k] for k in ('besoccer_team_source','besoccer_player_source','player_source','team_source','registration_team','participation_evidence') if config.get(k)})
-            if preempted or (focus is not None and config['id'] not in focus):
+            paused=client.retry_after and datetime.fromisoformat(client.retry_after)>datetime.now(timezone.utc)
+            if preempted or denied or paused or (focus is not None and config['id'] not in focus):
                 public.update({k:old_player[k] for k in ('stats','logo','stats_note','updated_at','coverage','secondary_stats','secondary_warning','additional_teams','calendar_complete') if k in old_player})
                 if old_player.get('updated_at'):feed['players'].append(public)
                 feed['matches'].extend(copy.deepcopy(m) for m in old_matches if config['id'] in m['player_ids'])
@@ -634,6 +639,7 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
                 print(fid + ': ' + str(len(result['matches'])) + ' partidos verificados')
             except (Exception, IntakeYield) as error:
                 if isinstance(error,IntakeYield):preempted=True
+                if fid=='catalunya' and isinstance(error,urllib.error.HTTPError) and error.code==403:denied=True
                 message = f'{type(error).__name__}: {str(error)[:180]}'
                 print('::warning::' + fid + ': ' + message)
                 errors.append(config['id'])
@@ -683,7 +689,7 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None):
         raise SystemExit(1)
 
 
-def sync(browser=False, registry_changes=False, intake=False, watch_intake=False, federation=None):
+def sync(browser=False, registry_changes=False, intake=False, watch_intake=False, federation=None,due_only=False):
     global REQUEST_GUARD
     original=REQUEST_GUARD
     watch=None
@@ -700,7 +706,8 @@ def sync(browser=False, registry_changes=False, intake=False, watch_intake=False
         if watch:watch()
         elif original:original()
     REQUEST_GUARD=checkpoint
-    try:return _sync(browser,registry_changes,intake,federation)
+    try:
+        return _sync(browser,registry_changes,intake,federation,due_only=True) if due_only else _sync(browser,registry_changes,intake,federation)
     finally:REQUEST_GUARD=original
 
 
@@ -784,5 +791,6 @@ if __name__ == '__main__':
     parser.add_argument('--intake',action='store_true',help='Publicar primero calendarios de altas y tandas pequeñas de pendientes')
     parser.add_argument('--watch-intake',action='store_true',help='Guardar el avance y ceder el turno si Antonio registra un cambio nuevo')
     parser.add_argument('--federation',choices=tuple(FEDERATIONS),help='Actualizar una federación conservando los datos de las demás')
+    parser.add_argument('--due-only',action='store_true',help='Revisar solo estadísticas que han alcanzado su intervalo de actualización')
     args = parser.parse_args()
-    sync(args.browser, args.registry_changes,args.intake,args.watch_intake,args.federation)
+    sync(args.browser, args.registry_changes,args.intake,args.watch_intake,args.federation,args.due_only)

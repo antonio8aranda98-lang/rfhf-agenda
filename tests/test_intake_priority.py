@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime,timezone,timedelta
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from intake_priority import plan,fingerprint,IntakeWatch,IntakeYield
+from intake_priority import plan,fingerprint,IntakeWatch,IntakeYield,due_statistics
 from registry_remote import reconcile
 from player_stats import summarize
 
@@ -12,6 +12,13 @@ def entry(id,fed='madrid'):
     return dict(id=id,name='Jugador '+id,federation=fed,collaborator='Antonio',source='https://www.rffm.es/fichaequipo/1',active=True)
 
 class IntakePlanTests(unittest.TestCase):
+    def test_due_statistics_respect_weekend_intervals_and_source_pauses(self):
+        at=datetime(2026,12,2,12,tzinfo=timezone.utc)
+        feed={'players':[{'id':'fresh','federation':'madrid','stats_attempted_at':(at-timedelta(hours=2)).isoformat()},{'id':'old','federation':'madrid','stats_attempted_at':(at-timedelta(hours=5)).isoformat()},{'id':'paused','federation':'valencia'}], 'federations':[{'id':'valencia','retry_after':(at+timedelta(hours=1)).isoformat()}]}
+        self.assertEqual(due_statistics(feed,at),{'old'})
+        friday=datetime(2026,12,4,12,tzinfo=timezone.utc)
+        feed['players'][0]['stats_attempted_at']=(friday-timedelta(hours=2)).isoformat()
+        self.assertIn('fresh',due_statistics(feed,friday))
     def test_secondary_team_change_of_a_legacy_verified_row_is_prioritized(self):
         p={**entry('one','valencia'),'additional_team_sources':['https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=2'],'_verification_revision':25}
         other=entry('untouched')

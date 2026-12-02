@@ -28,6 +28,17 @@ class API:
 
 
 class ValenciaFixturesTests(unittest.TestCase):
+    def test_source_denial_stops_other_groups_and_reconfirming_does_not_change_the_time(self):
+        from urllib.error import HTTPError
+        class Denied(API):
+            def get(self,*args,**kwargs):
+                self.calls.append(args);raise HTTPError('https://ffcv.es/',403,'Forbidden',{},None)
+        roster={**R,'players':[P,{**P,'id':'p2','group_id':'4'}]};feed=copy.deepcopy(F);feed['players'].append({**feed['players'][0],'id':'p2'})
+        api=Denied();result=refresh(feed,roster,roster,api,today=date(2026,11,26),clock=lambda:AT)
+        self.assertEqual(len(api.calls),1)
+        self.assertEqual(set(result['federations'][0]['fixtures_failed_groups']),{'3','4'})
+        self.assertEqual(result['matches'][0]['time'],M['time'])
+        self.assertEqual(result['matches'][0]['schedule_status'],'unconfirmed')
     def test_successful_read_clears_the_previous_pause_error(self):
         feed=copy.deepcopy(F);feed['federations'][0]['fixtures_errors']=[{'error':'pausa antigua'}]
         result=refresh(feed,R,R,API(),today=date(2026,11,26),clock=lambda:AT)
@@ -56,7 +67,7 @@ class ValenciaFixturesTests(unittest.TestCase):
         self.assertEqual(result['players'][1],feed['players'][1])
     def test_source_failure_preserves_fixture_and_its_original_read_date(self):
         result=refresh(F,R,R,API(fail=True),today=date(2026,11,26),clock=lambda:AT)
-        self.assertEqual(result['matches'],F['matches']);self.assertEqual(result['federations'][0]['fixtures_status'],'error')
+        self.assertEqual(result['matches'],[{**m,'schedule_status':'unconfirmed'} for m in F['matches']]);self.assertEqual(result['federations'][0]['fixtures_status'],'error')
         self.assertNotIn('fixtures_checked_at',result['players'][0])
     def test_source_removing_a_time_clears_old_confirmed_hour(self):
         result=refresh(F,R,R,API(hour=''),today=date(2026,11,26),clock=lambda:AT)
@@ -76,7 +87,7 @@ class ValenciaFixturesTests(unittest.TestCase):
                 if 'partidos' in d:d['jornada']='1'
                 return d
         result=refresh(F,R,R,Wrong(),today=date(2026,11,26),clock=lambda:AT)
-        self.assertEqual(result['matches'],F['matches'])
+        self.assertEqual(result['matches'],[{**m,'schedule_status':'unconfirmed'} for m in F['matches']])
     def test_absent_fixture_keeps_last_known_values_but_requires_reconfirmation(self):
         class Missing(API):
             def get(self,route,**params):

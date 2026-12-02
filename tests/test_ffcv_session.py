@@ -72,6 +72,14 @@ class FFCVSessionTests(unittest.TestCase):
                 request.assert_not_called()
             self.assertEqual(client.retry_after, '2099-01-01T11:00:00+00:00')
 
+    def test_access_denial_is_not_repeated_for_every_group(self):
+        client=Client(BASE);client.retry_after=None
+        with patch.object(client.opener,'open',side_effect=HTTPError(BASE,403,'Forbidden',{},io.BytesIO(b''))) as request,patch('sync.time.sleep'):
+            for url in ['first','second','third']:
+                with self.assertRaises(ValueError):client.get(BASE+url)
+        self.assertEqual(request.call_count,1)
+        self.assertGreater((datetime.fromisoformat(client.retry_after)-datetime.now(timezone.utc)).total_seconds(),3500)
+
 
 class SportingAPI:
     def __init__(self, team='17737', player='9809151', name='PEREZ SANCHEZ, CHRISTIAN'):

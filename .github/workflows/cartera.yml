@@ -78,11 +78,13 @@ jobs:
           RFHF_REFRESH_EVIDENCE: ${{ inputs.refresh_evidence }}
           RFHF_REFRESH_MURCIA: ${{ inputs.refresh_murcia }}
         run: python scripts/improve_data.py
+      - name: Comprobar integridad y publicar estado de salud
+        run: python scripts/validate_feed.py
       - name: Guardar registro y datos publicados
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/roster.json docs/data/feed.json docs/data/registry-status.json
+          git add data/roster.json docs/data/feed.json docs/data/registry-status.json docs/data/health.json
           if ! git diff --cached --quiet; then
             git commit -m 'Aplicar cambios guardados por Antonio'
             git fetch origin main

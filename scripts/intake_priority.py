@@ -41,6 +41,15 @@ def source_ready(entry,feed,settings=None,at=None):
     return all(not timestamp(d) or timestamp(d)<=at for d in deadlines)
 
 
+def due_statistics(feed,at=None):
+    """Resume the oldest sporting checks without rereading fresh profiles."""
+    from zoneinfo import ZoneInfo
+    at=at or datetime.now(timezone.utc)
+    hours=1 if at.astimezone(ZoneInfo('Europe/Madrid')).weekday()>=4 else 4
+    return {p['id'] for p in feed.get('players',[]) if source_ready(p,feed,at=at) and
+            (not timestamp(p.get('stats_attempted_at')) or at-timestamp(p['stats_attempted_at'])>=timedelta(hours=hours))}
+
+
 def plan(desired,status,feed,settings=None,at=None):
     """Fresh changes first. Only a small rotating retry batch when no fresh work exists."""
     at=at or datetime.now(timezone.utc)

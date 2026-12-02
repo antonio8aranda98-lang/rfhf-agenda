@@ -1,6 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { weekend, madridToday, filterMatches, calendarICS, overlaps, matchups, applyPublicRegistry, displayStat, escapeHTML, safeURL, clubLogoURL } from '../docs/model.mjs';
+import { weekend, madridToday, filterMatches, calendarICS, overlaps, matchups, applyPublicRegistry, applyScheduleFreshness,validFeed,matchScore, displayStat, escapeHTML, safeURL, clubLogoURL } from '../docs/model.mjs';
+
+test('outdated schedules and future closed fixtures with no result require reconfirmation and cannot be exported',()=>{
+  const at=new Date('2026-12-02T12:00:00Z');
+  const a={id:'a',home:'A',away:'B',date:'2026-12-05',time:'18:00',status:'scheduled',updated_at:'2026-11-29T12:00:00Z'};
+  const b={...a,id:'b',schedule_provider:'Calendaris.cat',schedule_upstream_checked_at:'2026-12-01T10:00:00Z'};
+  const c={...a,id:'c',status:'finished',score_home:null,score_away:null,updated_at:'2026-12-02T10:00:00Z'};
+  const result=applyScheduleFreshness({matches:[a,b,c]},at);
+  assert.equal(result.matches[0].schedule_status,'unconfirmed');assert.equal(result.matches[1].schedule_status,undefined);assert.equal(result.matches[2].schedule_status,'unconfirmed');
+  assert.equal(matchScore(c),null);assert.equal(matchScore({...c,score_home:0,score_away:0}),'0 – 0');
+  assert(!calendarICS(result.matches,at).includes('UID:a@'));
+  assert.equal(a.schedule_status,undefined);
+});
+test('invalid replacement feeds cannot replace the last valid data',()=>{
+  const f={schema_version:1,season:'2026-2027',federations:['madrid','catalunya','murcia','valencia'].map(id=>({id})),players:[{id:'p',name:'Name',team:'Club',collaborator:'Person'}],matches:[]};
+  assert(validFeed(f));assert(!validFeed({error:'Unavailable'}));assert(!validFeed({...f,players:[...f.players,...f.players]}));
+  assert(!validFeed({...f,matches:[{id:'m',home:'A',away:'B',date:null,player_ids:['missing']}]}));
+});
 
 test('legacy RFFM crests use the federation image host without redirecting other images or unsafe URLs',()=>{
   assert.equal(clubLogoURL('https://www.rffm.es/pnfg/pimg/Clubes/escudo.png'),'https://appweb.rffm.es/pnfg/pimg/Clubes/escudo.png');

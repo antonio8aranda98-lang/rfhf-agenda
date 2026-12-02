@@ -1,4 +1,21 @@
 export const TZ = 'Europe/Madrid';
+export function validFeed(feed) {
+  if(feed?.schema_version!==1||!/^\d{4}-\d{4}$/.test(feed.season)||!Array.isArray(feed.players)||!Array.isArray(feed.matches)||!Array.isArray(feed.federations))return false;
+  const ids=new Set(feed.players.map(p=>p.id)),mids=new Set(feed.matches.map(m=>m.id));
+  const iso=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+  return ids.size===feed.players.length&&mids.size===feed.matches.length&&[...ids,...mids].every(id=>typeof id==='string'&&id.length>0)&&feed.federations.length===4&&['madrid','catalunya','murcia','valencia'].every(id=>feed.federations.some(f=>f.id===id))&&feed.players.every(p=>typeof p.name==='string'&&typeof p.team==='string'&&typeof p.collaborator==='string')&&feed.matches.every(m=>typeof m.home==='string'&&typeof m.away==='string'&&Array.isArray(m.player_ids)&&m.player_ids.every(id=>ids.has(id))&&(m.date===null||iso(m.date)));
+}
+export function applyScheduleFreshness(feed,at=new Date()) {
+  const today=madridToday(at),end=shiftDate(today,14);
+  return {...feed,matches:feed.matches.map(m=>{
+    if(!m.date||m.date<today||m.date>end||['cancelled','postponed'].includes(m.status))return m;
+    const stamp=m.schedule_provider?m.schedule_upstream_checked_at:m.schedule_checked_at||m.updated_at;
+    const age=at-new Date(stamp),limit=(m.schedule_provider?7*24:24)*3600000;
+    const conflict=m.status==='finished'&&m.date>today&&(m.score_home==null||m.score_away==null);
+    return conflict||!stamp||!Number.isFinite(age)||age>limit?{...m,schedule_status:'unconfirmed'}:m;
+  })};
+}
+export function matchScore(m) {return m.status==='finished'&&Number.isInteger(m.score_home)&&Number.isInteger(m.score_away)?`${m.score_home} – ${m.score_away}`:null;}
 export function madridToday(date = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(date).map(p => [p.type, p.value]));
   return `${p.year}-${p.month}-${p.day}`;

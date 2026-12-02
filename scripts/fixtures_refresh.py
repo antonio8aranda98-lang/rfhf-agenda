@@ -170,7 +170,7 @@ def main(watch=False):
         order=sorted(['murcia','madrid','catalunya','valencia'],key=lambda fid:next((f.get('fixtures_checked_at') or '' for f in feed['federations'] if f['id']==fid),''))
         for fid in order:
             if fid=='valencia':
-                try:feed=refresh_valencia(feed,roster,desired,PublicFFCV(Client(BASE)))
+                try:feed=refresh_valencia(feed,roster,desired)
                 except IntakeYield:break
                 except Exception as e:
                     meta=next(f for f in feed['federations'] if f['id']==fid);meta.update(fixtures_status='error',fixtures_checked_at=now(),fixtures_errors=[{'error':str(e)[:140]}])
