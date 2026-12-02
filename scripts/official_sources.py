@@ -118,19 +118,25 @@ def client_for(shared, provider):
 
 
 _browser=None
+_browser_denials=set()
 
 
 def browser_page(url):
     """One ordinary Chrome process per sync, only for empty public responses."""
     global _browser
     from sync import ROOT
+    host=urlparse(url).hostname
+    if host in _browser_denials:raise ValueError('La fuente rechazó el acceso público en esta ejecución; no se repite la petición')
     if _browser is None or _browser.poll() is not None:
         _browser=subprocess.Popen(['node',str(ROOT/'scripts/official-browser.mjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,bufsize=1)
     _browser.stdin.write(json.dumps({'url':url})+'\n');_browser.stdin.flush()
     line=_browser.stdout.readline(12_000_000)
     if not line:raise ValueError('No se ha podido iniciar el lector público de navegador')
     result=json.loads(line)
-    if not isinstance(result.get('html'),str):raise ValueError(result.get('error','Consulta de navegador incompleta'))
+    if not isinstance(result.get('html'),str):
+        reason=str(result.get('reason') or '')
+        if re.search(r'Respuesta HTTP (?:403|429)\b',reason) or 'verificación' in reason or 'requiere sesión' in reason:_browser_denials.add(host)
+        raise ValueError(result.get('error','Consulta de navegador incompleta'))
     return result['html']
 
 

@@ -5,6 +5,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from sync import parse_murcia, iso_date, http_time, initial_data
 
 class FederationTests(unittest.TestCase):
+    def test_a_null_team_is_a_controlled_source_failure(self):
+        from sync import madrid
+        class Empty:
+            def next_props(self,url):return {'team':None}
+        with self.assertRaisesRegex(ValueError,'ficha del equipo'):madrid(Empty(),{'id':'p','team_id':'1'})
     def test_murcia_without_hour_is_not_a_confirmed_appointment(self):
         html='<table><tr><td>10</td><td><h5>UNION MOLINENSE</h5><h5>E.F. MOLINA</h5><h5>22-11-2026</h5></td><td> - </td></tr><tr><td>9</td><td><h5>UNION MOLINENSE</h5><h5>CIEZA</h5><h5>13-11-2026 19:45</h5></td><td>6 - 0</td></tr></table>'
         games=parse_murcia(html,{'id':'iker','team_id':'123'},'https://www.ffrm.es/')

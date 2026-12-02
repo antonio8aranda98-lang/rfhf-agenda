@@ -154,7 +154,9 @@ class Client:
         node = soup.find('script', id='__NEXT_DATA__')
         if not node:
             raise ValueError('El formato de la fuente ha cambiado: faltan datos deportivos')
-        return json.loads(node.string)['props']['pageProps']
+        value=json.loads(node.string)['props']['pageProps']
+        if not isinstance(value,dict):raise ValueError('La fuente no devuelve datos deportivos válidos')
+        return value
 
 
 def initial_data(html):
@@ -197,6 +199,7 @@ def fixture(fid, player, key, home, away, date, hour, source, **extra):
 def _madrid_team(client, player):
     base = FEDERATIONS['madrid'][2]
     team = client.next_props(base + 'fichaequipo/' + player['team_id'])['team']
+    if not isinstance(team,dict) or not team:raise ValueError('La fuente no devuelve la ficha del equipo; se conserva el último dato válido')
     listed=any(str(p['cod_jugador'])==player['player_id'] for p in team.get('jugadores_equipo',[]))
     if not listed:
         if not player.get('player_source'):raise ValueError('El jugador ya no figura en la plantilla configurada; revisar asignación')

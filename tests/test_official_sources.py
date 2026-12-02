@@ -3,6 +3,7 @@ import unittest
 import tempfile
 import json
 from unittest.mock import patch
+from unittest.mock import Mock
 from pathlib import Path
 from bs4 import BeautifulSoup
 
@@ -10,6 +11,15 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from official_sources import alternative, parse_act, parse_round, parse_calendar, parse_team_calendar, round_url, calendar_url, page, save_initial_snapshot, initial_snapshot, snapshot_path,reviewed_bootstrap,adapter
 
 FIXTURES=Path(__file__).parent/'fixtures'
+class BrowserDenialTests(unittest.TestCase):
+    def test_a_public_browser_refusal_is_not_repeated_for_every_team_on_the_host(self):
+        import official_sources as source
+        browser=Mock();browser.poll.return_value=None
+        browser.stdout.readline.return_value=json.dumps({'error':'Denied','reason':'Respuesta HTTP 403'})+'\n'
+        with patch.object(source,'_browser',browser),patch.object(source,'_browser_denials',set()):
+            for url in ['https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?a=1','https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?a=2']:
+                with self.assertRaises(ValueError):source.browser_page(url)
+        self.assertEqual(browser.stdin.write.call_count,1)
 def html(name):return (FIXTURES/name).read_text()
 def config(name='Tiago Arzeno Rosso',slug='ad-sporting-hortaleza-a-juvenil'):
     p=alternative({'name':name,'source':'https://es.besoccer.com/equipo/'+slug},'2026-2027')
