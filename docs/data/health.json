@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-03T21:20:30+00:00",
-  "feed_generated_at": "2026-12-03T21:20:22+00:00",
+  "checked_at": "2026-12-03T21:31:34+00:00",
+  "feed_generated_at": "2026-12-03T21:31:33+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
     "registry": "success",
-    "fixtures": "success",
+    "fixtures": "failure",
     "stats": "success"
   },
   "players": 143,
@@ -15,7 +15,8 @@
     "madrid: calendario pendiente de reconfirmar",
     "catalunya: calendario de respaldo; actas oficiales pendientes",
     "murcia: calendario pendiente de reconfirmar",
-    "valencia: calendario pendiente de reconfirmar"
+    "valencia: calendario pendiente de reconfirmar",
+    "fixtures: no se completó el paso; se conserva el último dato válido"
   ],
   "federations": [
     {
