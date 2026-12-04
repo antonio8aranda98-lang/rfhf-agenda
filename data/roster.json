@@ -2446,7 +2446,7 @@
       "federation": "valencia",
       "collaborator": "Carlos Baena",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "senior"
     },
     {
@@ -2897,5 +2897,5 @@
       "active": true
     }
   ],
-  "registry_revision": 33
+  "registry_revision": 34
 }
