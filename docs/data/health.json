@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-04T15:59:47+00:00",
-  "feed_generated_at": "2026-12-04T15:59:47+00:00",
+  "checked_at": "2026-12-04T16:11:55+00:00",
+  "feed_generated_at": "2026-12-04T16:03:57+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
-    "registry": "unknown",
-    "fixtures": "unknown",
-    "stats": "unknown"
+    "registry": "success",
+    "fixtures": "success",
+    "stats": "success"
   },
   "players": 139,
   "matches": 3424,
@@ -19,35 +19,35 @@
     {
       "id": "madrid",
       "last_success": "2026-11-18T11:25:47+00:00",
-      "fixtures_checked_at": "2026-12-04T15:59:19+00:00",
+      "fixtures_checked_at": "2026-12-04T16:03:28+00:00",
       "fixtures_status": "ok",
       "fixtures_groups_checked": 64,
       "fixtures_groups_total": 64,
-      "fixtures_last_success": "2026-12-04T15:59:19+00:00"
+      "fixtures_last_success": "2026-12-04T16:03:28+00:00"
     },
     {
       "id": "catalunya",
       "last_success": "2026-11-25T03:50:41+00:00",
-      "fixtures_checked_at": "2026-12-04T15:59:46+00:00",
+      "fixtures_checked_at": "2026-12-04T16:03:55+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 10,
       "fixtures_groups_total": 10,
-      "fixtures_last_success": "2026-12-04T15:59:46+00:00"
+      "fixtures_last_success": "2026-12-04T16:03:55+00:00"
     },
     {
       "id": "murcia",
       "last_success": "2026-11-18T11:29:31+00:00",
-      "fixtures_checked_at": "2026-12-04T15:58:37+00:00",
+      "fixtures_checked_at": "2026-12-04T16:02:49+00:00",
       "fixtures_status": "ok",
       "fixtures_groups_checked": 9,
       "fixtures_groups_total": 9,
-      "fixtures_last_success": "2026-12-04T15:58:37+00:00"
+      "fixtures_last_success": "2026-12-04T16:02:49+00:00"
     },
     {
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-04T16:33:35+00:00",
-      "fixtures_checked_at": "2026-12-04T15:59:46+00:00",
+      "fixtures_checked_at": "2026-12-04T16:03:56+00:00",
       "fixtures_status": "error",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 23,
