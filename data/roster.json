@@ -1497,7 +1497,7 @@
       "federation": "madrid",
       "collaborator": "Rafa Mancheño",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil",
       "identity_revision": 13
     },
@@ -1794,7 +1794,7 @@
       "federation": "madrid",
       "collaborator": "Sergio Martín",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil",
       "identity_revision": 13
     },
@@ -1814,7 +1814,7 @@
       "federation": "madrid",
       "collaborator": "Sergio Martín",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil",
       "identity_revision": 13
     },
@@ -2897,5 +2897,5 @@
       "active": true
     }
   ],
-  "registry_revision": 28
+  "registry_revision": 33
 }
