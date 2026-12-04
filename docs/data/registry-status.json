@@ -2,21 +2,21 @@
   "schema_version": 1,
   "resolver_version": 11,
   "revision": 28,
-  "checked_at": "2026-12-04T01:02:13+00:00",
+  "checked_at": "2026-12-04T01:46:25+00:00",
   "players": [
     {
-      "id": "p-c263c5a6-b2b8-446a-b380-55d530629551",
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
       "state": "pending",
       "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-04T01:02:12+00:00",
-      "control_fingerprint": "4d63e78cbacccc007bfb80e7c8537587c81b962dbe88bc04347a06d66830753c"
+      "checked_at": "2026-12-04T01:46:25+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
     },
     {
-      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
+      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-04T01:02:13+00:00",
-      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
+      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
+      "checked_at": "2026-12-04T01:46:25+00:00",
+      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
     },
     {
       "id": "jorge-martin-andres",
@@ -93,6 +93,13 @@
     {
       "id": "p-a53947ba-45d7-4e5a-962f-26696e074f29",
       "state": "verified"
+    },
+    {
+      "id": "p-c263c5a6-b2b8-446a-b380-55d530629551",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-04T01:02:12+00:00",
+      "control_fingerprint": "4d63e78cbacccc007bfb80e7c8537587c81b962dbe88bc04347a06d66830753c"
     },
     {
       "id": "p-01ac3a21-0ef4-4ec6-a54d-f7e88384342c",
@@ -342,13 +349,6 @@
       "state": "verified"
     },
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-03T23:16:36+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
-    },
-    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -385,15 +385,15 @@
       "state": "verified"
     },
     {
-      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
-      "state": "pending",
-      "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
-      "checked_at": "2026-12-04T00:01:34+00:00",
-      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
-    },
-    {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
       "state": "verified"
+    },
+    {
+      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-04T01:02:13+00:00",
+      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
     },
     {
       "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
