@@ -701,6 +701,6 @@
       "control_fingerprint": "584ac85a9728c1e3cb584f486572aa5a36023f02897ae411adab4bf593998e5d"
     }
   ],
-  "intake_mode": "priority",
+  "intake_mode": "processed",
   "intake_ids": []
 }
