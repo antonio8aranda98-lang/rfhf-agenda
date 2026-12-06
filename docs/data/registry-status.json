@@ -2,28 +2,21 @@
   "schema_version": 1,
   "resolver_version": 11,
   "revision": 34,
-  "checked_at": "2026-12-06T11:15:50+00:00",
+  "checked_at": "2026-12-06T11:46:05+00:00",
   "players": [
     {
-      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
       "state": "pending",
       "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-06T11:15:46+00:00",
-      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda"
+      "checked_at": "2026-12-06T11:46:02+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
     },
     {
-      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
+      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-06T11:15:48+00:00",
-      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec"
-    },
-    {
-      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-06T11:15:50+00:00",
-      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7"
+      "message": "La FFCV ha solicitado una pausa hasta 06/12 13:46 (hora de Madrid); se reintentará automáticamente.",
+      "checked_at": "2026-12-06T11:46:05+00:00",
+      "control_fingerprint": "584ac85a9728c1e3cb584f486572aa5a36023f02897ae411adab4bf593998e5d"
     },
     {
       "id": "jorge-martin-andres",
@@ -141,6 +134,22 @@
       "state": "verified"
     },
     {
+      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-06T11:15:46+00:00",
+      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda",
+      "waiting_priority": true
+    },
+    {
+      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-06T11:15:48+00:00",
+      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec",
+      "waiting_priority": true
+    },
+    {
       "id": "p-9ea90a43-7cbd-4983-ab53-08bf0eaa584d",
       "state": "verified"
     },
@@ -219,6 +228,14 @@
     {
       "id": "p-93ad6552-db56-4c11-97e0-54f274b6cb7b",
       "state": "verified"
+    },
+    {
+      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-06T11:15:50+00:00",
+      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7",
+      "waiting_priority": true
     },
     {
       "id": "p-32d2dfc7-11bf-4956-a267-59fda04aae64",
@@ -342,13 +359,6 @@
     {
       "id": "p-ba3838cf-b999-4764-b449-d9d73912bb02",
       "state": "verified"
-    },
-    {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-06T08:15:57+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
     },
     {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
@@ -692,15 +702,9 @@
       "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
       "checked_at": "2026-12-06T09:02:34+00:00",
       "control_fingerprint": "fa51ffa9b2bf4767fb123a48e12fe10efd31db3bd8b8a7049edcb363b469edb3"
-    },
-    {
-      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-      "state": "pending",
-      "message": "La FFCV ha solicitado una pausa hasta 05/12 22:32 (hora de Madrid); se reintentará automáticamente.",
-      "checked_at": "2026-12-05T20:32:18+00:00",
-      "control_fingerprint": "584ac85a9728c1e3cb584f486572aa5a36023f02897ae411adab4bf593998e5d"
     }
   ],
+  "valencia_retry_after": "2026-12-06T12:46:05+00:00",
   "intake_mode": "processed",
   "intake_ids": []
 }
