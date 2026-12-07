@@ -1135,7 +1135,7 @@
       "id": "p-0029c9b5-bf44-46c2-af2a-bb4afeac950b",
       "federation": "madrid",
       "name": "Alex Silva Lareu",
-      "collaborator": "Jesus Sanchez",
+      "collaborator": "Sergio Martin",
       "match_duration": 90,
       "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916199&codgrupo=22916200&codtemporada=22&CDetalle=1",
       "competition_label": "LIGA NACIONAL JUVENIL, GRUPO XV",
@@ -2900,5 +2900,5 @@
       "age_category": "juvenil"
     }
   ],
-  "registry_revision": 40
+  "registry_revision": 41
 }
