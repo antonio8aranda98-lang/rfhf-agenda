@@ -9,6 +9,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import dispatch_fixtures as trigger
 
 class DispatchTests(unittest.TestCase):
+    def test_existing_render_job_syncs_sports_before_dispatching_github(self):
+        calls=[]
+        with patch.object(trigger,'sync_hundra',side_effect=lambda:calls.append('sports') or {'state':'ok'}),patch.object(trigger,'dispatch',side_effect=lambda token:calls.append('fixtures') or 'ready'),contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(trigger.main(),0)
+        self.assertEqual(calls,['sports','fixtures'])
+    def test_sports_outage_still_dispatches_fixtures_without_leaking_details(self):
+        output=io.StringIO()
+        with patch.object(trigger,'sync_hundra',side_effect=RuntimeError('FAKE_PRIVATE_KEY')),patch.object(trigger,'dispatch',return_value='ready') as dispatch,contextlib.redirect_stdout(output):
+            self.assertEqual(trigger.main(),0)
+        dispatch.assert_called_once();self.assertNotIn('FAKE_PRIVATE_KEY',output.getvalue())
     def test_empty_queue_dispatches_exactly_the_existing_main_workflow(self):
         calls=[]
         def request(path, token, data=None):
