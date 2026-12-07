@@ -2894,10 +2894,11 @@
       "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
       "name": "Ignacio Lautaro Barzola",
       "federation": "catalunya",
-      "collaborator": "Miquel Mayor",
+      "collaborator": "Adrian Martin",
       "match_duration": 90,
-      "active": true
+      "active": true,
+      "age_category": "juvenil"
     }
   ],
-  "registry_revision": 37
+  "registry_revision": 38
 }
