@@ -130,3 +130,23 @@ export function approveExactLinks(state,portfolio,snapshot,at=new Date()){
  }
  return next;
 }
+
+// Explicit, owner-reviewed pairs. No fuzzy or partial-name matching is used.
+export function approveNamedLinks(state,portfolio,snapshot,pairs,at=new Date()){
+ if(!Array.isArray(pairs)||!pairs.length||pairs.length>200)throw Error('Revisa la lista de vínculos.');
+ const input=validateSnapshot(snapshot,portfolio.season,at),nextPortfolio=structuredClone(portfolio);
+ let next=structuredClone(state);const seen=new Set();
+ for(const pair of pairs){
+  if(!pair||typeof pair.os_name!=='string'||typeof pair.rfhf_name!=='string'||pair.os_name.length>160||pair.rfhf_name.length>160)throw Error('Revisa los nombres de la lista.');
+  const sources=input.players.filter(p=>p.state==='active'&&nameKey(p.name)===nameKey(pair.os_name));
+  const targets=nextPortfolio.players.filter(p=>nameKey(p.name)===nameKey(pair.rfhf_name));
+  if(sources.length!==1||targets.length!==1||sources[0].federation!==targets[0].federation||seen.has(sources[0].id))throw Error('La lista contiene una identidad ambigua o repetida.');
+  const source=sources[0],target=targets[0];seen.add(source.id);
+  const previous=next.links[source.id]?.rfhf_id;
+  next=approveLink(next,nextPortfolio,snapshot,{os_id:source.id,rfhf_id:target.id},at);
+  // Correcting a placeholder/obsolete record retires it, preserving its ID,
+  // sporting sources and history. Only an explicit owner pair can do this.
+  if(previous&&previous!==target.id){const old=nextPortfolio.players.find(p=>p.id===previous);if(old)old.active=false;}
+ }
+ return {state:next,portfolio:nextPortfolio};
+}
