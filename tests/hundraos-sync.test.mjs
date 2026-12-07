@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink,approveExactLinks,selectSyncSnapshot} from '../scripts/hundraos/portfolio.mjs';
+import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink,approveExactLinks,approveNamedLinks,selectSyncSnapshot} from '../scripts/hundraos/portfolio.mjs';
 const at=new Date('2026-12-07T10:00:00Z'),season='2026-2027';
 const person={id:'os-01',state:'active',name:'Persona Ficticia Ejemplo',territory:'Alicante',collaborator:'Colaborador Demo',club:'Club Demo',team:'Juvenil A',league:'Primera',age_category:'juvenil'};
 const snap=(players=[person],extra={})=>({schema_version:1,complete:true,scope:['madrid','catalunya','murcia','valencia'],season,generated_at:at.toISOString(),players,...extra});
@@ -97,4 +97,16 @@ test('la vinculación conjunta solo acepta nombre completo único y territorio, 
  assert.equal(p.source,'official-source');
  const ambiguous=approveExactLinks({version:1,links:{}},{season,players:[p,{...p,id:'p-duplicate'}]},snap(),at);
  assert.equal(Object.keys(ambiguous.links).length,0);
+});
+
+test('una pareja explícita del propietario corrige un vínculo sin borrar historial ni mezclar otras identidades',()=>{
+ const old={id:'p-placeholder',name:'Persona Ejemplo',federation:'valencia',active:true,source:'old-history'};
+ const target={id:'p-official',name:person.name,federation:'valencia',active:true,source:'official-source'};
+ const state={version:1,links:{'os-01':{rfhf_id:old.id,team_key:'old'}}};
+ const result=approveNamedLinks(state,{season,players:[old,target]},snap(),[{os_name:person.name,rfhf_name:target.name}],at);
+ assert.equal(result.state.links['os-01'].rfhf_id,target.id);assert.equal(result.portfolio.players[0].active,false);
+ assert.equal(result.portfolio.players[0].source,'old-history');assert.equal(result.portfolio.players[1].source,'official-source');assert.equal(old.active,true);
+ assert.throws(()=>approveNamedLinks(state,{season,players:[old,target]},snap(),[{os_name:'Persona Ejemplo',rfhf_name:target.name}],at));
+ assert.throws(()=>approveNamedLinks(state,{season,players:[old,target]},snap(),[{os_name:person.name,rfhf_name:target.name},{os_name:person.name,rfhf_name:target.name}],at));
+ assert.throws(()=>approveNamedLinks(state,{season,players:[old,{...target,federation:'madrid'}]},snap(),[{os_name:person.name,rfhf_name:target.name}],at));
 });
