@@ -110,3 +110,10 @@ test('una pareja explícita del propietario corrige un vínculo sin borrar histo
  assert.throws(()=>approveNamedLinks(state,{season,players:[old,target]},snap(),[{os_name:person.name,rfhf_name:target.name},{os_name:person.name,rfhf_name:target.name}],at));
  assert.throws(()=>approveNamedLinks(state,{season,players:[old,{...target,federation:'madrid'}]},snap(),[{os_name:person.name,rfhf_name:target.name}],at));
 });
+
+test('la búsqueda recibe club, filial y liga sin enlaces ni datos privados y solo cambia al afectado',()=>{
+ const initial=sync(base),p=initial.portfolio.players[0];
+ assert.equal(p.reported_club,person.club);assert.equal(p.reported_squad,person.team);assert.equal(p.reported_league,person.league);
+ const next=sync(initial.portfolio,initial.state,snap([{...person,club:'Club Nuevo',team:'Juvenil B'}],{generated_at:'2026-12-07T10:00:01Z'}));
+ assert.equal(next.portfolio.players[0].reported_club,'Club Nuevo');assert.equal(next.portfolio.players[0].reported_squad,'Juvenil B');assert.equal(next.portfolio.players[0].awaiting_team_source,true);
+});

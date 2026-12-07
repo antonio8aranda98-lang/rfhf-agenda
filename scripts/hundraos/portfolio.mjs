@@ -12,6 +12,7 @@ function label(value,required=false){
 }
 const teamKey=p=>JSON.stringify([clean(p.club),clean(p.team),clean(p.league)]);
 const reported=p=>[p.club,p.team,p.league].filter(Boolean).join(' · ').slice(0,100);
+const teamHints=p=>({reported_club:p.club,reported_squad:p.team,reported_league:p.league});
 const sporting=['source','player_source','competition_source','besoccer_team_source','besoccer_player_source','additional_team_sources'];
 export function validateSnapshot(input,season,at=new Date()){
   if(!input||input.schema_version!==1||input.complete!==true||input.season!==season||!Array.isArray(input.players)||input.players.length>2000)throw Error('Exportación de Hundra OS incompleta o de otra temporada.');
@@ -79,7 +80,7 @@ export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(
       if(possible){reviews.push({os_id:entry.id,name:entry.name,reason:'possible_abbreviated_identity'});continue;}
       const id=newId();
       if(typeof id!=='string'||next.players.some(p=>p.id===id)||next.players.length>=2000)throw Error('No se puede crear un registro público único.');
-      player={id,name:entry.name,federation:entry.federation,collaborator:entry.collaborator,active:true,reported_team:reported(entry),awaiting_team_source:true,...(entry.age_category?{age_category:entry.age_category}:{}),_verification_revision:revision};
+      player={id,name:entry.name,federation:entry.federation,collaborator:entry.collaborator,active:true,reported_team:reported(entry),...teamHints(entry),awaiting_team_source:true,...(entry.age_category?{age_category:entry.age_category}:{}),_verification_revision:revision};
       next.players.push(player);
       binding=state.links[entry.id]={rfhf_id:id,team_key:teamKey(entry),name_key:nameKey(entry.name),age_category:entry.age_category??null};
       state.approved_new=(state.approved_new??[]).filter(id=>id!==entry.id);
@@ -93,6 +94,7 @@ export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(
       binding.team_key=teamKey(entry);counts.team_changed++;
     }
     if(binding.name_key!==undefined&&binding.name_key!==nameKey(entry.name)&&nameKey(player.name)!==nameKey(entry.name)){player.name=entry.name;player._identity_revision=revision;player._verification_revision=revision;}
+    if(player.awaiting_team_source)Object.assign(player,teamHints(entry));
     binding.name_key=nameKey(entry.name);
     player.federation=entry.federation;
     if(entry.age_category&&player.age_category!==entry.age_category&&(!player.age_category||binding.age_category!==undefined&&binding.age_category!==entry.age_category)){player.age_category=entry.age_category;player._verification_revision=revision;}

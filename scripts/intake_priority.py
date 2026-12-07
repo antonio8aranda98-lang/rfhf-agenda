@@ -24,6 +24,8 @@ def fingerprint(entry):
           'besoccer_team_source','besoccer_player_source','_identity_revision','_activation_revision')
     value={k:entry.get(k) for k in keys}
     if entry.get('additional_team_sources'):value['additional_team_sources']=entry['additional_team_sources']
+    if entry.get('awaiting_team_source'):
+        value.update({k:entry.get(k) for k in ('awaiting_team_source','reported_club','reported_squad','reported_league','reported_team')})
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 
