@@ -36,6 +36,11 @@ jobs:
           python -m unittest discover -s tests
       - name: Reservar tiempo para guardar y publicar el avance
         run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 900 ))" >> "$GITHUB_ENV"
+      - name: Recoger cambios deportivos de Hundra OS
+        continue-on-error: true
+        env:
+          HUNDRA_RFHF_SYNC_KEY: ${{ secrets.HUNDRA_RFHF_SYNC_KEY }}
+        run: python scripts/sync_hundra.py
       - name: Aplicar cartera guardada por Antonio
         continue-on-error: true
         run: python scripts/registry_remote.py --priority --watch-intake

@@ -31,6 +31,11 @@ jobs:
       - run: npm test
       - name: Reservar tiempo para publicar el avance
         run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 720 ))" >> "$GITHUB_ENV"
+      - name: Recoger cambios deportivos de Hundra OS
+        continue-on-error: true
+        env:
+          HUNDRA_RFHF_SYNC_KEY: ${{ secrets.HUNDRA_RFHF_SYNC_KEY }}
+        run: python scripts/sync_hundra.py
       - name: Aplicar altas bajas y cambios pendientes de Antonio
         id: registry
         continue-on-error: true

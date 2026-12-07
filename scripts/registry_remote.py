@@ -48,6 +48,11 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
             continue
         try:
             before=previous_rows.get(id,{})
+            if entry.get('awaiting_team_source') and not entry.get('source'):
+                if existing:
+                    existing['active']=False
+                results.append({'id':id,'state':'pending','message':'Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.','checked_at':now(),'control_fingerprint':fingerprint(entry)})
+                continue
             if selected_ids is not None and (id not in selected_ids or stop_network):
                 corrected=existing and entry.get('_identity_revision') and entry['_identity_revision']!=existing.get('identity_revision')
                 if corrected:existing['active']=False
