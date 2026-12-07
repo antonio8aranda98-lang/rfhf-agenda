@@ -39,6 +39,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - name: Recoger cambios deportivos de Hundra OS
+        continue-on-error: true
+        env:
+          HUNDRA_RFHF_SYNC_KEY: ${{ secrets.HUNDRA_RFHF_SYNC_KEY }}
+        run: python scripts/sync_hundra.py
       - id: check
         run: python scripts/registry_remote.py --check
   update:

@@ -5,6 +5,7 @@ import signal
 import sys
 import urllib.error
 import urllib.request
+from sync_hundra import sync as sync_hundra
 
 BASE = 'https://api.github.com/repos/antonio8aranda98-lang/rfhf-agenda'
 WORKFLOW = 'valencia-horarios.yml'
@@ -51,6 +52,15 @@ def main():
     previous = signal.signal(signal.SIGALRM, deadline)
     signal.alarm(50)
     try:
+        # Reuse the already authorized Render trigger. The dedicated sports
+        # credential stays in Render; GitHub never needs it to process the
+        # resulting portfolio revision. A source outage must not stop fixtures.
+        try:
+            result = sync_hundra()
+            if result['state'] == 'ok':
+                print('Cartera de Hundra OS comprobada.')
+        except Exception:
+            print('Hundra OS no está disponible; se conserva la cartera y se reintentará.')
         print(dispatch(os.environ.get('RFHF_DISPATCH_TOKEN', '')))
     except urllib.error.HTTPError as error:
         print('GitHub rechazó el disparo: HTTP ' + str(error.code), file=sys.stderr)
