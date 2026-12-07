@@ -5,7 +5,7 @@
     {
       "name": "Jorge Martín Andrés",
       "federation": "madrid",
-      "collaborator": "Rafael Fernández",
+      "collaborator": "Rafael Fernandez",
       "official_name": "MARTIN ANDRES, JORGE",
       "team": "E.F. CIUDAD DE GETAFE B",
       "team_id": "2023",
@@ -355,7 +355,7 @@
       "id": "p-503ca4d5-034e-4e88-aa1a-c8a1cd79b4be",
       "name": "Cristiano Briceño",
       "federation": "madrid",
-      "collaborator": "Rafa Mancheño",
+      "collaborator": "Sergio Martin",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -1573,7 +1573,7 @@
       "id": "p-85788fbf-28ec-422a-bb16-b627987f3fb4",
       "name": "Alessandro Koncz",
       "federation": "madrid",
-      "collaborator": "Jesús Sánchez",
+      "collaborator": "Jesus Sanchez",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil",
@@ -2291,7 +2291,7 @@
       "id": "p-1ea87a98-2ea7-430d-8f89-1de47c8e8026",
       "name": "Alvaro Sandoval",
       "federation": "valencia",
-      "collaborator": "JOSEJA",
+      "collaborator": "Jose Javier Amat",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -2687,7 +2687,7 @@
       "id": "p-787af8bf-494e-43a7-8f50-97c240e4efd6",
       "name": "Hector Tomas Hurtado",
       "federation": "murcia",
-      "collaborator": "Iván Macià",
+      "collaborator": "Ivan Macia",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -2897,5 +2897,5 @@
       "active": true
     }
   ],
-  "registry_revision": 35
+  "registry_revision": 36
 }
