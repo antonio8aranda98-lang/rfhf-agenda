@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink} from '../scripts/hundraos/portfolio.mjs';
+import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink,approveExactLinks,selectSyncSnapshot} from '../scripts/hundraos/portfolio.mjs';
 const at=new Date('2026-12-07T10:00:00Z'),season='2026-2027';
 const person={id:'os-01',state:'active',name:'Persona Ficticia Ejemplo',territory:'Alicante',collaborator:'Colaborador Demo',club:'Club Demo',team:'Juvenil A',league:'Primera',age_category:'juvenil'};
 const snap=(players=[person],extra={})=>({schema_version:1,complete:true,scope:['madrid','catalunya','murcia','valencia'],season,generated_at:at.toISOString(),players,...extra});
@@ -77,4 +77,24 @@ test('una abreviatura de OS no sobrescribe al vincular el nombre oficial complet
  const portfolio={season,players:[{id:'existing',name:person.name+' Apellido',federation:'valencia',collaborator:person.collaborator,source:'official',age_category:'juvenil'}]};
  const preview=sync(portfolio);const approved=approveLink(preview.state,preview.portfolio,snap(),{os_id:'os-01',rfhf_id:'existing'},at);
  const result=sync(portfolio,approved);assert.equal(result.changed,false);assert.equal(result.portfolio.players[0].name,person.name+' Apellido');
+});
+
+test('la entrega nueva exige frescura; la aprobación usa solo una lectura privada reciente',()=>{
+ const input=snap();
+ assert.equal(selectSyncSnapshot({},input,season,at).input,input);
+ assert.throws(()=>selectSyncSnapshot({},input,season,new Date(at.getTime()+6*60_000)));
+ assert.equal(selectSyncSnapshot({source_snapshot:input},undefined,season,new Date(at.getTime()+16*60_000)).input,input);
+ assert.throws(()=>selectSyncSnapshot({source_snapshot:input},undefined,season,new Date(at.getTime()+21*60_000)));
+ assert.throws(()=>selectSyncSnapshot({},undefined,season,at));
+ assert.throws(()=>selectSyncSnapshot({source_snapshot:{...input,complete:false}},undefined,season,at));
+});
+
+test('la vinculación conjunta solo acepta nombre completo único y territorio, conservando fuentes',()=>{
+ const p={id:'p-existing',name:person.name,federation:'valencia',source:'official-source'};
+ const input=snap([person,{...person,id:'os-partial',name:'Persona Ejemplo'},{...person,id:'os-other-zone',territory:'Madrid'}]);
+ const state=approveExactLinks({version:1,links:{}},{season,players:[p]},input,at);
+ assert.equal(state.links['os-01'].rfhf_id,p.id);assert.equal(Object.keys(state.links).length,1);
+ assert.equal(p.source,'official-source');
+ const ambiguous=approveExactLinks({version:1,links:{}},{season,players:[p,{...p,id:'p-duplicate'}]},snap(),at);
+ assert.equal(Object.keys(ambiguous.links).length,0);
 });

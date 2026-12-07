@@ -31,6 +31,14 @@ export function validateSnapshot(input,season,at=new Date()){
   });
   return {generated_at:input.generated_at,season,players};
 }
+// Received snapshots are always validated against the current clock. Antonio
+// can approve an identity against the last private, already validated reading.
+export function selectSyncSnapshot(privateState,received,season,now=new Date()){
+  if(received!==undefined){validateSnapshot(received,season,now);return {input:received,at:now};}
+  const input=privateState.source_snapshot,generated=Date.parse(input?.generated_at??'');
+  if(!Number.isFinite(generated)||now.getTime()-generated>20*60_000||generated-now.getTime()>5*60_000)throw Error('Todavía no hay una lectura reciente de Hundra OS. La conexión se comprueba cada 15 minutos.');
+  const at=new Date(generated);validateSnapshot(input,season,at);return {input,at};
+}
 /** @param {any} portfolio @param {any} privateState @param {any} input @param {{newId?:()=>string,at?:Date,revision?:number}} options */
 export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(),revision=1}={}){
   const snapshot=validateSnapshot(input,portfolio.season,at);
@@ -109,4 +117,16 @@ export function approveLink(state,portfolio,snapshot,{os_id,rfhf_id},at=new Date
   // are detected relative to the explicitly accepted initial OS team tuple.
   delete next.generated_at;
   return next;
+}
+
+export function approveExactLinks(state,portfolio,snapshot,at=new Date()){
+ const parsed=validateSnapshot(snapshot,portfolio.season,at);
+ let next=structuredClone(state);
+ for(const entry of parsed.players){
+  if(entry.state!=='active'||next.links[entry.id])continue;
+  const candidates=portfolio.players.filter(p=>p.federation===entry.federation&&nameKey(p.name)===nameKey(entry.name));
+  if(candidates.length!==1||Object.values(next.links).some(b=>b.rfhf_id===candidates[0].id))continue;
+  next=approveLink(next,portfolio,snapshot,{os_id:entry.id,rfhf_id:candidates[0].id},at);
+ }
+ return next;
 }
