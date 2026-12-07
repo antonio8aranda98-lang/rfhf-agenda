@@ -2252,7 +2252,7 @@
       "id": "p-f3e06e47-95f3-410b-ba9d-88a1fed205c7",
       "name": "Izan Ros Soler",
       "federation": "valencia",
-      "collaborator": "FEDE",
+      "collaborator": "Federico Ruiz",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -2900,5 +2900,5 @@
       "age_category": "juvenil"
     }
   ],
-  "registry_revision": 38
+  "registry_revision": 39
 }

@@ -1,16 +1,29 @@
 {
   "schema_version": 1,
   "resolver_version": 11,
-  "revision": 38,
-  "checked_at": "2026-12-07T12:27:07+00:00",
+  "revision": 39,
+  "checked_at": "2026-12-07T12:29:25+00:00",
   "players": [
     {
-      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
-      "state": "verified",
-      "checked_at": "2026-12-07T12:27:07+00:00",
-      "control_fingerprint": "5248ff98974262c105500916710cd3e328ff9bc3dcce0c0dc307a4889bcf5d11",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-07T12:27:08+00:00"
+      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-07T12:29:19+00:00",
+      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda"
+    },
+    {
+      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-07T12:29:22+00:00",
+      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec"
+    },
+    {
+      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-07T12:29:25+00:00",
+      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7"
     },
     {
       "id": "jorge-martin-andres",
@@ -128,22 +141,6 @@
       "state": "verified"
     },
     {
-      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-07T12:01:26+00:00",
-      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda",
-      "waiting_priority": true
-    },
-    {
-      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-07T12:01:28+00:00",
-      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec",
-      "waiting_priority": true
-    },
-    {
       "id": "p-9ea90a43-7cbd-4983-ab53-08bf0eaa584d",
       "state": "verified"
     },
@@ -222,14 +219,6 @@
     {
       "id": "p-93ad6552-db56-4c11-97e0-54f274b6cb7b",
       "state": "verified"
-    },
-    {
-      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-07T12:01:30+00:00",
-      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7",
-      "waiting_priority": true
     },
     {
       "id": "p-32d2dfc7-11bf-4956-a267-59fda04aae64",
@@ -692,6 +681,14 @@
       "waiting_priority": true
     },
     {
+      "id": "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90",
+      "state": "verified",
+      "checked_at": "2026-12-07T12:27:07+00:00",
+      "control_fingerprint": "5248ff98974262c105500916710cd3e328ff9bc3dcce0c0dc307a4889bcf5d11",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-07T12:27:08+00:00"
+    },
+    {
       "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
       "state": "pending",
       "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
@@ -710,7 +707,7 @@
       "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
       "state": "pending",
       "message": "Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.",
-      "checked_at": "2026-12-07T12:27:07+00:00",
+      "checked_at": "2026-12-07T12:29:25+00:00",
       "control_fingerprint": "14fad9514c0c408ec7740128d9467727952fb6805c9bf667ed619b2fee8e5a79"
     },
     {
@@ -721,14 +718,14 @@
       "id": "p-ae8d5dc8-e1e3-41b9-9b1c-cac811efad5f",
       "state": "pending",
       "message": "Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.",
-      "checked_at": "2026-12-07T12:27:07+00:00",
+      "checked_at": "2026-12-07T12:29:25+00:00",
       "control_fingerprint": "427fdd71d9ccd0eefa540c4c1477b054c60f46ce37dededa1c3b5a258bbba31d"
     },
     {
       "id": "p-1a139b1b-7555-4683-9ab1-4eea5c475d0e",
       "state": "pending",
       "message": "Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.",
-      "checked_at": "2026-12-07T12:27:07+00:00",
+      "checked_at": "2026-12-07T12:29:25+00:00",
       "control_fingerprint": "c1ebd8a816c53986c5965ba2036685653bb0050315a084cf018ef3d026d57f6e"
     },
     {
@@ -747,12 +744,10 @@
       "id": "p-7580066c-951b-4b9f-9dc0-818921201697",
       "state": "pending",
       "message": "Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.",
-      "checked_at": "2026-12-07T12:27:07+00:00",
+      "checked_at": "2026-12-07T12:29:25+00:00",
       "control_fingerprint": "eeb821dc9eee24369788134c91f3713e1069938b8cee3ea4c5e90367aea1449b"
     }
   ],
   "intake_mode": "processed",
-  "intake_ids": [
-    "p-e36a1410-b4d7-45a5-90ac-beaf33ec1e90"
-  ]
+  "intake_ids": []
 }
