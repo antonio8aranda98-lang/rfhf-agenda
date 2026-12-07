@@ -14,6 +14,8 @@ Las altas se identifican en la plantilla federativa y se comprueba su calendario
 
 El registro deseado se guarda en D1. Su endpoint de lectura contiene solo datos deportivos y asignaciones que el propietario autorizó como públicos. `scripts/registry_remote.py` genera el registro federativo validado en `data/roster.json`, retira inactivos de partidos compartidos y publica estados en `docs/data/registry-status.json`. Un fallo de red conserva la última cartera válida. El código del panel vive en el checkout independiente e ignorado `admin-site/`, enlazado a su repositorio de Sites; las credenciales no se guardan en los repositorios.
 
+Las altas y los cambios de club recibidos desde Hundra OS buscan automáticamente su equipo oficial usando nombre completo, club, filial y liga, sin pedir un enlace. Solo se publica un resultado único con identidad, temporada y calendario verificados. Los bloqueos de la federación, las fichas aún no publicadas y las coincidencias ambiguas quedan pendientes y se reintentan; no se mantiene el calendario del club anterior. Las asignaciones conservan la verificación existente.
+
 [Guía de gestión](documentation/gestion.md).
 
 ## Datos y cobertura

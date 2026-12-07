@@ -12,7 +12,7 @@ from besoccer_data import FIELDS, PublicBeSoccer, resolve as resolve_besoccer
 from intake_priority import plan as intake_plan, fingerprint, IntakeWatch, IntakeYield
 
 REGISTRY = 'https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/registry'
-RESOLVER_VERSION = 11
+RESOLVER_VERSION = 12
 
 
 def fetch_registry():
@@ -29,13 +29,15 @@ def fetch_registry():
     return data
 
 
-def reconcile(current, desired, resolver=resolve_player, revalidate=None, selected_ids=None, previous_status=None):
+def reconcile(current, desired, resolver=resolve_player, revalidate=None, selected_ids=None, previous_status=None, discovery=None):
     if current['season'] != desired['season']:
         raise ValueError('El registro remoto tiene otra temporada; revisar la configuración')
     updated = copy.deepcopy(current)
     known = {p['id']:p for p in updated['players']}
     results = []
     clients = {}
+    from team_discovery import TeamDiscovery
+    discovery = discovery or TeamDiscovery(clients)
     previous_rows={p['id']:p for p in (previous_status or {}).get('players',[])}
     stop_network=False
     ordered=sorted(desired['players'],key=lambda p:selected_ids is not None and p['id'] not in selected_ids)
@@ -48,10 +50,17 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
             continue
         try:
             before=previous_rows.get(id,{})
-            if entry.get('awaiting_team_source') and not entry.get('source'):
+            automatic = bool(entry.get('awaiting_team_source') and not entry.get('source'))
+            cached_discovery = bool(automatic and existing and existing.get('active',True)
+                                    and existing.get('discovery_fingerprint')==fingerprint(entry))
+            if automatic and not cached_discovery:
                 if existing:
                     existing['active']=False
-                results.append({'id':id,'state':'pending','message':'Alta o cambio de club recibido desde Hundra OS. Falta vincular la ficha oficial del equipo y su categoría; no se publica el calendario anterior.','checked_at':now(),'control_fingerprint':fingerprint(entry)})
+            if cached_discovery:
+                existing['collaborator']=text(entry.get('collaborator'),'Colaborador')
+                results.append({'id':id,'state':'verified','checked_at':before.get('checked_at') or now(),
+                                'automatic_source':existing['discovered_team_source'],'control_fingerprint':fingerprint(entry),
+                                'priority_calendar':bool(before.get('priority_calendar')) or (selected_ids is not None and id in selected_ids)})
                 continue
             if selected_ids is not None and (id not in selected_ids or stop_network):
                 corrected=existing and entry.get('_identity_revision') and entry['_identity_revision']!=existing.get('identity_revision')
@@ -69,6 +78,18 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                 if before.get('state')=='pending' and not row.get('checked_at'):
                     row['checked_at']=(previous_status or {}).get('checked_at')
                 results.append(row)
+                continue
+            if automatic:
+                without_self={**updated,'players':[p for p in updated['players'] if p['id']!=id]}
+                verified=discovery.resolve(entry,without_self,desired,resolver)
+                verified.update(id=id,active=True,discovery_fingerprint=fingerprint(entry))
+                if entry.get('_identity_revision'):verified['identity_revision']=entry['_identity_revision']
+                if existing:
+                    existing.clear();existing.update(verified)
+                else:
+                    updated['players'].append(verified);known[id]=verified
+                results.append({'id':id,'state':'verified','checked_at':now(),'control_fingerprint':fingerprint(entry),
+                                'automatic_source':verified['discovered_team_source'],'priority_calendar':selected_ids is not None})
                 continue
             if existing and entry.get('_identity_revision') and entry['_identity_revision']!=existing.get('identity_revision'):
                 existing['active']=False
