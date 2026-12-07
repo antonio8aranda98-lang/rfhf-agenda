@@ -744,6 +744,6 @@
       "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
     }
   ],
-  "intake_mode": "priority",
+  "intake_mode": "processed",
   "intake_ids": []
 }
