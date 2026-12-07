@@ -1633,7 +1633,7 @@
       "id": "p-882f5095-1c86-47c9-b30f-070a59fb5964",
       "name": "Daniel Gomez Rojo",
       "federation": "madrid",
-      "collaborator": "Jesus Sanchez",
+      "collaborator": "Roberto Sierra",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil",
@@ -2900,5 +2900,5 @@
       "age_category": "juvenil"
     }
   ],
-  "registry_revision": 41
+  "registry_revision": 42
 }
