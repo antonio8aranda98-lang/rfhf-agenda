@@ -4,6 +4,7 @@ import os
 import urllib.request
 
 URL='https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/hundra-sync'
+EXPORT_URL='https://app.hundraos.com/api/integrations/rfhf'
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -17,9 +18,20 @@ def sync(key=None,opener=None):
         return {'state':'disabled'}
     if not 43<=len(key)<=256 or any(ord(c)<33 or ord(c)>126 for c in key):
         raise ValueError('Configuración de sincronización no válida')
-    request=urllib.request.Request(URL,data=b'{}',method='POST',headers={
+    transport=opener or urllib.request.build_opener(NoRedirect())
+    # Render performs this read: OS deliberately rejects cross-Worker traffic.
+    # Fixed destinations and no redirects keep the credential at its two owners.
+    export=urllib.request.Request(EXPORT_URL,headers={'Authorization':'Bearer '+key,'Accept':'application/json','User-Agent':'RFHF-Agenda/1.0'})
+    with transport.open(export,timeout=12) as response:
+        if response.url!=EXPORT_URL:raise ValueError('Origen deportivo no válido')
+        raw=response.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError('Exportación demasiado grande')
+        snapshot=json.loads(raw)
+        if not isinstance(snapshot,dict) or snapshot.get('complete') is not True or snapshot.get('schema_version')!=1:
+            raise ValueError('Exportación incompleta')
+    request=urllib.request.Request(URL,data=json.dumps({'snapshot':snapshot},ensure_ascii=False).encode(),method='POST',headers={
         'Authorization':'Bearer '+key,'Accept':'application/json','Content-Type':'application/json','User-Agent':'RFHF-Agenda/1.0'})
-    with (opener or urllib.request.build_opener(NoRedirect())).open(request,timeout=25) as response:
+    with transport.open(request,timeout=12) as response:
         if response.url!=URL:
             raise ValueError('Destino de sincronización no válido')
         raw=response.read(4097)

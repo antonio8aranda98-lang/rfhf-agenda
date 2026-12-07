@@ -3,13 +3,13 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from sync_hundra import sync,URL,NoRedirect
+from sync_hundra import sync,URL,EXPORT_URL,NoRedirect
 from registry_remote import reconcile
 
 
 class Reply:
     url=URL
-    def __init__(self,result):self.result=result
+    def __init__(self,result,url=URL):self.result=result;self.url=url
     def __enter__(self):return self
     def __exit__(self,*args):pass
     def read(self,limit):return json.dumps(self.result).encode()[:limit]
@@ -21,20 +21,39 @@ class HundraSyncTests(unittest.TestCase):
             def open(self,*args,**kwargs):raise AssertionError('No network')
         self.assertEqual(sync('',Bad()),{'state':'disabled'})
 
-    def test_only_calls_fixed_trigger_and_never_accepts_os_player_data_from_runner(self):
+    def test_reads_fixed_os_export_then_delivers_only_that_snapshot(self):
+        exported={'schema_version':1,'complete':True,'players':[]}
         class Fake:
+            def __init__(self):self.requests=[]
             def open(self,request,timeout):
-                self.request=request;self.timeout=timeout;return Reply({'ok':True,'changed':True})
+                self.requests.append(request)
+                self.assert_timeout=timeout
+                if request.full_url==EXPORT_URL:return Reply(exported,EXPORT_URL)
+                return Reply({'ok':True,'changed':True})
         fake=Fake();self.assertEqual(sync('x'*43,fake),{'state':'ok','changed':True})
-        self.assertEqual(fake.request.full_url,URL);self.assertEqual(fake.request.data,b'{}');self.assertEqual(fake.timeout,25)
+        self.assertEqual([r.full_url for r in fake.requests],[EXPORT_URL,URL])
+        self.assertIsNone(fake.requests[0].data)
+        self.assertEqual(json.loads(fake.requests[1].data),{'snapshot':exported})
+        self.assertEqual(fake.assert_timeout,12)
+
+    def test_incomplete_or_wrong_origin_export_never_reaches_receiver(self):
+        for exported,url in [({'complete':False},EXPORT_URL),({'schema_version':1,'complete':True},'https://example.invalid')]:
+            class Fake:
+                count=0
+                def open(self,request,timeout):self.count+=1;return Reply(exported,url)
+            fake=Fake()
+            with self.assertRaises(ValueError):sync('x'*43,fake)
+            self.assertEqual(fake.count,1)
 
     def test_redirect_is_never_followed_with_service_authorization(self):
         self.assertIsNone(NoRedirect().redirect_request(None,None,302,'',{},'https://example.invalid'))
 
     def test_failed_or_oversized_response_is_not_a_success(self):
         class Fake:
-            def __init__(self,result):self.result=result
-            def open(self,*args,**kwargs):return Reply(self.result)
+            def __init__(self,result,url=URL):self.result=result;self.url=url
+            def open(self,request,**kwargs):
+                if request.full_url==EXPORT_URL:return Reply({'schema_version':1,'complete':True},EXPORT_URL)
+                return Reply(self.result)
         for result in [{'ok':False},{'ok':True,'padding':'x'*5000}]:
             with self.assertRaises(ValueError):sync('x'*43,Fake(result))
 
