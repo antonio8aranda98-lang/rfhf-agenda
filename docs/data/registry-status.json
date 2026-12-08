@@ -2,28 +2,21 @@
   "schema_version": 1,
   "resolver_version": 12,
   "revision": 42,
-  "checked_at": "2026-12-08T21:03:11+00:00",
+  "checked_at": "2026-12-08T21:45:51+00:00",
   "players": [
     {
-      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
+      "id": "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-08T21:03:07+00:00",
-      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda"
+      "message": "La ficha no identifica una única competición para ese equipo",
+      "checked_at": "2026-12-08T21:45:51+00:00",
+      "control_fingerprint": "4716d5d22211deff9d213911079d16f64fb20d421fb21eef8d200c23ebd02d9d"
     },
     {
-      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
+      "id": "p-7580066c-951b-4b9f-9dc0-818921201697",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-08T21:03:09+00:00",
-      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec"
-    },
-    {
-      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-08T21:03:11+00:00",
-      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7"
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-08T21:45:51+00:00",
+      "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
     },
     {
       "id": "jorge-martin-andres",
@@ -141,6 +134,22 @@
       "state": "verified"
     },
     {
+      "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-08T21:03:07+00:00",
+      "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda",
+      "waiting_priority": true
+    },
+    {
+      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-08T21:03:09+00:00",
+      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec",
+      "waiting_priority": true
+    },
+    {
       "id": "p-9ea90a43-7cbd-4983-ab53-08bf0eaa584d",
       "state": "verified"
     },
@@ -221,6 +230,14 @@
       "state": "verified"
     },
     {
+      "id": "p-55f262d8-87f8-49eb-b9f1-af9bf0dbfe08",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-08T21:03:11+00:00",
+      "control_fingerprint": "4963f265b931b56b2670034b7eb4108a613b6372106881c889a5d04eb7f804d7",
+      "waiting_priority": true
+    },
+    {
       "id": "p-32d2dfc7-11bf-4956-a267-59fda04aae64",
       "state": "verified"
     },
@@ -291,13 +308,6 @@
     {
       "id": "p-30526fbe-539f-4f16-8ac4-d0411f729499",
       "state": "verified"
-    },
-    {
-      "id": "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e",
-      "state": "pending",
-      "message": "La ficha no identifica una única competición para ese equipo",
-      "checked_at": "2026-12-08T16:02:31+00:00",
-      "control_fingerprint": "4716d5d22211deff9d213911079d16f64fb20d421fb21eef8d200c23ebd02d9d"
     },
     {
       "id": "p-074fd601-5fdb-412c-b493-564bb61f64d0",
@@ -735,13 +745,6 @@
     {
       "id": "p-19ad7cc6-dc06-4a1b-bf14-dca1aee058b5",
       "state": "inactive"
-    },
-    {
-      "id": "p-7580066c-951b-4b9f-9dc0-818921201697",
-      "state": "pending",
-      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
-      "checked_at": "2026-12-08T16:02:31+00:00",
-      "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
     }
   ],
   "intake_mode": "processed",
