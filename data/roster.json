@@ -925,7 +925,7 @@
       "id": "p-632261c9-319a-4e34-ad8e-3b293b900f19",
       "name": "Alfredo Conde De La Plaza",
       "federation": "madrid",
-      "collaborator": "Sergio Martin",
+      "collaborator": "Mario Rodriguez",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -944,7 +944,7 @@
       "id": "p-89e40494-578f-4315-bb91-4100ba2f6929",
       "name": "Aitor Perez Zuñiga",
       "federation": "madrid",
-      "collaborator": "Mario Rodriguez",
+      "collaborator": "Roberto Sierra",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -2900,5 +2900,5 @@
       "age_category": "juvenil"
     }
   ],
-  "registry_revision": 44
+  "registry_revision": 45
 }
