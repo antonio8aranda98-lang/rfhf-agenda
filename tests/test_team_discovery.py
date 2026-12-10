@@ -74,10 +74,15 @@ class DiscoveryTests(unittest.TestCase):
         with patch.dict('registry.ADAPTERS',{'madrid':lambda *a:{'matches':[{'id':'match'}]}}):
             updated,status=reconcile(self.roster,self.desired,discovery=finder)
             self.assertEqual(status['players'][0]['state'],'verified');self.assertEqual(updated['players'][0]['player_id'],'321')
-            for name in ['OTRA PERSONA FICTICIA','PERSONA FICTICIA', 'PERSONA FICTICIA APELLIDOS OTRO']:
+            for name in ['OTRA PERSONA FICTICIA', 'PERSONA FICTICIA APELLIDOS OTRO']:
                 desired=copy.deepcopy(self.desired);desired['players'][0]['name']=name
                 updated,status=reconcile(self.roster,desired,discovery=finder)
                 self.assertEqual(updated['players'],[]);self.assertEqual(status['players'][0]['state'],'pending')
+            desired=copy.deepcopy(self.desired);desired['players'][0]['name']='PERSONA FICTICIA'
+            updated,status=reconcile(self.roster,desired,discovery=finder)
+            self.assertEqual(status['players'][0]['state'],'verified')
+            self.assertEqual(updated['players'][0]['player_id'],'321')
+            self.assertEqual(updated['players'][0]['id'],desired['players'][0]['id'])
         self.assertTrue(all(url.startswith('https://www.rffm.es/') for url in raw.calls))
 
     def test_no_team_is_pending_without_requests_and_missing_old_metadata_is_safe(self):
