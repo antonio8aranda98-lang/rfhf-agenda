@@ -118,6 +118,18 @@ class RepairTests(unittest.TestCase):
         shared=type('Shared',(),{'_community_backup':Fake()})()
         with self.assertRaisesRegex(ValueError,'nombre completo'):resolve(P,R,shared)
 
+    def test_calendar_only_teammate_does_not_block_a_new_verified_identity(self):
+        from registry import resolve_player
+        class Paused:
+            def get(self,*args,**kwargs):raise ValueError('Consultas en pausa')
+        verified={**P,'id':'generated','player_id':'99','official_name':'EJEMPLO, PERSONA','team_age_category':'juvenil','identity_provider':'El Balón de la Comunitat'}
+        request={**P,'match_duration':90,'age_category':'juvenil'}
+        roster={'season':'2026-2027','players':[{'id':'other','name':'Otro Jugador','federation':'valencia','registration_status':'pending'}]}
+        with patch('valencia_data.PublicFFCV',side_effect=ValueError('Consultas en pausa')),patch('community_backup.resolve',return_value=verified),patch('community_backup.calendar',return_value=[M]):
+            result=resolve_player(request,roster,Paused());self.assertEqual(result['player_id'],'99')
+            roster['players'][0]['official_name']='EJEMPLO, PERSONA'
+            with self.assertRaisesRegex(ValueError,'ya está registrado'):resolve_player(request,roster,Paused())
+
     def test_catalan_independent_source_rejects_cross_host_or_historical_team(self):
         for url in ['https://evil.invalid/equipo/demo','https://wanafutbol.com/equipo/demo?temporada=2025-2026','http://wanafutbol.com/equipo/demo','https://user@wanafutbol.com/equipo/demo']:
             with self.assertRaises(ValueError):safe(url,r'/equipo/[a-z0-9-]+')
