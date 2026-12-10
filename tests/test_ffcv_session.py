@@ -111,6 +111,12 @@ class SportingAPI:
 
 
 class FFCVIdentityTests(unittest.TestCase):
+    def test_missing_second_surname_still_requires_the_individual_profile(self):
+        api = SportingAPI()
+        result = resolve_ffcv(api, self.request('Christian Perez', '17737'), '2026-2027', name_key)
+        self.assertEqual(result['player_id'], api.player)
+        self.assertEqual(result['official_name'], api.name)
+
     def request(self, name, team):
         return {'name': name, 'source': BASE + 'equipos/equipo.php?cod_equipo=' + team}
 

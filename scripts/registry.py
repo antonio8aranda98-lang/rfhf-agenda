@@ -3,6 +3,7 @@ import copy
 import json
 import os
 import re
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from urllib.error import HTTPError
@@ -39,7 +40,17 @@ def name_key(name):
 
 
 def unique_name(names, requested):
-    found = [name for name in names if name_key(name) == name_key(requested)]
+    wanted = Counter(name_key(requested))
+    # A missing second surname is not an identity conflict. Keep every supplied
+    # whole word and require one candidate in this team's roster; never fuzzy
+    # match spelling, initials, or choose among compatible homonyms.
+    meaningful = set(wanted) - {'DE', 'DEL', 'LA', 'LAS', 'LOS', 'Y', 'DA', 'DO', 'DOS', 'DI'}
+    found = []
+    for name in names:
+        available = Counter(name_key(name))
+        complete = len(meaningful) >= 2 and not (wanted - available)
+        if wanted and (wanted == available or complete):
+            found.append(name)
     if len(found) != 1:
         raise ValueError('No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.')
     return found[0]
@@ -116,7 +127,10 @@ def resolve_player(request, roster, client=None):
             source=rffm_player_url(player_source);player_id=source.rsplit('/',1)[1]
             pdata=client.next_props(source)['player'];official_name=pdata.get('nombre_jugador','')
             if not rffm_identity_matches(name,official_name,player_id,team_id,roster['season']):
-                raise ValueError('El nombre facilitado no coincide con la ficha individual RFFM')
+                candidate=unique_name([p['nombre'] for p in members],name)
+                member=next(p for p in members if p['nombre']==candidate)
+                if str(member['cod_jugador'])!=player_id or name_key(candidate)!=name_key(official_name):
+                    raise ValueError('El nombre facilitado no coincide con la ficha individual RFFM')
             if str(pdata.get('codigo_jugador'))!=player_id:raise ValueError('La ficha no confirma el identificador individual')
         else:
             official_name = unique_name([p['nombre'] for p in members], name)
@@ -124,6 +138,9 @@ def resolve_player(request, roster, client=None):
             player_id = str(member['cod_jugador'])
             source = 'https://www.rffm.es/fichajugador/' + player_id
             pdata = client.next_props(source)['player']
+            if (pdata.get('codigo_jugador') is not None and str(pdata['codigo_jugador'])!=player_id or
+                pdata.get('nombre_jugador') and name_key(pdata['nombre_jugador'])!=name_key(official_name)):
+                raise ValueError('La ficha individual RFFM no confirma la identidad de la plantilla')
         listed=any(str(p['cod_jugador'])==player_id for p in members)
         if pdata.get('nombre_temporada') != roster['season']:
             raise ValueError('La ficha no corresponde a la temporada de la agenda')

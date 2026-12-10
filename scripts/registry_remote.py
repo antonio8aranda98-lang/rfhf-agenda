@@ -12,7 +12,7 @@ from besoccer_data import FIELDS, PublicBeSoccer, resolve as resolve_besoccer
 from intake_priority import plan as intake_plan, fingerprint, IntakeWatch, IntakeYield
 
 REGISTRY = 'https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/registry'
-RESOLVER_VERSION = 13
+RESOLVER_VERSION = 14
 
 
 def fetch_registry():
