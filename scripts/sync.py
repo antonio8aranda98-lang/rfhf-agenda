@@ -495,6 +495,14 @@ ADAPTERS = {'madrid': madrid, 'catalunya': catalunya, 'murcia': murcia, 'valenci
 
 
 def collect_player(client, secondary_client, player, previous=()):
+    if player.get('registration_status')=='pending':
+        from fixtures_refresh import read_calendar
+        from team_calendar import NOTE
+        return {'matches':read_calendar(client,player),'stats':new_stats(),'logo':None,'calendar_complete':not bool(player.get('calendar_provider')),'source_warning':True,'stats_note':NOTE}
+    if player.get('identity_provider')=='El Balón de la Comunitat':
+        from community_backup import calendar
+        return {'matches':calendar(client,player),'stats':new_stats(),'logo':None,'calendar_complete':True,'source_warning':True,
+                'stats_note':'Identidad y calendario contrastados en El Balón de la Comunitat. Estadísticas oficiales pendientes; no se atribuyen totales de otras competiciones.'}
     from official_sources import PROVIDERS, client_for, adapter as official_adapter
     if player.get('provider') in PROVIDERS:
         return official_adapter(client_for(secondary_client,player['provider']),player,previous)
@@ -604,9 +612,9 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None, 
             public['provider'] = config.get('provider', 'federation')
             public.update({k:old_player[k] for k in ('stats_attempted_at','fixtures_checked_at') if old_player.get(k)})
             public.update({k:copy.deepcopy(config[k]) for k in ('team_id','competition_id','group_id','additional_teams') if config.get(k)})
-            public.update({k:config[k] for k in ('age_category','team_age_category','source_acronym','official_adapter_version','official_display_name') if config.get(k)})
+            public.update({k:config[k] for k in ('age_category','team_age_category','source_acronym','official_adapter_version','official_display_name','identity_provider','identity_source','registration_status','calendar_provider') if config.get(k)})
             public.update({k:config[k] for k in ('besoccer_team_source','besoccer_player_source','player_source','team_source','registration_team','participation_evidence') if config.get(k)})
-            paused=client.retry_after and datetime.fromisoformat(client.retry_after)>datetime.now(timezone.utc)
+            paused=client.retry_after and datetime.fromisoformat(client.retry_after)>datetime.now(timezone.utc) and not config.get('identity_provider')
             if preempted or denied or paused or (focus is not None and config['id'] not in focus):
                 public.update({k:old_player[k] for k in ('stats','logo','stats_note','updated_at','coverage','secondary_stats','secondary_warning','additional_teams','calendar_complete') if k in old_player})
                 if old_player.get('updated_at'):feed['players'].append(public)
@@ -677,6 +685,12 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None, 
         if own:
             primary=team_matches(own,player) if player.get('additional_teams') else own
             player['stats'], player['coverage'] = summarize(primary, player['id'], player.get('stats'),calendar_complete=player.get('calendar_complete') is not False)
+            if player.get('registration_status')=='pending':
+                # Team calendar availability never establishes any individual
+                # zero, including a backup containing only future fixtures.
+                total=player['stats'].get('team_played') if player.get('calendar_complete') is not False else None
+                player['stats']=new_stats();player['stats']['team_played']=total
+                player['coverage'].update(confirmed={},field_checked={},acts_checked=0,minutes_checked=0)
             for scope in (player.get('additional_teams') or []):
                 scope['stats'],scope['coverage']=summarize(team_matches(own,scope),player['id'],calendar_complete=scope.get('calendar_complete') is not False)
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -732,7 +746,7 @@ def apply_roster(feed, roster):
             continue
         if m.get('besoccer_match_id'):
             key = (m['federation'], 'besoccer', m['besoccer_match_id'])
-        elif m['federation'] == 'murcia' or (m['federation']=='catalunya' and m.get('group_id') and m.get('round') is not None):
+        elif m['federation'] in ('murcia','valencia') or (m['federation']=='catalunya' and m.get('group_id') and m.get('round') is not None):
             config = next((p for p in configs if p['id'] in m['player_ids']), {})
             key = (m['federation'], m.get('group_id') or config.get('group_id'), m.get('round'), normalized(m['home']), normalized(m['away']))
         else:

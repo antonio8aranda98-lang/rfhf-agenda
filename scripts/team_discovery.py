@@ -217,7 +217,7 @@ class TeamDiscovery:
             try:self.directories[key]=method(entry,client,roster) if fid=='valencia' else method(entry,client)
             except (ValueError,HTTPError) as error:
                 # Access denial is never a reason to try more URLs this run.
-                if client.blocked or isinstance(error,HTTPError):raise
+                if (client.blocked or isinstance(error,HTTPError)) and not (fid=='valencia' and candidates):raise
                 if not candidates:raise
         candidates+=self.directories.get(key,[])
         candidates={c['source']:c for c in candidates if eligible(entry,c)}
@@ -230,7 +230,7 @@ class TeamDiscovery:
             try:
                 verified=resolver(request,roster,client=client)
             except ValueError:
-                if client.blocked:raise
+                if client.blocked and fid!='valencia':raise
                 continue
             category=verified.get('team_age_category') or team_category(verified.get('competition_label',''))
             if not club_matches(club,verified.get('team','')) or not eligible(entry,{'team':verified.get('team',''),'label':verified.get('competition_label',''),'category':category}):continue

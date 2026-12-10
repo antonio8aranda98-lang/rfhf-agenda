@@ -12,7 +12,7 @@ from besoccer_data import FIELDS, PublicBeSoccer, resolve as resolve_besoccer
 from intake_priority import plan as intake_plan, fingerprint, IntakeWatch, IntakeYield
 
 REGISTRY = 'https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/registry'
-RESOLVER_VERSION = 12
+RESOLVER_VERSION = 13
 
 
 def fetch_registry():
@@ -51,9 +51,10 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
         try:
             before=previous_rows.get(id,{})
             automatic = bool(entry.get('awaiting_team_source') and not entry.get('source'))
-            cached_discovery = bool(automatic and existing and existing.get('active',True)
+            matching_discovery = bool(automatic and existing and existing.get('active',True)
                                     and existing.get('discovery_fingerprint')==fingerprint(entry))
-            if automatic and not cached_discovery:
+            cached_discovery=matching_discovery and existing.get('registration_status')!='pending'
+            if automatic and not matching_discovery:
                 if existing:
                     existing['active']=False
             if cached_discovery:
@@ -73,6 +74,8 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                 pending_control=entry.get('_verification_revision',0)>(previous_status or {}).get('revision',0)
                 if pending_control:state='pending'
                 row={**before,'id':id,'state':state}
+                if corrected or pending_control:
+                    row.pop('calendar_available',None);row.pop('registration_status',None)
                 if state=='pending':row.setdefault('message','Comprobación automática pendiente; se procesan primero las altas nuevas.')
                 if not before or corrected or pending_control or entry.get('_activation_revision',0)>(previous_status or {}).get('revision',0):row['waiting_priority']=True
                 if before.get('state')=='pending' and not row.get('checked_at'):
@@ -91,6 +94,12 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                 results.append({'id':id,'state':'verified','checked_at':now(),'control_fingerprint':fingerprint(entry),
                                 'automatic_source':verified['discovered_team_source'],'priority_calendar':selected_ids is not None})
                 continue
+            if existing and existing.get('registration_status') in ('pending','backup_verified'):
+                request={k:entry[k] for k in ('name','federation','collaborator','source','player_source','match_duration','competition_source','age_category') if entry.get(k) is not None}
+                verified=resolver(request,{**updated,'players':[p for p in updated['players'] if p['id']!=id]})
+                verified['id']=id
+                if entry.get('_identity_revision'):verified['identity_revision']=entry['_identity_revision']
+                existing.clear();existing.update(verified)
             if existing and entry.get('_identity_revision') and entry['_identity_revision']!=existing.get('identity_revision'):
                 existing['active']=False
                 request={k:entry.get(k) for k in ('name','federation','collaborator','source','player_source','match_duration','competition_source','age_category',*FIELDS) if entry.get(k) is not None}
@@ -154,12 +163,40 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                 resolved['additional_teams']=extra
                 resolved['additional_team_sources']=copy.deepcopy(sources)
             results.append({'id':id,'state':'verified','checked_at':now(),'control_fingerprint':fingerprint(entry),
+                            **({'identity_provider':known[id]['identity_provider']} if known.get(id,{}).get('identity_provider') else {}),
                             'priority_calendar':bool(before.get('priority_calendar')) or (selected_ids is not None and id in selected_ids)})
         except IntakeYield:
             stop_network=True
             results.append({**previous_rows.get(id,{}),'id':id,'state':'pending','waiting_priority':True,
                             'message':'Esta comprobación continuará automáticamente en la siguiente ejecución.'})
         except Exception as error:
+            if automatic and entry.get('federation')=='catalunya':
+                try:
+                    from wana_calendar import resolve_team
+                    from team_calendar import NOTE
+                    provisional=resolve_team(entry,updated,clients.setdefault('catalunya',Client(FEDERATIONS['catalunya'][2])))
+                    provisional.update(id=id,discovery_fingerprint=fingerprint(entry))
+                    if entry.get('_identity_revision'):provisional['identity_revision']=entry['_identity_revision']
+                    if existing:existing.clear();existing.update(provisional)
+                    else:updated['players'].append(provisional);known[id]=provisional
+                    results.append({'id':id,'state':'pending','calendar_available':True,'registration_status':'pending','message':NOTE,
+                                    'automatic_source':provisional['source'],'checked_at':now(),'control_fingerprint':fingerprint(entry),'priority_calendar':selected_ids is not None})
+                    continue
+                except IntakeYield:stop_network=True
+                except Exception:pass
+            if isinstance(error,ValueError) and 'No se identifica un único jugador' in str(error) and entry.get('source'):
+                try:
+                    from team_calendar import resolve as requested_team,NOTE
+                    provisional=requested_team(entry,{**updated,'players':[p for p in updated['players'] if p['id']!=id]})
+                    provisional['id']=id
+                    if entry.get('_identity_revision'):provisional['identity_revision']=entry['_identity_revision']
+                    if existing:existing.clear();existing.update(provisional)
+                    else:updated['players'].append(provisional);known[id]=provisional
+                    results.append({'id':id,'state':'pending','calendar_available':True,'registration_status':'pending','message':NOTE,
+                                    'checked_at':now(),'control_fingerprint':fingerprint(entry),'priority_calendar':selected_ids is not None})
+                    continue
+                except IntakeYield:stop_network=True
+                except Exception:pass
             message = str(error)[:350] if isinstance(error, ValueError) else 'La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.'
             results.append({'id':id,'state':'pending','message':message,'checked_at':now(),'control_fingerprint':fingerprint(entry)})
     desired_ids = {p['id'] for p in desired['players']}
@@ -217,7 +254,7 @@ def atomic_json(path, data):
     temporary.replace(path)
 
 
-def main(check=False, priority=False, watch_intake=False):
+def main(check=False, priority=False, watch_intake=False,force_pending=False):
     desired = fetch_registry()
     path = ROOT/'docs/data/registry-status.json'
     status = json.loads(path.read_text()) if path.exists() else {}
@@ -226,7 +263,13 @@ def main(check=False, priority=False, watch_intake=False):
     settings_path = ROOT/'docs/data/settings.json'
     settings = json.loads(settings_path.read_text()) if settings_path.exists() else {}
     intake=intake_plan(desired,status,previous,settings)
-    changed = needed(desired, status) or calendars_due(desired, status, previous, settings) or intake['mode']=='priority'
+    force_pending=force_pending or status.get('resolver_version')!=RESOLVER_VERSION
+    if force_pending:
+        from intake_priority import source_ready
+        pending={p['id'] for p in status.get('players',[]) if p.get('state')=='pending'}
+        forced=[p['id'] for p in desired['players'] if p.get('active',True) and p['id'] in pending and source_ready(p,previous,settings)]
+        intake={'mode':'priority','resolve_ids':list(dict.fromkeys(intake['resolve_ids']+forced)),'calendar_ids':list(dict.fromkeys(intake['calendar_ids']+forced))}
+    changed = force_pending or needed(desired, status) or calendars_due(desired, status, previous, settings) or intake['mode']=='priority'
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as output:
             output.write('changed='+str(changed).lower()+'\n')
@@ -242,7 +285,7 @@ def main(check=False, priority=False, watch_intake=False):
         updated, status = reconcile(current, desired, selected_ids=selected, previous_status=status)
     finally:sync_module.REQUEST_GUARD=guard
     if priority:
-        verified={p['id'] for p in status['players'] if p['state']=='verified'}
+        verified={p['id'] for p in status['players'] if p['state']=='verified' or p.get('calendar_available')}
         status.update(intake_mode=intake['mode'],intake_ids=[id for id in intake['calendar_ids'] if id in verified])
     by_id={p['id']:p for p in current['players']}
     corrected={p['id'] for p in desired['players'] if p.get('_identity_revision') and p['id'] in by_id and p['_identity_revision']!=by_id[p['id']].get('identity_revision')}
@@ -265,4 +308,5 @@ def main(check=False, priority=False, watch_intake=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true')
     parser.add_argument('--priority',action='store_true');parser.add_argument('--watch-intake',action='store_true')
-    args=parser.parse_args();main(args.check,args.priority,args.watch_intake)
+    parser.add_argument('--force-pending',action='store_true')
+    args=parser.parse_args();main(args.check,args.priority,args.watch_intake,args.force_pending)

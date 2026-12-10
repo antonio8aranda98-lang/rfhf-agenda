@@ -230,7 +230,12 @@ def resolve_player(request, roster, client=None):
         result.update(official_name=official_name, source=canonical, team_age_category=category)
     else:
         from valencia_data import PublicFFCV, resolve_ffcv
-        result = resolve_ffcv(PublicFFCV(client), request, roster['season'], name_key)
+        try:result = resolve_ffcv(PublicFFCV(client), request, roster['season'], name_key)
+        except (ValueError,HTTPError) as error:
+            unavailable=isinstance(error,HTTPError) and error.code in (403,429,500,502,503) or any(t in str(error).lower() for t in ('pausa','bloqueado la consulta','no devuelve su token','no ha devuelto una respuesta deportiva'))
+            if not unavailable:raise
+            from community_backup import resolve
+            result=resolve(request,roster,client)
         from categories import DURATION
         duration = DURATION[result['team_age_category']]
     result.update(id=re.sub(r'[^a-z0-9]+', '-', normalized(name).lower()).strip('-') + '-' + fid + '-' + result.get('player_id', result['team_id']),
@@ -239,7 +244,10 @@ def resolve_player(request, roster, client=None):
     if any(p['id'] == result['id'] or (p['federation'] == fid and name_key(p['official_name']) == name_key(result['official_name'])) for p in roster['players']):
         raise ValueError('El jugador ya está registrado. Utiliza cambiar colaborador o reactivar, según corresponda.')
     # A roster name alone is insufficient: check its real normalized calendar.
-    verified = ADAPTERS[fid](client, {**result, 'season': roster['season'], '_calendar_only':True})
+    if result.get('identity_provider'):
+        from community_backup import calendar
+        verified={'matches':calendar(client,{**result,'season':roster['season']})}
+    else:verified = ADAPTERS[fid](client, {**result, 'season': roster['season'], '_calendar_only':True})
     if not verified.get('matches'):
         raise ValueError('No se ha verificado el calendario; el alta permanece pendiente')
     if fid=='madrid' and result.get('requires_participation'):
