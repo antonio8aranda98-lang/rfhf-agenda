@@ -38,6 +38,9 @@ def timestamp(value):
 
 def source_ready(entry,feed,settings=None,at=None):
     at=at or datetime.now(timezone.utc)
+    # A primary-source pause does not block the independent public publisher.
+    # The federation Client still enforces its own Retry-After on every request.
+    if entry.get('federation')=='valencia' and str(entry.get('source') or '').startswith('https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo='):return True
     deadlines=[f.get('retry_after') for f in feed.get('federations',[]) if f['id']==entry['federation']]
     deadlines.append((settings or {}).get('source_pauses',{}).get(entry['federation']))
     return all(not timestamp(d) or timestamp(d)<=at for d in deadlines)
@@ -77,6 +80,8 @@ def plan(desired,status,feed,settings=None,at=None):
         if not source_ready(p,feed,settings,at):continue
         checked=timestamp(row.get('checked_at') or status.get('checked_at'))
         if row.get('state')=='pending' and (not checked or at-checked>=timedelta(minutes=30)):
+            pending.append((row.get('checked_at') or '',p['id']))
+        if row.get('state')=='verified' and row.get('identity_provider') and (not checked or at-checked>=timedelta(hours=4)):
             pending.append((row.get('checked_at') or '',p['id']))
         if row.get('state')=='verified' and p['id'] not in published:
             calendars.append((row.get('calendar_attempted_at') or '',p['id']))

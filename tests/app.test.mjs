@@ -105,3 +105,11 @@ test('unconfirmed old fixture times are not exported or used for overlaps',()=>{
  assert.equal(overlaps(m,{...m,id:'b',schedule_status:'ok'}),false);
  assert.equal(calendarICS([m],new Date('2026-11-26T12:00:00Z')).includes('BEGIN:VEVENT'),false);
 });
+
+test('independent publisher read time is distinct from upstream sync and expires after 24 hours',()=>{
+ const m={id:'fallback',date:'2026-12-12',status:'scheduled',time:'17:00',schedule_status:'ok',schedule_provider:'Public publisher',schedule_evidence_kind:'public_page',schedule_evidence_at:'2026-12-10T12:00:00Z'};
+ const f={matches:[m]};
+ assert.notEqual(applyScheduleFreshness(f,new Date('2026-12-10T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
+ assert.equal(applyScheduleFreshness(f,new Date('2026-12-11T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
+ assert.equal(applyScheduleFreshness({matches:[{...m,schedule_evidence_at:undefined}]},new Date('2026-12-10T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
+});

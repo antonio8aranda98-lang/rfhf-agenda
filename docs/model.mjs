@@ -9,8 +9,8 @@ export function applyScheduleFreshness(feed,at=new Date()) {
   const today=madridToday(at),end=shiftDate(today,14);
   return {...feed,matches:feed.matches.map(m=>{
     if(!m.date||m.date<today||m.date>end||['cancelled','postponed'].includes(m.status))return m;
-    const stamp=m.schedule_provider?m.schedule_upstream_checked_at:m.schedule_checked_at||m.updated_at;
-    const age=at-new Date(stamp),limit=(m.schedule_provider?7*24:24)*3600000;
+    const stamp=m.schedule_provider?(m.schedule_upstream_checked_at||(m.schedule_evidence_kind==='public_page'?m.schedule_evidence_at:null)):m.schedule_checked_at||m.updated_at;
+    const age=at-new Date(stamp),limit=(m.schedule_provider&&!m.schedule_evidence_kind?7*24:24)*3600000;
     const conflict=m.status==='finished'&&m.date>today&&(m.score_home==null||m.score_away==null);
     return conflict||!stamp||!Number.isFinite(age)||age>limit?{...m,schedule_status:'unconfirmed'}:m;
   })};

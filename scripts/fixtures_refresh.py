@@ -34,6 +34,9 @@ def madrid_calendar(client,p):
 
 
 def read_calendar(client,p):
+    if p.get('calendar_provider')=='WanaFutbol':
+        from wana_calendar import calendar
+        return calendar(client,p)
     if p.get('provider'):
         from official_sources import calendar,client_for
         return calendar(client_for(client,p['provider']),p)[0]
@@ -107,7 +110,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                 old=games.get(m['id'])
                 if old and m.get('schedule_provider'):
                     old_stamp=old.get('schedule_upstream_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
-                    try:older=datetime.fromisoformat(m['schedule_upstream_checked_at'])<datetime.fromisoformat(old_stamp)
+                    try:older=datetime.fromisoformat(m.get('schedule_upstream_checked_at') or m.get('schedule_evidence_at'))<datetime.fromisoformat(old_stamp)
                     except (ValueError,TypeError):older=False
                     conflict=any(old.get(k)!=m.get(k) for k in ('date','time')) or normalized(old.get('venue'))!=normalized(m.get('venue'))
                     if older and conflict:raise ValueError('El respaldo es anterior al dato guardado y difiere; se conserva el más reciente')
@@ -118,7 +121,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                     old['schedule_status']='unconfirmed'
             stamp=clock()
             if matches[0].get('schedule_provider'):
-                backups.append({'team':p['team'],'provider':matches[0]['schedule_provider'],'upstream_checked_at':matches[0]['schedule_upstream_checked_at']})
+                backups.append({'team':p['team'],'provider':matches[0]['schedule_provider'],'upstream_checked_at':matches[0].get('schedule_upstream_checked_at'),'public_page_checked_at':matches[0].get('schedule_evidence_at')})
             for m in scoped:
                 m['player_ids']=[o['id'] for o in owners]
                 if m['id'] in fresh:m['player_ids']=sorted(set(m['player_ids']+fresh[m['id']]['player_ids']))
@@ -174,6 +177,9 @@ def main(watch=False):
                 except IntakeYield:break
                 except Exception as e:
                     meta=next(f for f in feed['federations'] if f['id']==fid);meta.update(fixtures_status='error',fixtures_checked_at=now(),fixtures_errors=[{'error':str(e)[:140]}])
+                if next(f for f in feed['federations'] if f['id']==fid).get('fixtures_status')!='ok':
+                    from valencia_fixtures import backup
+                    feed=backup(feed,roster,desired)
             else:feed=refresh_region(feed,roster,desired,fid)
             atomic_json(path,feed)
         atomic_json(path,sync.apply_roster(feed,roster))

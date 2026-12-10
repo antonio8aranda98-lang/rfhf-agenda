@@ -54,6 +54,49 @@ def merge_fixture(previous, fresh, checked_at):
     return result
 
 
+def backup(feed,roster,desired,today=None,clock=now,reader=None):
+    """Independent publisher fallback, including while the FFCV API is paused."""
+    from community_backup import calendar,LABEL
+    from sync import normalized
+    reader=reader or calendar;today=today or datetime.now(MADRID).date()
+    result=copy.deepcopy(feed);groups=scopes_for(roster,desired,feed);shared=Client(BASE)
+    games={m['id']:copy.deepcopy(m) for m in feed['matches']};success=set();errors=[];fresh={}
+    event=lambda m:(str(m.get('group_id')),m.get('round'),str(m.get('home_team_id')),str(m.get('away_team_id')))
+    known={event(m):m['id'] for m in feed['matches'] if m.get('federation')=='valencia'}
+    scopes=[p for owners in groups.values() for p in owners];teams={}
+    for p in scopes:teams.setdefault((p['team_id'],p['group_id']),[]).append(p)
+    for owners in teams.values():
+        p=owners[0]
+        try:
+            matches=reader(shared,p);stamp=clock()
+            for m in matches:
+                m['id']=known.get(event(m),m['id']);old=games.get(m['id'])
+                in_window=lambda value:today.isoformat()<=(value or '')<=(today+timedelta(days=14)).isoformat()
+                if not in_window(m.get('date')) and not (old and in_window(old.get('date'))):continue
+                m['player_ids']=[o['id'] for o in owners]
+                if m['id'] in fresh:m['player_ids']+=fresh[m['id']]['player_ids']
+                for side in ('home','away'):m[side+'_player_ids']=sorted({o['id'] for o in scopes if str(o['team_id'])==str(m.get(side+'_team_id')) and str(o['group_id'])==str(m['group_id'])})
+                m['player_ids']=sorted(set(m['player_ids']+m['home_player_ids']+m['away_player_ids']));m['is_internal_matchup']=bool(m['home_player_ids'] and m['away_player_ids'])
+                old=games.get(m['id'])
+                if old and old.get('venue') and not m.get('venue'):
+                    for field in ('venue','address','locality','latitude','longitude'):m[field]=old.get(field)
+                    m['venue_checked_at']=old.get('venue_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
+                fresh[m['id']]=merge_fixture(old,m,stamp)
+            success.add((p['team_id'],p['group_id']))
+            for public in result['players']:
+                if public['id'] in {o['id'] for o in owners}:public['fixtures_checked_at']=stamp
+        except IntakeYield:break
+        except Exception as error:errors.append({'team':p['team'],'error':str(error)[:160]})
+    games.update(fresh);result['matches']=list(games.values())
+    meta=next(f for f in result['federations'] if f['id']=='valencia')
+    meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success else 'error',
+                fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=len(success),fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
+    if success:meta['fixtures_updated_at']=clock()
+    if success and len(success)==len(teams):meta['fixtures_last_success']=clock()
+    result['generated_at']=clock()
+    return result
+
+
 def refresh(feed, roster, desired, api=None, today=None, clock=now):
     today=today or datetime.now(MADRID).date()
     result=copy.deepcopy(feed)
