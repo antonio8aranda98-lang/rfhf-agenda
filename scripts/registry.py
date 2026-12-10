@@ -241,7 +241,7 @@ def resolve_player(request, roster, client=None):
     result.update(id=re.sub(r'[^a-z0-9]+', '-', normalized(name).lower()).strip('-') + '-' + fid + '-' + result.get('player_id', result['team_id']),
                   name=name, federation=fid, collaborator=collaborator, match_duration=duration, active=True)
     if request.get('age_category'): result['age_category'] = request['age_category']
-    if any(p['id'] == result['id'] or (p['federation'] == fid and name_key(p['official_name']) == name_key(result['official_name'])) for p in roster['players']):
+    if any(p['id'] == result['id'] or (p['federation'] == fid and p.get('official_name') and name_key(p['official_name']) == name_key(result['official_name'])) for p in roster['players']):
         raise ValueError('El jugador ya está registrado. Utiliza cambiar colaborador o reactivar, según corresponda.')
     # A roster name alone is insufficient: check its real normalized calendar.
     if result.get('identity_provider'):
