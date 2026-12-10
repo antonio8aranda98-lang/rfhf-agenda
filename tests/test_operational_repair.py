@@ -97,6 +97,21 @@ class RepairTests(unittest.TestCase):
         self.assertTrue(all(v is None for v in result['stats'].values()))
         self.assertEqual(result['coverage']['confirmed'],{})
 
+    def test_interrupted_intake_cannot_attach_unpublished_teammates_to_live_games(self):
+        from sync import apply_roster
+        from validate_feed import validate
+        roster={'season':'2026-2027','players':[P,{**P,'id':'waiting','registration_status':'pending'}]}
+        feed={'schema_version':1,'season':'2026-2027','registry_revision':1,'players':[P],'matches':[{**M,'player_ids':['p','waiting']}],
+              'federations':[{'id':k} for k in ('madrid','catalunya','murcia','valencia')]}
+        result=apply_roster(feed,roster)
+        self.assertEqual(result['matches'][0]['player_ids'],['p'])
+        self.assertEqual(result['matches'][0]['home_player_ids'],['p'])
+        validate(result,roster)
+        result['players'].append({**P,'id':'waiting','registration_status':'pending'})
+        published=apply_roster(result,roster)
+        self.assertEqual(published['matches'][0]['player_ids'],['p','waiting'])
+        validate(published,roster)
+
     def test_backup_membership_rejects_abbreviated_names(self):
         class Fake:
             def get(self,url):return '<title>CLUB DEMO A — Juvenil 2026/27</title><h1>CLUB DEMO A</h1><main><a href="/jugador/99"><span class="flex-1">Persona Ejemplo Apellido</span></a></main>'

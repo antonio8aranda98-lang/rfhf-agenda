@@ -735,6 +735,10 @@ def apply_roster(feed, roster):
     configs = [p for p in roster['players'] if p.get('active', True)]
     active = {p['id'] for p in configs}
     feed['players'] = [p for p in feed['players'] if p['id'] in active]
+    # A priority refresh can yield before a new profile is collected. Only
+    # published profiles may own fixtures, even if their roster entry is active.
+    active={p['id'] for p in feed['players']}
+    configs=[p for p in configs if p['id'] in active]
     merged = {}
     for m in feed['matches']:
         m['player_ids'] = [id for id in m['player_ids'] if id in active]
