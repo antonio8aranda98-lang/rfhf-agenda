@@ -281,7 +281,7 @@
       "federation": "madrid",
       "collaborator": "Rafael Fernandez",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil"
     },
     {
@@ -3025,5 +3025,5 @@
       "identity_revision": 48
     }
   ],
-  "registry_revision": 49
+  "registry_revision": 50
 }
