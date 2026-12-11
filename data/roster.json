@@ -830,7 +830,7 @@
       "id": "p-656e6179-91f8-4da3-93fb-a37034ed52d6",
       "name": "Bruno Bustamante Mansito",
       "federation": "madrid",
-      "collaborator": "Sergio Monroy",
+      "collaborator": "Sergio Martin",
       "match_duration": 90,
       "active": true,
       "age_category": "juvenil"
@@ -3025,5 +3025,5 @@
       "identity_revision": 48
     }
   ],
-  "registry_revision": 50
+  "registry_revision": 51
 }

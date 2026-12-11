@@ -1,23 +1,9 @@
 {
   "schema_version": 1,
   "resolver_version": 14,
-  "revision": 50,
-  "checked_at": "2026-12-11T18:31:08+00:00",
+  "revision": 51,
+  "checked_at": "2026-12-11T19:00:59+00:00",
   "players": [
-    {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-11T18:31:07+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
-    },
-    {
-      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-11T18:31:08+00:00",
-      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
-    },
     {
       "id": "jorge-martin-andres",
       "state": "verified"
@@ -366,6 +352,13 @@
     {
       "id": "p-ba3838cf-b999-4764-b449-d9d73912bb02",
       "state": "verified"
+    },
+    {
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-11T18:31:07+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
     },
     {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
@@ -769,6 +762,13 @@
       "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
       "checked_at": "2026-12-11T16:32:02+00:00",
       "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
+    },
+    {
+      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-11T18:31:08+00:00",
+      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
     }
   ],
   "intake_mode": "processed",
