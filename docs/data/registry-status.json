@@ -2,23 +2,25 @@
   "schema_version": 1,
   "resolver_version": 14,
   "revision": 50,
-  "checked_at": "2026-12-11T15:46:32+00:00",
+  "checked_at": "2026-12-11T16:32:02+00:00",
   "players": [
     {
-      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
+      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
       "state": "pending",
-      "message": "La fuente no ha publicado los datos esperados del equipo",
-      "checked_at": "2026-12-11T15:46:30+00:00",
-      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
+      "checked_at": "2026-12-11T16:32:02+00:00",
+      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-11T16:32:05+00:00"
     },
     {
-      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-      "state": "verified",
-      "checked_at": "2026-12-11T15:46:32+00:00",
-      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
-      "identity_provider": "El Balón de la Comunitat",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-11T16:15:54+00:00"
+      "id": "p-7580066c-951b-4b9f-9dc0-818921201697",
+      "state": "pending",
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-11T16:32:02+00:00",
+      "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
     },
     {
       "id": "jorge-martin-andres",
@@ -146,17 +148,6 @@
       "control_fingerprint": "86fa69033e3c4e7204131681593ac2e436138bbc1755b1c9a64d61e5de14fbda",
       "priority_calendar": false,
       "calendar_attempted_at": "2026-12-11T15:16:00+00:00"
-    },
-    {
-      "id": "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
-      "checked_at": "2026-12-11T12:31:08+00:00",
-      "control_fingerprint": "706b1a9e7814acc7051068303fc97c3c88e7d87eb187486dc2f7957f2b40c2ec",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-11T13:00:48+00:00"
     },
     {
       "id": "p-9ea90a43-7cbd-4983-ab53-08bf0eaa584d",
@@ -415,6 +406,13 @@
     {
       "id": "p-03234e3c-6d9f-4b31-9419-37a847dbb87f",
       "state": "verified"
+    },
+    {
+      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
+      "state": "pending",
+      "message": "La fuente no ha publicado los datos esperados del equipo",
+      "checked_at": "2026-12-11T15:46:30+00:00",
+      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
     },
     {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
@@ -724,6 +722,15 @@
       "calendar_attempted_at": "2026-12-11T13:00:50+00:00"
     },
     {
+      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
+      "state": "verified",
+      "checked_at": "2026-12-11T15:46:32+00:00",
+      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
+      "identity_provider": "El Balón de la Comunitat",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-11T16:15:54+00:00"
+    },
+    {
       "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
@@ -761,13 +768,6 @@
       "state": "inactive"
     },
     {
-      "id": "p-7580066c-951b-4b9f-9dc0-818921201697",
-      "state": "pending",
-      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
-      "checked_at": "2026-12-11T11:46:20+00:00",
-      "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
-    },
-    {
       "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
@@ -777,6 +777,6 @@
   ],
   "intake_mode": "processed",
   "intake_ids": [
-    "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
+    "p-ade24668-72a8-448d-8747-3cfe2cdbf8e3"
   ]
 }
