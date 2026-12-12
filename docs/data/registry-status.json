@@ -2,25 +2,21 @@
   "schema_version": 1,
   "resolver_version": 14,
   "revision": 51,
-  "checked_at": "2026-12-12T19:01:56+00:00",
+  "checked_at": "2026-12-12T19:45:39+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-caa0133b-9b5f-4165-961a-2349bf6e02e5",
       "state": "pending",
       "message": "No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo",
-      "checked_at": "2026-12-12T19:01:46+00:00",
-      "control_fingerprint": "2a22af72b5f8a26d5ab5424b90c879bfd0d4ee2ddc88e48db68e9c17909547bd"
+      "checked_at": "2026-12-12T19:45:39+00:00",
+      "control_fingerprint": "25129503adf8ef05ba7bf5d8c16de1ed146a99beba59a6831df53d82778801c4"
     },
     {
-      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
+      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
       "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
-      "checked_at": "2026-12-12T19:01:56+00:00",
-      "control_fingerprint": "3c81fa1c46de91bc38ed8f11919cd5dee37f2ed47fb9da9e5f1a0abbebfb5262",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-12T19:31:08+00:00"
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-12T19:45:39+00:00",
+      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
     },
     {
       "id": "jorge-martin-andres",
@@ -438,19 +434,19 @@
       "calendar_attempted_at": "2026-12-12T18:45:56+00:00"
     },
     {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo",
+      "checked_at": "2026-12-12T19:01:46+00:00",
+      "control_fingerprint": "2a22af72b5f8a26d5ab5424b90c879bfd0d4ee2ddc88e48db68e9c17909547bd"
+    },
+    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
     {
       "id": "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d",
       "state": "verified"
-    },
-    {
-      "id": "p-caa0133b-9b5f-4165-961a-2349bf6e02e5",
-      "state": "pending",
-      "message": "No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo",
-      "checked_at": "2026-12-12T15:01:24+00:00",
-      "control_fingerprint": "25129503adf8ef05ba7bf5d8c16de1ed146a99beba59a6831df53d82778801c4"
     },
     {
       "id": "p-b6864476-e8c9-4d54-a220-e80ffa5a5361",
@@ -712,6 +708,17 @@
       "calendar_attempted_at": "2026-12-07T12:27:08+00:00"
     },
     {
+      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
+      "state": "pending",
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
+      "checked_at": "2026-12-12T19:01:56+00:00",
+      "control_fingerprint": "3c81fa1c46de91bc38ed8f11919cd5dee37f2ed47fb9da9e5f1a0abbebfb5262",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-12T19:31:08+00:00"
+    },
+    {
       "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
       "state": "verified",
       "checked_at": "2026-12-12T16:16:35+00:00",
@@ -763,17 +770,8 @@
       "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
       "checked_at": "2026-12-12T16:16:35+00:00",
       "control_fingerprint": "73e9b626c40305c29dba5f64744f2fe1f43860a53ab40b7ab254524e0be7f5b7"
-    },
-    {
-      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-12T14:30:58+00:00",
-      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
     }
   ],
   "intake_mode": "processed",
-  "intake_ids": [
-    "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8"
-  ]
+  "intake_ids": []
 }
