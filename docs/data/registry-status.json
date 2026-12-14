@@ -2,27 +2,25 @@
   "schema_version": 1,
   "resolver_version": 14,
   "revision": 51,
-  "checked_at": "2026-12-14T15:46:19+00:00",
+  "checked_at": "2026-12-14T16:24:55+00:00",
   "players": [
     {
-      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "La fuente no permite completar la consulta pública de navegador",
+      "checked_at": "2026-12-14T16:24:50+00:00",
+      "control_fingerprint": "2a22af72b5f8a26d5ab5424b90c879bfd0d4ee2ddc88e48db68e9c17909547bd"
+    },
+    {
+      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
       "state": "pending",
       "calendar_available": true,
       "registration_status": "pending",
       "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
-      "checked_at": "2026-12-14T15:46:17+00:00",
-      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
+      "checked_at": "2026-12-14T16:24:55+00:00",
+      "control_fingerprint": "3c81fa1c46de91bc38ed8f11919cd5dee37f2ed47fb9da9e5f1a0abbebfb5262",
       "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-14T16:16:13+00:00"
-    },
-    {
-      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-      "state": "verified",
-      "checked_at": "2026-12-14T15:46:19+00:00",
-      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
-      "identity_provider": "El Balón de la Comunitat",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-14T16:16:15+00:00"
+      "calendar_attempted_at": "2026-12-14T16:29:08+00:00"
     },
     {
       "id": "jorge-martin-andres",
@@ -429,11 +427,15 @@
       "state": "verified"
     },
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
       "state": "pending",
-      "message": "No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo",
-      "checked_at": "2026-12-14T12:32:31+00:00",
-      "control_fingerprint": "2a22af72b5f8a26d5ab5424b90c879bfd0d4ee2ddc88e48db68e9c17909547bd"
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
+      "checked_at": "2026-12-14T15:46:17+00:00",
+      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-14T16:16:13+00:00"
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
@@ -710,15 +712,13 @@
       "calendar_attempted_at": "2026-12-07T12:27:08+00:00"
     },
     {
-      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
-      "checked_at": "2026-12-14T12:32:36+00:00",
-      "control_fingerprint": "3c81fa1c46de91bc38ed8f11919cd5dee37f2ed47fb9da9e5f1a0abbebfb5262",
+      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
+      "state": "verified",
+      "checked_at": "2026-12-14T15:46:19+00:00",
+      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
+      "identity_provider": "El Balón de la Comunitat",
       "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-14T13:01:27+00:00"
+      "calendar_attempted_at": "2026-12-14T16:16:15+00:00"
     },
     {
       "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
@@ -774,7 +774,6 @@
   ],
   "intake_mode": "processed",
   "intake_ids": [
-    "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-    "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629"
+    "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8"
   ]
 }
