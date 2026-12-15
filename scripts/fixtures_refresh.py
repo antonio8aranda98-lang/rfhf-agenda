@@ -42,17 +42,25 @@ def read_calendar(client,p):
         return calendar(client_for(client,p['provider']),p)[0]
     if p['federation']=='madrid':return madrid_calendar(client,p)
     if p['federation']=='murcia':
+        # Establish the ordinary public session before opening calendar filters.
+        if not getattr(client,'_murcia_calendar_session',False):
+            client.get('https://www.ffrm.es/pnfg/')
+            client._murcia_calendar_session=True
         url='https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'+urlencode(dict(cod_primaria='1000120',codtemporada=p['season_id'],codcompeticion=p['competition_id'],codgrupo=p['group_id'],CodJornada='1',CDetalle='1'))
         return parse_murcia_calendar(client.get(url),p,url)
     # One official attempt per run; no fingerprint, proxy or credential retries.
     from calendaris_fcf import calendar as backup_calendar
-    if getattr(client,'_fcf_primary_unavailable',False):return backup_calendar(client,p)
-    try:return _fcf_calendar(client,p)
+    if not getattr(client,'_fcf_primary_unavailable',False):
+        try:return _fcf_calendar(client,p)
+        except IntakeYield:raise
+        except Exception as error:
+            client._fcf_primary_unavailable=True
+            client._fcf_primary_error=str(error)[:140]
+    try:return backup_calendar(client,p)
     except IntakeYield:raise
-    except Exception as error:
-        client._fcf_primary_unavailable=True
-        client._fcf_primary_error=str(error)[:140]
-        return backup_calendar(client,p)
+    except Exception:
+        from wana_fcf import calendar
+        return calendar(client,p)
 
 
 def _fcf_calendar(client,p):
@@ -102,6 +110,9 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             if not matches:raise ValueError('Calendario vacío; se conserva el anterior')
             for m in matches:
                 if fid=='murcia' or m.get('schedule_provider'):m['id']=known.get(event(m),m['id'])
+                if m.get('schedule_provider')=='WanaFutbol':
+                    same=[g for g in games.values() if g['federation']==fid and str(g.get('group_id'))==str(p.get('group_id')) and g.get('round')==m.get('round') and p['id'] in g.get('player_ids',[])]
+                    if len(same)==1:m['id']=same[0]['id']
             # A game moved beyond the window must replace its old weekend entry too.
             scoped=[m for m in matches if start<=(m.get('date') or '')<=end or
                     start<=(games.get(m['id'],{}).get('date') or '')<=end]

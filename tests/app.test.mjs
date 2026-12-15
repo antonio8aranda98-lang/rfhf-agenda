@@ -5,7 +5,7 @@ import { weekend, madridToday, filterMatches, calendarICS, overlaps, matchups, a
 test('outdated schedules and future closed fixtures with no result require reconfirmation and cannot be exported',()=>{
   const at=new Date('2026-12-02T12:00:00Z');
   const a={id:'a',home:'A',away:'B',date:'2026-12-05',time:'18:00',status:'scheduled',updated_at:'2026-11-29T12:00:00Z'};
-  const b={...a,id:'b',schedule_provider:'Calendaris.cat',schedule_upstream_checked_at:'2026-12-01T10:00:00Z'};
+  const b={...a,id:'b',schedule_provider:'Calendaris.cat',schedule_upstream_checked_at:'2026-12-02T10:00:00Z'};
   const c={...a,id:'c',status:'finished',score_home:null,score_away:null,updated_at:'2026-12-02T10:00:00Z'};
   const result=applyScheduleFreshness({matches:[a,b,c]},at);
   assert.equal(result.matches[0].schedule_status,'unconfirmed');assert.equal(result.matches[1].schedule_status,undefined);assert.equal(result.matches[2].schedule_status,'unconfirmed');
@@ -112,4 +112,12 @@ test('independent publisher read time is distinct from upstream sync and expires
  assert.notEqual(applyScheduleFreshness(f,new Date('2026-12-10T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
  assert.equal(applyScheduleFreshness(f,new Date('2026-12-11T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
  assert.equal(applyScheduleFreshness({matches:[{...m,schedule_evidence_at:undefined}]},new Date('2026-12-10T13:00:00Z')).matches[0].schedule_status,'unconfirmed');
+});
+
+test('a recent statistics read cannot refresh an old or undated schedule',()=>{
+  const at=new Date('2026-12-15T12:00:00Z');
+  const base={id:'m',date:'2026-12-19',time:'17:00',status:'scheduled',updated_at:at.toISOString()};
+  for(const entry of [base,{...base,schedule_provider:'Calendaris.cat',schedule_upstream_checked_at:'2026-12-09T12:00:00Z'}, {...base,schedule_checked_at:'2026-12-15T13:00:00Z'}])
+    assert.equal(applyScheduleFreshness({matches:[entry]},at).matches[0].schedule_status,'unconfirmed');
+  assert.notEqual(applyScheduleFreshness({matches:[{...base,schedule_checked_at:'2026-12-15T11:45:00Z'}]},at).matches[0].schedule_status,'unconfirmed');
 });

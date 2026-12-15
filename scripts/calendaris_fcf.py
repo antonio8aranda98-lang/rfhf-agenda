@@ -33,7 +33,7 @@ def parse_calendar(raw, player, scope, upstream, at=None):
     at=at or datetime.now(timezone.utc)
     checked=datetime.fromisoformat(upstream['last_updated'])
     if checked.tzinfo is None:raise ValueError('El respaldo no fecha su sincronización con zona horaria')
-    if checked>at+timedelta(minutes=5) or at-checked>timedelta(days=7):
+    if checked>at+timedelta(minutes=5) or at-checked>timedelta(hours=24):
         raise ValueError('La última sincronización del respaldo está fuera del plazo admitido')
     if str(upstream.get('team_id'))!=str(scope['id']):raise ValueError('El respaldo responde para otro equipo')
     if not raw.startswith('BEGIN:VCALENDAR') or len(raw)>2_000_000:raise ValueError('Calendario alternativo inválido')
