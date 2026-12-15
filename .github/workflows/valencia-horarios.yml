@@ -1,5 +1,7 @@
 name: Actualizar horarios de todas las federaciones
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '8,23,38,53 * * * *'
@@ -30,7 +32,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: npm test
       - name: Reservar tiempo para publicar el avance
-        run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 720 ))" >> "$GITHUB_ENV"
+        run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 120 ))" >> "$GITHUB_ENV"
       - name: Recoger cambios deportivos de Hundra OS
         continue-on-error: true
         env:
@@ -40,6 +42,8 @@ jobs:
         id: registry
         continue-on-error: true
         run: python scripts/registry_remote.py --priority --watch-intake
+      - name: Reservar tiempo para los calendarios prioritarios
+        run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 720 ))" >> "$GITHUB_ENV"
       - name: Publicar primero los calendarios de las nuevas altas
         continue-on-error: true
         run: python scripts/sync.py --intake --watch-intake
@@ -47,15 +51,11 @@ jobs:
         id: fixtures
         continue-on-error: true
         run: python scripts/fixtures_refresh.py --watch-intake
-      - name: Continuar estadísticas pendientes sin releer fichas recientes
-        id: stats
-        continue-on-error: true
-        run: python scripts/sync.py --due-only --watch-intake
       - name: Comprobar integridad y publicar estado de salud
         env:
           RFHF_CYCLE_REGISTRY: ${{ steps.registry.outcome }}
           RFHF_CYCLE_FIXTURES: ${{ steps.fixtures.outcome }}
-          RFHF_CYCLE_STATS: ${{ steps.stats.outcome }}
+          RFHF_CYCLE_STATS: deferred
         run: python scripts/validate_feed.py
       - name: Guardar horarios verificados
         run: |

@@ -1,11 +1,8 @@
-name: Actualizar agenda y publicar
+name: Recuperar actas en segundo plano
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '17 */4 * * 1-4'
-    - cron: '23 * * * 5,6,0'
+    - cron: '43 */6 * * *'
 permissions:
   contents: write
   pages: write
@@ -35,23 +32,14 @@ jobs:
           npm test
           python -m unittest discover -s tests
       - name: Reservar tiempo para guardar y publicar el avance
-        run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 900 ))" >> "$GITHUB_ENV"
-      - name: Recoger cambios deportivos de Hundra OS
-        continue-on-error: true
-        env:
-          HUNDRA_RFHF_SYNC_KEY: ${{ secrets.HUNDRA_RFHF_SYNC_KEY }}
-        run: python scripts/sync_hundra.py
-      - name: Aplicar cartera guardada por Antonio
-        continue-on-error: true
-        run: python scripts/registry_remote.py --priority --watch-intake
-      - name: Priorizar horarios próximos de todas las federaciones
-        continue-on-error: true
-        run: python scripts/fixtures_refresh.py --watch-intake
-      - name: Consultar federaciones
+        run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 120 ))" >> "$GITHUB_ENV"
+      - name: Recuperar actas sin modificar horarios
         id: sync
         continue-on-error: true
-        run: python scripts/sync.py --watch-intake
+        run: python scripts/refresh_statistics.py
       - name: Comprobar integridad y publicar estado de salud
+        env:
+          RFHF_CYCLE_STATS: ${{ steps.sync.outcome }}
         run: python scripts/validate_feed.py
       - name: Conservar solo datos públicos normalizados
         run: |
