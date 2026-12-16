@@ -2541,7 +2541,7 @@
       "federation": "valencia",
       "collaborator": "Jose Javier Amat",
       "match_duration": 80,
-      "active": true,
+      "active": false,
       "age_category": "cadete"
     },
     {
@@ -3025,5 +3025,5 @@
       "identity_revision": 48
     }
   ],
-  "registry_revision": 53
+  "registry_revision": 54
 }
