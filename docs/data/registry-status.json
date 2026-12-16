@@ -1,26 +1,15 @@
 {
   "schema_version": 1,
   "resolver_version": 14,
-  "revision": 52,
-  "checked_at": "2026-12-16T13:32:49+00:00",
+  "revision": 53,
+  "checked_at": "2026-12-16T13:46:34+00:00",
   "players": [
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "id": "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-16T13:32:45+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
-    },
-    {
-      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
-      "checked_at": "2026-12-16T13:32:49+00:00",
-      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-16T13:32:51+00:00"
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-16T13:46:34+00:00",
+      "control_fingerprint": "0b883faef737720478ec87d2f739255e7eeab3f992df06f731b932e5814003bf"
     },
     {
       "id": "jorge-martin-andres",
@@ -373,6 +362,13 @@
       "state": "verified"
     },
     {
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-16T13:32:45+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
+    },
+    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -418,6 +414,17 @@
     {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
       "state": "verified"
+    },
+    {
+      "id": "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629",
+      "state": "pending",
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.",
+      "checked_at": "2026-12-16T13:32:49+00:00",
+      "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-16T13:32:51+00:00"
     },
     {
       "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
@@ -769,7 +776,5 @@
     }
   ],
   "intake_mode": "processed",
-  "intake_ids": [
-    "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629"
-  ]
+  "intake_ids": []
 }
