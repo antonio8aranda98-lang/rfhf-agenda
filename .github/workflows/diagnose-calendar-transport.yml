@@ -1,0 +1,100 @@
+name: Diagnosticar un calendario publico de Murcia
+on:
+  pull_request:
+    paths: ['.github/workflows/diagnose-calendar-transport.yml']
+permissions:
+  contents: read
+concurrency:
+  group: agenda-production
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: pip install -r requirements.txt
+      - name: Comparar el documento recibido con el contenido del navegador
+        shell: bash
+        run: |
+          mkdir -p .cache
+          python - <<'PY'
+          import json,sys,time,re,urllib.request,urllib.error
+          from pathlib import Path
+          from urllib.parse import urlencode
+          sys.path.insert(0,'scripts')
+          from sync import Client,FEDERATIONS
+          from federation_acts import parse_murcia_calendar
+          roster=json.loads(Path('data/roster.json').read_text())
+          p={**next(p for p in roster['players'] if p.get('active',True) and p['federation']=='murcia'),'season':roster['season']}
+          url='https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'+urlencode(dict(cod_primaria='1000120',codtemporada=p['season_id'],codcompeticion=p['competition_id'],codgrupo=p['group_id'],CodJornada='1',CDetalle='1'))
+          client=Client(FEDERATIONS['murcia'][2]);state={'url':url,'player':p,'browser':False}
+          for index,target in enumerate(['https://www.ffrm.es/pnfg/',url]):
+              if index:time.sleep(8)
+              try:
+                  with client.opener.open(urllib.request.Request(target,headers={'Referer':client.base}),timeout=30) as response:
+                      raw=response.read(8000000);html=raw.decode(response.headers.get_content_charset() or 'utf-8',errors='replace')
+                      print('RFHF_DIAG_WIRE',json.dumps({'stage':'landing' if not index else 'calendar','status':response.status,'bytes':len(raw),'headers':{k:response.headers.get(k) for k in ['Server','Content-Type','Content-Length','Content-Encoding','Retry-After']}}),flush=True)
+                      if response.headers.get('Retry-After') or re.search(r'Request blocked|403 ERROR|Access Denied|cf-chl-|comprobando tu navegador',html,re.I):
+                          print('RFHF_DIAG_STOP publisher pause or verification',flush=True);break
+                      if index:
+                          if raw:
+                              try:print('RFHF_DIAG_PARSED_WIRE',len(parse_murcia_calendar(html,p,url)),flush=True)
+                              except Exception as error:print('RFHF_DIAG_INVALID_WIRE',str(error)[:160],flush=True)
+                          else:state['browser']=True
+              except urllib.error.HTTPError as error:
+                  print('RFHF_DIAG_STOP HTTP',error.code,'Retry-After',error.headers.get('Retry-After'),flush=True);break
+              except Exception as error:
+                  print('RFHF_DIAG_STOP transport',type(error).__name__,str(error)[:100],flush=True);break
+          Path('.cache/calendar-transport.json').write_text(json.dumps(state))
+          PY
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs/promises';
+          const state=JSON.parse(await fs.readFile('.cache/calendar-transport.json','utf8'));
+          if(state.browser){
+            const browser=await chromium.launch({channel:'chrome',headless:true});
+            try{
+              const context=await browser.newContext({locale:'es-ES'}),page=await context.newPage();
+              const deny=html=>/Request blocked|403 ERROR|Access Denied|cf-chl-|comprobando tu navegador/i.test(html);
+              for(const [index,url] of ['https://www.ffrm.es/pnfg/',state.url].entries()){
+                const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:40000});
+                if(!response||response.status()>=400||response.headers()['retry-after']||new URL(page.url()).hostname!=='www.ffrm.es'||page.url().includes('/NLogin')){
+                  console.log('RFHF_DIAG_STOP_BROWSER',response?.status(),response?.headers()['retry-after']||'');break;
+                }
+                const wire=await response.body(),early=await page.content();
+                if(deny(early)){console.log('RFHF_DIAG_STOP_BROWSER verification');break;}
+                await page.waitForLoadState('load',{timeout:10000}).catch(()=>{});
+                await page.waitForSelector('h1,h2,h3,h4,h5,h6,table',{state:'attached',timeout:10000}).catch(()=>{});
+                const late=await page.content();
+                console.log('RFHF_DIAG_BROWSER',JSON.stringify({stage:index?'calendar':'landing',status:response.status(),wire_bytes:wire.length,early_dom_bytes:Buffer.byteLength(early),loaded_dom_bytes:Buffer.byteLength(late),title:await page.title(),frames:page.frames().length}));
+                if(deny(late)){console.log('RFHF_DIAG_STOP_BROWSER verification after load');break;}
+                if(index)await fs.writeFile('.cache/calendar-transport.html',late);
+              }
+            }catch(error){console.log('RFHF_DIAG_BROWSER_ERROR',error.message.slice(0,200));}
+            finally{await browser.close();}
+          }
+          JS
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from federation_acts import parse_murcia_calendar
+          p=Path('.cache/calendar-transport.html')
+          if p.exists():
+              state=json.loads(Path('.cache/calendar-transport.json').read_text())
+              try:
+                  matches=parse_murcia_calendar(p.read_text(),state['player'],state['url'])
+                  print('RFHF_DIAG_PARSED_BROWSER',len(matches),[(m.get('date'),m.get('time')) for m in matches if m.get('date') in ['2026-12-19','2026-12-20']])
+              except Exception as error:print('RFHF_DIAG_INVALID_BROWSER',str(error)[:200])
+          PY
