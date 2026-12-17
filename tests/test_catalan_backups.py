@@ -149,7 +149,7 @@ class CanonicalSubscriptionTests(unittest.TestCase):
     def test_subscription_preserves_official_ids_and_maps_both_followed_sides(self):
         from types import SimpleNamespace
         from wana_subscription import canonical_calendar
-        transport=SimpleNamespace(get=lambda url:ICS)
+        transport=SimpleNamespace(get=lambda url:ICS,cache={},last_request=0)
         with patch('wana_subscription.shared_client',return_value=transport):m=canonical_calendar(SimpleNamespace(),P)[0]
         self.assertEqual((m['home'],m['away'],m['home_team_id'],m['away_team_id']),('RIVAL OFICIAL',P['team'],'66','77'))
         self.assertEqual((m['group_id'],m['date'],m['time']),('88','2026-12-20','12:30'))
@@ -180,8 +180,29 @@ class CanonicalSubscriptionTests(unittest.TestCase):
         from wana_fcf import calendar as other_html
         shared=SimpleNamespace()
         with patch('wana_subscription.shared_client') as transport:
+            transport.return_value.cache={};transport.return_value.last_request=0
             transport.return_value.get.side_effect=HTTPError(W['source'],403,'denied',{},None)
             with self.assertRaises(HTTPError):public_subscription(shared,W['source']+'/calendario.ics')
             with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
             with self.assertRaises(ValueError):other_html(shared,P)
             self.assertEqual(transport.return_value.get.call_count,1)
+
+    def test_temporary_503_retries_once_with_backoff(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from wana_subscription import public_subscription
+        client=SimpleNamespace(cache={},last_request=0,get=Mock(side_effect=[HTTPError(W['source'],503,'temporary',{},None),ICS]))
+        with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep') as wait:
+            self.assertEqual(public_subscription(SimpleNamespace(),W['source']+'/calendario.ics'),ICS)
+            self.assertEqual(client.get.call_count,2);self.assertIn(unittest.mock.call(5),wait.call_args_list)
+
+    def test_503_challenge_or_long_retry_after_is_not_retried(self):
+        import io
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from wana_subscription import public_subscription
+        for headers,body in [({},b'<html>cf-chl-platform</html>'),({'Retry-After':'120'},b'Service unavailable')]:
+            shared=SimpleNamespace();client=SimpleNamespace(cache={},last_request=0,get=Mock(side_effect=HTTPError(W['source'],503,'unavailable',headers,io.BytesIO(body))))
+            with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
+                with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
+                self.assertEqual(client.get.call_count,1);self.assertTrue(shared._wana_subscription_denied)
