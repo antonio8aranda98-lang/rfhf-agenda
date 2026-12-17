@@ -216,6 +216,8 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
         if deadline:meta['fixtures_wana_retry_after']=deadline
         pauses=getattr(client,'_wana_subscription_pauses',None)
         if pauses is not None:meta['fixtures_wana_subscription_pauses']=pauses
+        access=getattr(client,'_wana_access_status',None)
+        if access:meta['fixtures_wana_access_status']=access
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))

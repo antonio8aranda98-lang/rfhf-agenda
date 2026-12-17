@@ -681,6 +681,8 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None, 
             meta['fixtures_wana_retry_after']=client._wana_subscription_retry_after
         if fid=='catalunya' and getattr(client,'_wana_subscription_pauses',None) is not None:
             meta['fixtures_wana_subscription_pauses']=client._wana_subscription_pauses
+        if fid=='catalunya' and getattr(client,'_wana_access_status',None):
+            meta['fixtures_wana_access_status']=client._wana_access_status
         feed['federations'].append(meta)
     feed['federations'].sort(key=lambda f:list(FEDERATIONS).index(f['id']))
     feed = apply_roster(feed, roster)
