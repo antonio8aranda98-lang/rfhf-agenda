@@ -188,7 +188,9 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                     continue
                 except IntakeYield:stop_network=True
                 except Exception:pass
-            if isinstance(error,ValueError) and 'No se identifica un único jugador' in str(error) and entry.get('source'):
+            missing_registration=isinstance(error,ValueError) and any(reason in str(error) for reason in (
+                'No se identifica un único jugador','La ficha no identifica una única competición para ese equipo'))
+            if missing_registration and entry.get('source'):
                 try:
                     from team_calendar import resolve as requested_team,NOTE
                     provisional=requested_team(entry,{**updated,'players':[p for p in updated['players'] if p['id']!=id]})

@@ -37,3 +37,14 @@ class NearbyOfficialScheduleTests(unittest.TestCase):
         self.assertEqual((games[0]['id'],games[0]['date'],games[0]['time']),('stable','2026-12-19','12:00'))
         self.assertEqual(games[0]['date_precision'],'match')
         self.assertIn('NFG_CmpJornada',read.call_args.args[1]);self.assertNotIn('NFG_CmpPartido',read.call_args.args[1])
+
+class RegistrationWithoutCompetitionTests(unittest.TestCase):
+    def test_existing_licence_without_unique_competition_keeps_requested_team_calendar(self):
+        from registry_remote import reconcile
+        entry=dict(id='pending',name='Persona Demo',federation='madrid',collaborator='Demo',source='https://www.rffm.es/fichaequipo/123')
+        roster={'season':'2026-2027','players':[]};desired={**roster,'revision':1,'players':[entry]}
+        def incomplete(*args,**kwargs):raise ValueError('La ficha no identifica una única competición para ese equipo')
+        with patch('team_calendar.resolve',return_value={**entry,'team':'Club Demo B','registration_status':'pending','active':True}):
+            updated,status=reconcile(roster,desired,resolver=incomplete)
+        self.assertEqual(updated['players'][0]['id'],'pending');self.assertTrue(status['players'][0]['calendar_available'])
+        self.assertEqual(status['players'][0]['state'],'pending');self.assertNotIn('player_id',updated['players'][0])
