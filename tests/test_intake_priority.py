@@ -113,7 +113,7 @@ class WatchTests(unittest.TestCase):
         watch();self.assertFalse(watch.yielded)
 
 class SyncIntakeTests(unittest.TestCase):
-    def run_sync(self,collector,intake=False):
+    def run_sync(self,collector,intake=False,repeat=False):
         import sync as s
         players=[{**entry(id), 'team':'Team '+id,'team_id':id,'competition_label':'Liga'} for id in ['a','b','c']]
         matches=[dict(id='m'+p['id'],federation='madrid',player_ids=[p['id']],home=p['team'],away='Rival',home_team_id=p['id'],away_team_id='rival',date='2026-11-22',time='12:00',status='scheduled',participation={}) for p in players]
@@ -122,7 +122,9 @@ class SyncIntakeTests(unittest.TestCase):
             root=Path(folder);(root/'data').mkdir();(root/'docs/data').mkdir(parents=True)
             (root/'data/roster.json').write_text(json.dumps({'season':'2026-2027','players':players}));(root/'docs/data/feed.json').write_text(json.dumps(feed))
             (root/'docs/data/registry-status.json').write_text(json.dumps({'intake_ids':['b'],'players':[{'id':p['id'],'state':'verified'} for p in players]}))
-            with patch.object(s,'ROOT',root),patch.object(s,'FEDERATIONS',{'madrid':s.FEDERATIONS['madrid']}),patch.object(s.Client,'get',return_value=''),patch.object(s,'collect_player',side_effect=lambda c,second,p,prev:collector(p,copy.deepcopy(matches))):s.sync(intake=intake)
+            with patch.object(s,'ROOT',root),patch.object(s,'FEDERATIONS',{'madrid':s.FEDERATIONS['madrid']}),patch.object(s.Client,'get',return_value=''),patch.object(s,'collect_player',side_effect=lambda c,second,p,prev:collector(p,copy.deepcopy(matches))):
+                s.sync(intake=intake)
+                if repeat:s.sync(intake=intake)
             return json.loads((root/'docs/data/feed.json').read_text())
     def test_intake_requests_only_the_selected_calendar_without_reports(self):
         calls=[]
@@ -141,6 +143,12 @@ class SyncIntakeTests(unittest.TestCase):
         self.assertEqual(calls,['a','b']);self.assertEqual(len(result['matches']),3);self.assertEqual(len(result['players']),3)
         self.assertEqual(next(p for p in result['players'] if p['id']=='a')['updated_at'],'2026-11-18T20:00:00+00:00')
         self.assertEqual(next(p for p in result['players'] if p['id']=='c')['updated_at'],'2026-11-17T10:00:00+00:00')
+    def test_processed_intake_is_not_requested_again_without_another_change(self):
+        calls=[]
+        def collector(p,matches):
+            calls.append(p['id']);return {'matches':[matches[1]],'stats':{}}
+        self.run_sync(collector,intake=True,repeat=True)
+        self.assertEqual(calls,['b'])
     def test_partial_calendar_does_not_invent_season_totals(self):
         stats,coverage=summarize([{'status':'finished','participation':{'p':{'called_up':1,'starts':1,'bench':0,'minutes':90,'goals':1}}}],'p',calendar_complete=False)
         self.assertIsNone(stats['team_played']);self.assertIsNone(stats['minutes']);self.assertEqual(coverage['confirmed']['minutes'],90)

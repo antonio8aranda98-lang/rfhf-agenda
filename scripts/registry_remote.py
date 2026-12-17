@@ -227,6 +227,8 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
     status = {'schema_version':1,'resolver_version':RESOLVER_VERSION,'revision':desired['revision'],'checked_at':now(),'players':results}
     if getattr(clients.get('valencia'), 'retry_after', None):
         status['valencia_retry_after'] = clients['valencia'].retry_after
+    pause=getattr(clients.get('catalunya'),'_wana_subscription_retry_after',None) or (previous_status or {}).get('wana_retry_after')
+    if pause:status['wana_retry_after']=pause
     return updated, status
 
 

@@ -206,3 +206,19 @@ class CanonicalSubscriptionTests(unittest.TestCase):
             with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
                 with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
                 self.assertEqual(client.get.call_count,1);self.assertTrue(shared._wana_subscription_denied)
+
+    def test_publisher_pause_survives_a_new_client_and_another_execution(self):
+        from types import SimpleNamespace
+        from datetime import timedelta
+        from wana_subscription import public_subscription
+        deadline=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
+        for path,data in [('feed.json',{'federations':[{'id':'catalunya','fixtures_wana_retry_after':deadline}]}),('registry-status.json',{'wana_retry_after':deadline})]:
+            target=Path(self.tmp.name)/'docs/data'/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(data))
+            with patch('wana_subscription.shared_client') as transport:
+                with self.assertRaisesRegex(ValueError,'pausadas hasta'):public_subscription(SimpleNamespace(),W['source']+'/calendario.ics')
+                transport.assert_not_called()
+            from wana_calendar import shared_client
+            with patch('wana_calendar.Client') as transport:
+                with self.assertRaisesRegex(ValueError,'pausadas'):shared_client(SimpleNamespace())
+                transport.assert_not_called()
+            target.unlink()

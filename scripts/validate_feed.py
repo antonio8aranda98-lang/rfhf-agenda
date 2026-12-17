@@ -58,7 +58,7 @@ def health(feed,at=None):
         if value=='failure':warnings.append(key+': no se completó el paso; se conserva el último dato válido')
     return dict(schema_version=1,checked_at=at.isoformat(timespec='seconds'),feed_generated_at=feed['generated_at'],validation_ok=True,
                 status='attention' if warnings else 'ok',pipeline=pipeline,players=len(feed['players']),matches=len(feed['matches']),warnings=warnings,
-                federations=[{k:v for k,v in f.items() if k in ('id','fixtures_status','fixtures_checked_at','fixtures_last_success','fixtures_groups_checked','fixtures_groups_total','retry_after','last_success')} for f in feed['federations']])
+                federations=[{k:v for k,v in f.items() if k in ('id','fixtures_status','fixtures_checked_at','fixtures_last_success','fixtures_groups_checked','fixtures_groups_total','fixtures_wana_retry_after','retry_after','last_success')} for f in feed['federations']])
 
 
 def main():
