@@ -57,3 +57,50 @@ class CalendarPriorityTests(unittest.TestCase):
             self.assertEqual(result['home_team_id'],p['team_id']);self.assertEqual(result['group_id'],p['group_id'])
         target['wana_group_source']=target['wana_group_source'].replace('grup-8','grup-9')
         with self.assertRaises(ValueError):calendar(shared,p)
+
+class CooperativeScheduleHandoffTests(unittest.TestCase):
+    def test_handoff_does_not_turn_a_healthy_source_into_an_outage(self):
+        from intake_priority import IntakeYield
+        from fixtures_refresh import refresh_region
+        from test_fixtures_refresh import F,R,AT
+        from datetime import date
+        feed=copy.deepcopy(F);feed['federations'][0].update(fixtures_status='ok',fixtures_checked_at='previous',fixtures_last_success='previous')
+        def handoff(*args):raise IntakeYield('New owner change')
+        result=refresh_region(feed,R,R,'murcia',reader=handoff,clock=lambda:AT,today=date(2026,11,27))
+        self.assertEqual(result['federations'][0]['fixtures_status'],'ok')
+        self.assertEqual(result['federations'][0]['fixtures_checked_at'],'previous')
+        self.assertTrue(result['federations'][0]['fixtures_interrupted'])
+        self.assertEqual(result['matches'],feed['matches'])
+
+    def test_handoff_during_ffcv_primary_or_backup_preserves_last_source_health(self):
+        from intake_priority import IntakeYield
+        from valencia_fixtures import refresh,backup
+        from test_valencia_fixtures import F,R,AT,API
+        from datetime import date
+        feed=copy.deepcopy(F);feed['federations'][0].update(fixtures_status='backup',fixtures_checked_at='previous')
+        class Interrupted(API):
+            def get(self,*args,**kwargs):raise IntakeYield('New change')
+        for result in [refresh(feed,R,R,Interrupted(),clock=lambda:AT,today=date(2026,11,26)),
+                       backup(feed,R,R,reader=lambda *a:(_ for _ in ()).throw(IntakeYield('New change')),clock=lambda:AT,today=date(2026,11,26))]:
+            self.assertEqual(result['federations'][0]['fixtures_status'],'backup')
+            self.assertEqual(result['federations'][0]['fixtures_checked_at'],'previous')
+            self.assertTrue(result['federations'][0]['fixtures_interrupted'])
+
+    def test_runner_checkpoints_and_stops_before_touching_other_federations(self):
+        import json,tempfile
+        import fixtures_refresh
+        from test_fixtures_refresh import F,R
+        feed=copy.deepcopy(F);feed['federations']=[{'id':fid,'fixtures_status':'ok','fixtures_checked_at':'previous'} for fid in ['murcia','madrid','catalunya','valencia']]
+        desired={**R,'revision':1};calls=[]
+        def interrupted(current,roster,desired,fid):
+            calls.append(fid);result=copy.deepcopy(current);next(f for f in result['federations'] if f['id']==fid).update(fixtures_status='error',fixtures_interrupted=True)
+            return result
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'data').mkdir();(root/'docs/data').mkdir(parents=True)
+            (root/'data/roster.json').write_text(json.dumps(R));(root/'docs/data/feed.json').write_text(json.dumps(feed))
+            with patch.object(fixtures_refresh,'ROOT',root),patch.object(fixtures_refresh,'fetch_registry',return_value=desired),patch.object(fixtures_refresh,'refresh_region',side_effect=interrupted),patch('sync.apply_roster',side_effect=lambda f,r:f):
+                fixtures_refresh.main()
+            saved=json.loads((root/'docs/data/feed.json').read_text())
+        self.assertEqual(calls,['murcia'])
+        self.assertTrue(all(f['fixtures_status']=='ok' for f in saved['federations']))
+        self.assertEqual(saved['matches'],feed['matches'])
