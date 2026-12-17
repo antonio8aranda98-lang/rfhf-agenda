@@ -6,6 +6,7 @@ from wana_calendar import resolve_team, calendar as read_calendar
 
 
 def calendar(shared, player):
+    if getattr(shared,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las consultas; se reintentará más adelante')
     scope = reviewed_scope(player)
     source = urlparse(player['source'])
     match = re.fullmatch(r'/ca/clubs/([a-z0-9-]+)/categories/[a-z0-9-]+-([a-h])-[a-z0-9]+', source.path)

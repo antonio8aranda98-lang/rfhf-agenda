@@ -196,5 +196,8 @@ def resolve_requested(entry,roster,shared):
         'source':scope['calendar_source'],'team_source':entry.get('source') or scope.get('official_source') or scope['calendar_source'],'season_id':roster['season'],
         'competition_label':scope['competition_label'],'team_age_category':scope['category'],'match_duration':verify_category(entry.get('age_category'),scope['category']),
         'calendar_provider':LABEL,'lapreferente_key':key,'registration_status':'pending','discovered_team_source':scope['calendar_source'],'active':True}
-    calendar(shared,{**result,'season':roster['season']})
+    from wana_subscription import canonical_scope,canonical_calendar
+    scoped={**result,'season':roster['season']}
+    if canonical_scope(scoped):canonical_calendar(shared,scoped)
+    else:calendar(shared,scoped)
     return result

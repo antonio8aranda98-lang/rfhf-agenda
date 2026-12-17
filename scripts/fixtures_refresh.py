@@ -36,6 +36,7 @@ def madrid_calendar(client,p):
 
 def read_calendar(client,p):
     if p.get('calendar_provider')=='WanaFutbol':
+        if getattr(client,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las consultas; se reintentará más adelante')
         from wana_calendar import calendar
         try:return calendar(client,p)
         except IntakeYield:raise
@@ -48,6 +49,8 @@ def read_calendar(client,p):
             from wana_subscription import calendar as subscription
             return subscription(client,p)
     if p.get('calendar_provider')=='LaPreferente':
+        from wana_subscription import canonical_scope,canonical_calendar
+        if canonical_scope(p):return canonical_calendar(client,p)
         from lapreferente_fcf import calendar
         return calendar(client,p)
     if p.get('provider'):
@@ -74,6 +77,11 @@ def read_calendar(client,p):
         except Exception as error:
             client._fcf_primary_unavailable=True
             client._fcf_primary_error=str(error)[:140]
+    from wana_subscription import canonical_scope,canonical_calendar
+    if canonical_scope(p):
+        try:return canonical_calendar(client,p)
+        except IntakeYield:raise
+        except Exception:pass
     try:return backup_calendar(client,p)
     except IntakeYield:raise
     except Exception:
