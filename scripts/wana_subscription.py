@@ -5,7 +5,9 @@ read is labelled as a subscription and never establishes a player's licence.
 """
 import json
 import re
+import time
 from datetime import datetime,timezone
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 from urllib.error import HTTPError
 from calendaris_fcf import unescape
@@ -15,10 +17,31 @@ from wana_calendar import shared_client,safe,BASE,LABEL
 
 def public_subscription(shared,url):
     if getattr(shared,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las suscripciones; se reintentará más adelante')
-    try:return shared_client(shared).get(url)
-    except HTTPError as error:
-        if error.code in (401,403,429):shared._wana_subscription_denied=True
-        raise
+    client=shared_client(shared)
+    for attempt in range(2):
+        if url not in client.cache:time.sleep(max(0,3-(time.monotonic()-client.last_request)))
+        try:return client.get(url)
+        except HTTPError as error:
+            if error.code in (401,403,429):shared._wana_subscription_denied=True
+            if error.code!=503:raise
+            body=error.read(8192) if getattr(error,'fp',None) else b''
+            if re.search(br'cf-chl-|/cdn-cgi/challenge-platform/|checking your browser|verify you are human|request blocked|access denied|<title>\s*just a moment|enable javascript and cookies',body,re.I):
+                shared._wana_subscription_denied=True
+                if getattr(error,'fp',None):error.close()
+                raise ValueError('El editor solicita una verificación; no se repite la consulta') from error
+            if attempt:raise
+            pause=error.headers.get('Retry-After','').strip()
+            try:
+                until=parsedate_to_datetime(pause) if pause and not pause.isdigit() else None
+                if until and not until.tzinfo:until=until.replace(tzinfo=timezone.utc)
+                delay=int(pause) if pause.isdigit() else max(0,(until-datetime.now(timezone.utc)).total_seconds()) if until else 5
+            except (TypeError,ValueError,OverflowError):delay=5
+            if delay>10:
+                shared._wana_subscription_denied=True
+                if getattr(error,'fp',None):error.close()
+                raise ValueError('El editor solicita una pausa; la suscripción continuará en otra ejecución') from error
+            if getattr(error,'fp',None):error.close()
+            time.sleep(delay)
 
 
 def parse(raw,player,scope,at=None):
