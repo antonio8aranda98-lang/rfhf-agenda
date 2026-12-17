@@ -2955,7 +2955,8 @@
       "match_duration": 90,
       "team_age_category": "juvenil",
       "active": true,
-      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8"
+      "id": "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8",
+      "identity_revision": 59
     },
     {
       "name": "Ian Marc Granell Juan",
@@ -3071,5 +3072,5 @@
       "identity_revision": 55
     }
   ],
-  "registry_revision": 58
+  "registry_revision": 59
 }
