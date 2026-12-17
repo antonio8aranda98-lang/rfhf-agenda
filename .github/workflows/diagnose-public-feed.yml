@@ -1,0 +1,64 @@
+name: Diagnosticar una suscripcion publica respetando su pausa
+on:
+  pull_request:
+    paths: ['.github/workflows/diagnose-public-feed.yml']
+permissions:
+  contents: read
+concurrency:
+  group: agenda-production
+  cancel-in-progress: false
+jobs:
+  public-feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Leer un calendario y seguir una sola espera solicitada
+        run: |
+          python - <<'PY'
+          import json,urllib.request,urllib.error,http.cookiejar,re,time,sys
+          from pathlib import Path
+          from datetime import datetime,timezone
+          from email.utils import parsedate_to_datetime
+          url='https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics'
+          meta=next(f for f in json.loads(Path('docs/data/feed.json').read_text())['federations'] if f['id']=='catalunya')
+          values=[meta.get('fixtures_wana_retry_after'),meta.get('fixtures_wana_subscription_pauses',{}).get(url)]
+          def wait_until(stamp):
+              delay=max(0,(stamp-datetime.now(timezone.utc)).total_seconds())
+              if delay>360:print('Pausa fuera de la ventana de diagnostico; no se consulta.');sys.exit(0)
+              print('Espera autorizada hasta',stamp.isoformat(),flush=True)
+              while delay>0:
+                  time.sleep(min(delay,20))
+                  delay=max(0,(stamp-datetime.now(timezone.utc)).total_seconds())
+          dates=[datetime.fromisoformat(v) for v in values if v]
+          if dates:wait_until(max(dates))
+          transport=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+          for attempt in range(2):
+              request=urllib.request.Request(url,headers={'User-Agent':'RFHF-Agenda/1.0 (public football fixtures; github.com/antonio8aranda98-lang/rfhf-agenda)','Accept':'text/html,application/json','Referer':'https://wanafutbol.com'})
+              try:
+                  with transport.open(request,timeout=35) as response:
+                      raw=response.read(2000000).decode('utf-8','replace')
+                      print('Intento',attempt+1,'HTTP',response.status,'bytes',len(raw),'VCALENDAR',raw.startswith('BEGIN:VCALENDAR'),'eventos',raw.count('BEGIN:VEVENT'),flush=True)
+                      if not raw.startswith('BEGIN:VCALENDAR'):print('Texto visible',re.sub('<[^>]+>',' ',raw)[:400],flush=True)
+                  break
+              except urllib.error.HTTPError as error:
+                  raw=error.read(8192).decode('utf-8','replace')
+                  text=re.sub(r'<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>',' ',raw,flags=re.I|re.S)
+                  text=re.sub(r'\s+',' ',re.sub('<[^>]+>',' ',text)).strip()
+                  pause=error.headers.get('Retry-After','').strip()
+                  print('Intento',attempt+1,'HTTP',error.code,'Retry-After',pause,'Content-Type',error.headers.get('Content-Type'),flush=True)
+                  print('Texto visible de la respuesta:',text[:500],flush=True)
+                  if error.code!=503 or re.search(r'cf-chl-|challenge|captcha|verific|verify|checking your browser|bot|access denied|request blocked|too many requests|rate limit',raw,re.I):
+                      print('Restriccion o verificacion: se detiene sin otro intento.');break
+                  if attempt:break
+                  if pause.isdigit():stamp=datetime.fromtimestamp(time.time()+int(pause),timezone.utc)
+                  elif pause:stamp=parsedate_to_datetime(pause)
+                  else:print('Sin plazo de reintento; se detiene.');break
+                  if not stamp.tzinfo:stamp=stamp.replace(tzinfo=timezone.utc)
+                  wait_until(stamp)
+          PY
