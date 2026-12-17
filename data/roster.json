@@ -3140,7 +3140,8 @@
       "lapreferente_key": "sant-andreu-barca-b",
       "registration_status": "pending",
       "discovered_team_source": "https://www.lapreferente.com/C27415-9/cuarta-catalana-grupo-26/calendario.html",
-      "active": true
+      "active": true,
+      "discovery_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
     },
     {
       "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
@@ -3163,8 +3164,8 @@
       "registration_status": "pending",
       "discovered_team_source": "https://www.lapreferente.com/C27415-9/cuarta-catalana-grupo-26/calendario.html",
       "active": true,
-      "identity_revision": 52,
-      "discovery_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36"
+      "discovery_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36",
+      "identity_revision": 52
     }
   ],
   "registry_revision": 59
