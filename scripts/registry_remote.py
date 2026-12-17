@@ -297,11 +297,15 @@ def main(check=False, priority=False, watch_intake=False,force_pending=False):
         forced=[p['id'] for p in desired['players'] if p.get('active',True) and p['id'] in pending and source_ready(p,previous,settings)]
         intake={'mode':'priority','resolve_ids':list(dict.fromkeys(intake['resolve_ids']+forced)),'calendar_ids':list(dict.fromkeys(intake['calendar_ids']+forced))}
     changed = force_pending or needed(desired, status) or calendars_due(desired, status, previous, settings) or intake['mode']=='priority'
+    fast_publish=desired['revision']!=status.get('revision') or intake['mode']=='priority'
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a') as output:
             output.write('changed='+str(changed).lower()+'\n')
     print('Registro de Antonio: revisión '+str(desired['revision'])+(' pendiente de aplicar' if changed else ' al día'))
     if check or not changed:
+        if os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+                output.write('priority_publish='+str(bool(changed and fast_publish)).lower()+'\nintake_count=0\n')
         return
     current = json.loads((ROOT/'data/roster.json').read_text())
     selected=set(intake['resolve_ids']) if priority else None
@@ -330,6 +334,12 @@ def main(check=False, priority=False, watch_intake=False,force_pending=False):
     atomic_json(ROOT/'data/roster.json', updated)
     atomic_json(feed_path, feed)
     atomic_json(path, status)
+    ready=status.get('intake_ids',[]) if priority else []
+    published={p['id'] for p in previous.get('players',[]) if p.get('updated_at')}
+    fast_publish=fast_publish or any(id not in published for id in ready)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+            output.write('priority_publish='+str(fast_publish).lower()+'\nintake_count='+str(len(ready))+'\n')
 
 
 if __name__=='__main__':

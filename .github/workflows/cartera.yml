@@ -68,16 +68,13 @@ jobs:
       - name: Reservar tiempo para guardar y publicar el avance
         run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 120 ))" >> "$GITHUB_ENV"
       - name: Validar cambios de cartera
+        id: registry
         if: inputs.publish_only != true
         run: python scripts/registry_remote.py --priority --watch-intake
       - name: Reservar tiempo para los calendarios prioritarios
         run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 720 ))" >> "$GITHUB_ENV"
-      - name: Revisar horarios próximos antes de las actas
-        if: inputs.publish_only != true
-        continue-on-error: true
-        run: python scripts/fixtures_refresh.py --watch-intake
-      - name: Actualizar agenda
-        if: inputs.publish_only != true
+      - name: Publicar solo los calendarios de las altas y cambios seleccionados
+        if: inputs.publish_only != true && steps.registry.outputs.intake_count != '' && steps.registry.outputs.intake_count != '0'
         continue-on-error: true
         run: python scripts/sync.py --intake --watch-intake
       - name: Actualizar sumas parciales confirmadas

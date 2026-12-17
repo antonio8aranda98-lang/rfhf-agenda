@@ -52,6 +52,8 @@ npm test
 
 ## Publicación y operación
 
+Las altas y los cambios tienen una publicación prioritaria: se prepara únicamente su primer calendario y se publica sin esperar a la revisión general de otras federaciones. Las bajas y asignaciones no consultan calendarios. Los reintentos de fichas antiguas ya publicadas mantienen su turno normal, para no impedir las revisiones generales. En la vista Jugadores, un alta o cambio guardado aparece como pendiente mientras se comprueba su calendario, con los datos solicitados y sin estadísticas ni partidos prestados del club anterior. Esto reduce el trabajo posterior a detectar el cambio; no elimina la espera del sondeo de Hundra OS, la cola de GitHub o las pausas de las fuentes.
+
 GitHub Pages sirve `docs/`. `valencia-horarios.yml` solicita revisión de las cuatro vistas cada 15 minutos; el disparador Render existente también puede solicitarla. `cartera.yml` comprueba cambios cada cinco minutos y solo valida/publica si hay trabajo. `agenda.yml` recupera actas cada seis horas, por separado. Los cron se interpretan en UTC y pueden retrasarse o desactivarse tras inactividad prolongada del repositorio.
 
 Cada ejecución reutiliza los calendarios guardados cuyo turno aún no ha llegado. El plan se conserva en `fixtures_refresh_plan` del feed, por temporada, fuente, equipo o grupo y revisión de identidad: seis horas si el próximo encuentro está a más de 48 horas, una hora entre 12 y 48 horas y treinta minutos en las últimas 12 horas. Sin encuentros futuros conocidos se revisa cada doce horas. Las nuevas altas, equipos e identidades no heredan el turno de otra ficha; cambiar únicamente de colaborador no dispara consultas deportivas.

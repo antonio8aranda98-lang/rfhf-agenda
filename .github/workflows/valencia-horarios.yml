@@ -45,10 +45,12 @@ jobs:
       - name: Reservar tiempo para los calendarios prioritarios
         run: echo "RFHF_WORK_DEADLINE=$(( $(date +%s) + 720 ))" >> "$GITHUB_ENV"
       - name: Publicar primero los calendarios de las nuevas altas
+        if: steps.registry.outputs.intake_count != '' && steps.registry.outputs.intake_count != '0'
         continue-on-error: true
         run: python scripts/sync.py --intake --watch-intake
       - name: Consultar calendarios próximos de las cuatro federaciones
         id: fixtures
+        if: steps.registry.outcome == 'success' && steps.registry.outputs.priority_publish != 'true'
         continue-on-error: true
         run: python scripts/fixtures_refresh.py --watch-intake
       - name: Comprobar integridad y publicar estado de salud

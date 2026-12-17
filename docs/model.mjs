@@ -62,6 +62,14 @@ export function applyPublicRegistry(feed, registry) {
   const matches=feed.matches.map(m=>({...m,player_ids:m.player_ids.filter(id=>active.has(id)),home_player_ids:(m.home_player_ids||[]).filter(id=>active.has(id)),away_player_ids:(m.away_player_ids||[]).filter(id=>active.has(id)),participation:Object.fromEntries(Object.entries(m.participation||{}).filter(([id])=>active.has(id))),participation_source:Object.fromEntries(Object.entries(m.participation_source||{}).filter(([id])=>active.has(id)))})).filter(m=>m.player_ids.length);
   return {...feed,players,matches};
 }
+export function publicPortfolio(feed, registry) {
+  const current=registry?.initialized===true&&registry.season===feed.season&&Array.isArray(registry.players)&&(registry.revision||0)>=(feed.registry_revision||0);
+  return (current?registry.players:feed.players).filter(p=>p.active!==false);
+}
+export function pendingProfiles(feed, registry) {
+  const published=new Set(feed.players.map(p=>p.id));
+  return publicPortfolio(feed,registry).filter(p=>!published.has(p.id));
+}
 export function matchups(matches, players, dates) {
   const active = new Map(players.filter(p=>p.active!==false).map(p=>[p.id,p]));
   const days = new Set(dates);
