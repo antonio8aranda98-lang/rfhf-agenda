@@ -46,7 +46,7 @@ class CalendarisTests(unittest.TestCase):
         self.assertEqual(parse_calendar(raw,P,S,UP,AT)[0]['time'],'16:00')
     def test_official_denial_is_not_retried_for_every_team_in_the_same_run(self):
         c=type('Client',(),{'cache':{}})()
-        with patch('official_sources.browser_page',side_effect=ValueError('denied')) as primary,patch('calendaris_fcf.calendar',return_value=[{}]) as backup:
+        with patch('official_sources.browser_page',side_effect=ValueError('denied')) as primary,patch('calendaris_fcf.calendar',return_value=[{}]) as backup,patch('wana_subscription.canonical_scope',return_value=None):
             read_calendar(c,P);read_calendar(c,{**P,'team_id':'2'})
             self.assertEqual(primary.call_count,1);self.assertEqual(backup.call_count,2)
     def test_backup_retains_existing_fixture_id_scores_and_statistics(self):
