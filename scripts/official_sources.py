@@ -138,7 +138,8 @@ def browser_page(url):
     if not isinstance(result.get('html'),str):
         reason=str(result.get('reason') or '')
         if re.search(r'Respuesta HTTP (?:403|429)\b',reason) or 'verificación' in reason or 'requiere sesión' in reason:_browser_denials.add(host)
-        raise ValueError(result.get('error','Consulta de navegador incompleta'))
+        detail=re.sub(r'\s+',' ',reason).strip()[:300]
+        raise ValueError(result.get('error','Consulta de navegador incompleta')+(': '+detail if detail else ''))
     return result['html']
 
 
