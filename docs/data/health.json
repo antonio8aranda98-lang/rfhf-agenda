@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T17:31:11+00:00",
-  "feed_generated_at": "2026-12-17T17:31:10+00:00",
+  "checked_at": "2026-12-17T17:46:21+00:00",
+  "feed_generated_at": "2026-12-17T17:46:21+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
@@ -19,11 +19,11 @@
     {
       "id": "madrid",
       "last_success": "2026-12-08T11:05:49+00:00",
-      "fixtures_checked_at": "2026-12-17T17:31:10+00:00",
+      "fixtures_checked_at": "2026-12-17T17:46:21+00:00",
       "fixtures_status": "ok",
       "fixtures_groups_checked": 69,
       "fixtures_groups_total": 69,
-      "fixtures_last_success": "2026-12-17T17:31:10+00:00"
+      "fixtures_last_success": "2026-12-17T17:46:21+00:00"
     },
     {
       "id": "catalunya",
@@ -48,11 +48,11 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-17T15:32:26+00:00",
-      "fixtures_checked_at": "2026-12-17T17:31:01+00:00",
+      "fixtures_checked_at": "2026-12-17T17:46:14+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_last_success": "2026-12-17T17:31:01+00:00"
+      "fixtures_last_success": "2026-12-17T17:46:14+00:00"
     }
   ]
 }
