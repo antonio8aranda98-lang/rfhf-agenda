@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-17T08:35:28+00:00",
-  "feed_generated_at": "2026-12-17T08:35:28+00:00",
+  "checked_at": "2026-12-17T08:49:55+00:00",
+  "feed_generated_at": "2026-12-17T08:49:54+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
@@ -12,48 +12,46 @@
   "players": 152,
   "matches": 3643,
   "warnings": [
-    "madrid: calendario pendiente de reconfirmar",
     "catalunya: calendario pendiente de reconfirmar",
-    "murcia: calendario pendiente de reconfirmar",
     "valencia: calendario de respaldo; actas oficiales pendientes"
   ],
   "federations": [
     {
       "id": "madrid",
       "last_success": "2026-12-08T11:05:49+00:00",
-      "fixtures_checked_at": "2026-12-17T08:33:59+00:00",
-      "fixtures_status": "partial",
-      "fixtures_groups_checked": 57,
+      "fixtures_checked_at": "2026-12-17T08:48:57+00:00",
+      "fixtures_status": "ok",
+      "fixtures_groups_checked": 69,
       "fixtures_groups_total": 69,
-      "fixtures_last_success": "2026-12-17T08:22:37+00:00"
+      "fixtures_last_success": "2026-12-17T08:48:57+00:00"
     },
     {
       "id": "catalunya",
       "last_success": "2026-12-04T22:22:40+00:00",
-      "fixtures_checked_at": "2026-12-17T08:34:28+00:00",
-      "fixtures_status": "error",
-      "fixtures_groups_checked": 0,
+      "fixtures_checked_at": "2026-12-17T08:49:27+00:00",
+      "fixtures_status": "partial",
+      "fixtures_groups_checked": 1,
       "fixtures_groups_total": 13,
       "fixtures_last_success": "2026-12-10T11:49:31+00:00"
     },
     {
       "id": "murcia",
       "last_success": "2026-11-18T11:29:31+00:00",
-      "fixtures_checked_at": "2026-12-17T08:32:34+00:00",
-      "fixtures_status": "error",
-      "fixtures_groups_checked": 0,
+      "fixtures_checked_at": "2026-12-17T08:48:12+00:00",
+      "fixtures_status": "ok",
+      "fixtures_groups_checked": 9,
       "fixtures_groups_total": 9,
-      "fixtures_last_success": "2026-12-17T08:21:51+00:00"
+      "fixtures_last_success": "2026-12-17T08:48:12+00:00"
     },
     {
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
-      "retry_after": "2026-12-17T08:36:16+00:00",
-      "fixtures_checked_at": "2026-12-17T08:35:28+00:00",
+      "retry_after": "2026-12-17T09:49:30+00:00",
+      "fixtures_checked_at": "2026-12-17T08:49:54+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_last_success": "2026-12-17T08:35:28+00:00"
+      "fixtures_last_success": "2026-12-17T08:49:54+00:00"
     }
   ]
 }
