@@ -48,3 +48,13 @@ class RegistrationWithoutCompetitionTests(unittest.TestCase):
             updated,status=reconcile(roster,desired,resolver=incomplete)
         self.assertEqual(updated['players'][0]['id'],'pending');self.assertTrue(status['players'][0]['calendar_available'])
         self.assertEqual(status['players'][0]['state'],'pending');self.assertNotIn('player_id',updated['players'][0])
+
+class ForeignRequestedCalendarTests(unittest.TestCase):
+    def test_calendar_only_foreign_scope_never_verifies_or_copies_player_identity(self):
+        entry=dict(id='pending',name='Persona No Inscrita',collaborator='Demo',federation='madrid',age_category='juvenil',source='https://www.ffcm.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=123')
+        scope=dict(provider='ffcm',team_id='ffcm-123',external_team_id='123',team='Club Ejemplo B',source_request=entry['source'],official_season='2026-2027',official_competition_id='2',official_group_id='3',official_season_id='22')
+        with patch('official_sources.discover_direct',return_value=scope) as discover,patch('official_sources.client_for',return_value=object()),patch('official_sources.upcoming_calendar',return_value=([{'source':'https://www.ffcm.es/calendar'}],'PRIMERA JUVENIL')):
+            result=resolve(entry,{'season':'2026-2027','players':[]},client=object())
+        self.assertIs(discover.call_args.kwargs['verify_identity'],False)
+        self.assertEqual(result['registration_status'],'pending');self.assertEqual(result['provider'],'ffcm')
+        self.assertEqual(result['name'],entry['name']);self.assertNotIn('official_name',result);self.assertNotIn('player_id',result);self.assertNotIn('stats',result)

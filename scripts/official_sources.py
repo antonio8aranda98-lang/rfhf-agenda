@@ -73,17 +73,19 @@ def settings(player):
     return {**p,**{key:player['official_'+key+'_id'] for key in ('competition','group','season') if player.get('official_'+key+'_id')}}
 
 
-def discover_direct(shared,request,season):
+def discover_direct(shared,request,season,verify_identity=True):
     target=source_team(request.get('source'))
     if not target:return None
     provider,team_id=target;client=client_for(shared,provider)
     soup=BeautifulSoup(page(client,request['source']),'html.parser')
-    table=next((t for t in soup.select('table') if re.search(r'Jugadores\s*\(\d+\)',t.get_text())),None)
-    if table is None:raise ValueError('La fuente no devuelve una plantilla verificable; alta pendiente')
-    tokens=set(norm(request['name']).split())
-    names={td.get_text(' ',strip=True) for td in table.select('td') if len(tokens)>=2 and tokens<=set(norm(td.get_text(' ',strip=True)).split())}
-    if len(names)!=1:raise ValueError('No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo')
-    official_name=names.pop()
+    official_name=None
+    if verify_identity:
+        table=next((t for t in soup.select('table') if re.search(r'Jugadores\s*\(\d+\)',t.get_text())),None)
+        if table is None:raise ValueError('La fuente no devuelve una plantilla verificable; alta pendiente')
+        tokens=set(norm(request['name']).split())
+        names={td.get_text(' ',strip=True) for td in table.select('td') if len(tokens)>=2 and tokens<=set(norm(td.get_text(' ',strip=True)).split())}
+        if len(names)!=1:raise ValueError('No se identifica un único jugador en la plantilla oficial; revisa nombre completo y equipo')
+        official_name=names.pop()
     history_link=next((a for a in soup.select('a[href*="NFG_VisCompeticiones_Equipo"]') if parse_qs(urlparse(a['href']).query).get('codequipo')==[team_id]),None)
     if history_link is None:raise ValueError('Falta una competición oficial del equipo; alta pendiente')
     history_url=urljoin(request['source'],history_link['href']);hu=urlparse(history_url)
@@ -106,7 +108,7 @@ def discover_direct(shared,request,season):
     teams=[h.get_text(' ',strip=True) for h in group.select('h4') if h.get_text(' ',strip=True) and 'Temporada' not in h.get_text()]
     if len(teams)!=1:raise ValueError('No se identifica un único equipo en la ficha oficial de grupo')
     return {'provider':provider,'external_team_id':team_id,'team_id':provider+'-'+team_id,'team':teams[0],
-        'official_name':official_name,'source_request':request['source'],'source_acronym':PROVIDERS[provider]['label'],
+        **({'official_name':official_name} if verify_identity else {}),'source_request':request['source'],'source_acronym':PROVIDERS[provider]['label'],
         'official_season':season,'official_competition_id':competition_id,'official_group_id':group_id,'official_season_id':season_id}
 
 

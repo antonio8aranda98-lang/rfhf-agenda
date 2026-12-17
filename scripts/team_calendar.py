@@ -8,10 +8,23 @@ from registry import official_url
 from sync import Client,FEDERATIONS,normalized
 from categories import team_category,verify_category
 
-NOTE='Calendario del equipo solicitado. La ficha del jugador aún no aparece en su plantilla: participación y estadísticas pendientes de confirmar.'
+NOTE='Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.'
 
 
 def resolve(entry,roster,client=None):
+    from official_sources import source_team,discover_direct,client_for,upcoming_calendar,ADAPTER_VERSION
+    if source_team(entry.get('source')):
+        shared=client or Client('https://www.rffm.es')
+        scope=discover_direct(shared,entry,roster['season'],verify_identity=False)
+        result={**scope,**{k:entry[k] for k in ('id','name','federation','collaborator','age_category') if entry.get(k)},
+                'season':roster['season'],'registration_status':'pending','active':True,'official_adapter_version':ADAPTER_VERSION}
+        games,label=upcoming_calendar(client_for(shared,scope['provider']),result)
+        if not games:raise ValueError('No se confirma el calendario del equipo solicitado')
+        category=team_category(label)
+        result.update(source=games[0]['source'],competition_label=label,team_age_category=category,
+                      match_duration=verify_category(entry.get('age_category'),category))
+        result.pop('season')
+        return result
     if entry.get('federation')!='madrid':raise ValueError('Sin calendario provisional verificado para esta fuente')
     u=official_url(entry.get('source'),'madrid');team_id=u.path.rsplit('/',1)[1]
     scopes=[p for p in roster['players'] if p.get('federation')=='madrid' and not p.get('provider') and str(p.get('team_id'))==team_id and p.get('active',True)]
