@@ -215,11 +215,13 @@ class CanonicalSubscriptionTests(unittest.TestCase):
         from datetime import timedelta
         from wana_subscription import public_subscription
         deadline=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
-        for path,data in [('feed.json',{'federations':[{'id':'catalunya','fixtures_wana_retry_after':deadline}]}),('registry-status.json',{'wana_retry_after':deadline})]:
+        for path,data in [('feed.json',{'federations':[{'id':'catalunya','fixtures_wana_retry_after':deadline,'fixtures_wana_access_status':'verification_required'}]}),('registry-status.json',{'wana_retry_after':deadline,'wana_access_status':'verification_required'})]:
             target=Path(self.tmp.name)/'docs/data'/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(json.dumps(data))
             with patch('wana_subscription.shared_client') as transport:
-                with self.assertRaisesRegex(ValueError,'pausadas hasta'):public_subscription(SimpleNamespace(),W['source']+'/calendario.ics')
+                shared=SimpleNamespace()
+                with self.assertRaisesRegex(ValueError,'pausadas hasta'):public_subscription(shared,W['source']+'/calendario.ics')
                 transport.assert_not_called()
+                self.assertEqual(shared._wana_access_status,'verification_required')
             from wana_calendar import shared_client
             with patch('wana_calendar.Client') as transport:
                 with self.assertRaisesRegex(ValueError,'pausadas'):shared_client(SimpleNamespace())
@@ -246,3 +248,14 @@ class CanonicalSubscriptionTests(unittest.TestCase):
         client=SimpleNamespace(_fcf_primary_unavailable=True)
         with patch('wana_subscription.canonical_calendar',side_effect=ValueError('calendario pausado')),patch('calendaris_fcf.calendar',side_effect=ValueError('origen antiguo')),patch('wana_fcf.calendar') as html,patch('lapreferente_fcf.calendar',return_value=['independent']):
             self.assertEqual(read_calendar(client,P),['independent']);html.assert_not_called()
+
+    def test_spanish_browser_verification_is_not_treated_as_temporary_calendar_availability(self):
+        import io
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        from wana_subscription import public_subscription
+        body=b'<html><title>Comprobando tu navegador | WanaFutbol</title><p>No se ha podido comprobar tu navegador. Activa JavaScript.</p></html>'
+        shared=SimpleNamespace();client=SimpleNamespace(cache={},last_request=0,get=Mock(side_effect=HTTPError(W['source'],503,'unavailable',{'Retry-After':'300'},io.BytesIO(body))))
+        with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
+            with self.assertRaisesRegex(ValueError,'verificaci'):public_subscription(shared,W['source']+'/calendario.ics')
+        self.assertEqual(client.get.call_count,1);self.assertEqual(shared._wana_access_status,'verification_required');self.assertTrue(shared._wana_subscription_denied)

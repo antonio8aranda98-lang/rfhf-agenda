@@ -232,6 +232,8 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
     pauses=getattr(clients.get('catalunya'),'_wana_subscription_pauses',None)
     if pauses is not None:status['wana_subscription_pauses']=pauses
     elif (previous_status or {}).get('wana_subscription_pauses'):status['wana_subscription_pauses']=previous_status['wana_subscription_pauses']
+    access=getattr(clients.get('catalunya'),'_wana_access_status',None) or (previous_status or {}).get('wana_access_status')
+    if access:status['wana_access_status']=access
     return updated, status
 
 

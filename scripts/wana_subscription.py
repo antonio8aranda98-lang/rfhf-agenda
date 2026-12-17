@@ -17,16 +17,21 @@ from wana_calendar import shared_client,safe,BASE,LABEL
 
 def remembered_pause(shared):
     if not hasattr(shared,'_wana_subscription_retry_after'):
-        deadlines=[]
+        deadlines=[];best=None;best_access=None
         for path in (ROOT/'docs/data/feed.json',ROOT/'docs/data/registry-status.json'):
             try:
                 data=json.loads(path.read_text())
-                value=data.get('wana_retry_after') if path.name=='registry-status.json' else next((f.get('fixtures_wana_retry_after') for f in data.get('federations',[]) if f['id']=='catalunya'),None)
+                federation=next((f for f in data.get('federations',[]) if f['id']=='catalunya'),{})
+                value=data.get('wana_retry_after') if path.name=='registry-status.json' else federation.get('fixtures_wana_retry_after')
+                access=data.get('wana_access_status') if path.name=='registry-status.json' else federation.get('fixtures_wana_access_status')
                 if value:
                     stamp=datetime.fromisoformat(value)
-                    if stamp.tzinfo:deadlines.append(stamp)
+                    if stamp.tzinfo:
+                        deadlines.append(stamp)
+                        if best is None or stamp>best:best=stamp;best_access=access
             except (OSError,ValueError,TypeError,KeyError):pass
         shared._wana_subscription_retry_after=max(deadlines).isoformat() if deadlines else None
+        if best_access:shared._wana_access_status=best_access
     value=shared._wana_subscription_retry_after
     return datetime.fromisoformat(value) if value else None
 
@@ -69,7 +74,9 @@ def public_subscription(shared,url):
     for attempt in range(2):
         if url not in client.cache:time.sleep(max(0,3-(time.monotonic()-client.last_request)))
         try:
-            result=client.get(url);pauses.pop(url,None);return result
+            result=client.get(url);pauses.pop(url,None)
+            if result.startswith('BEGIN:VCALENDAR'):shared._wana_access_status='available'
+            return result
         except HTTPError as error:
             deadline=retry_deadline(error)
             if deadline:
@@ -78,8 +85,10 @@ def public_subscription(shared,url):
             if error.code in (401,403,429):shared._wana_subscription_denied=True
             if error.code!=503:raise
             body=error.read(8192) if getattr(error,'fp',None) else b''
-            if re.search(br'cf-chl-|/cdn-cgi/challenge-platform/|checking your browser|verify you are human|request blocked|access denied|<title>\s*just a moment|enable javascript and cookies',body,re.I):
+            visible=re.sub(br'\s+',b' ',re.sub(br'<[^>]+>',b' ',body))
+            if re.search(br'cf-chl-|/cdn-cgi/challenge-platform/|checking your browser|verify you are human|request blocked|access denied|<title>\s*just a moment|enable javascript and cookies',body,re.I) or re.search(br'comprobando tu navegador|comprobamos tu navegador|no se ha podido comprobar tu navegador|activa javascript',visible,re.I):
                 shared._wana_subscription_denied=True
+                shared._wana_access_status='verification_required'
                 if deadline:shared._wana_subscription_retry_after=deadline.isoformat()
                 if getattr(error,'fp',None):error.close()
                 raise ValueError('El editor solicita una verificación; no se repite la consulta') from error
