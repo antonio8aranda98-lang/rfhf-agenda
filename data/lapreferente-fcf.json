@@ -1,0 +1,142 @@
+{
+  "season": "2026-2027",
+  "reviewed_at": "2026-12-17",
+  "provider": "LaPreferente",
+  "teams": {
+    "44581": {
+      "lp_team_id": "10506",
+      "lp_competition_id": "27982",
+      "calendar_source": "https://www.lapreferente.com/C27982-9/primera-division-catalana-gr8/calendario.html",
+      "lp_team": "Jàbac i Terrassa",
+      "category": "juvenil",
+      "competition_label": "Primera División Catalana Gr.8 Juvenil",
+      "team": "UNIO F. BASE JABAC I TERRASSA A",
+      "group_id": "58161945",
+      "official_source": "https://www.fcf.cat/ca/clubs/unio-f-base-jabac-i-terrassa/categories/unio-f-base-jabac-i-terrassa-a-1j"
+    },
+    "33091": {
+      "lp_team_id": "18313",
+      "lp_competition_id": "27348",
+      "calendar_source": "https://www.lapreferente.com/C27348-9/cuarta-catalana-grupo-28/calendario.html",
+      "lp_team": "C.D. Riudebitlles",
+      "category": "senior",
+      "competition_label": "Cuarta Catalana Grupo 28 Senior",
+      "team": "RIUDEBITLLES, C.E. \"A\"",
+      "group_id": "58161921",
+      "official_source": "https://www.fcf.cat/ca/clubs/riudebitlles-ce/categories/riudebitlles-ce-a-4cat"
+    },
+    "28484298": {
+      "lp_team_id": "52421",
+      "lp_competition_id": "28007",
+      "calendar_source": "https://www.lapreferente.com/C28007-9/primera-division-catalana-gr3/calendario.html",
+      "lp_team": "Aqua Hotel F.C. B",
+      "category": "juvenil",
+      "competition_label": "Primera División Catalana Gr.3 Juvenil",
+      "team": "AQUA HOTEL FUTBOL CLUB \"B\"",
+      "group_id": "58161940",
+      "official_source": "https://www.fcf.cat/ca/clubs/aqua-hotel-futbol-club/categories/aqua-hotel-futbol-club-b-1j"
+    },
+    "33960": {
+      "lp_team_id": "29752",
+      "lp_competition_id": "27638",
+      "calendar_source": "https://www.lapreferente.com/C27638-9/preferente-catalana-grupo-3/calendario.html",
+      "lp_team": "U.D. San Mauro",
+      "category": "juvenil",
+      "competition_label": "Preferente Catalana Grupo 3 Juvenil",
+      "team": "SAN MAURO, U.D. \"A\"",
+      "group_id": "58161931",
+      "official_source": "https://www.fcf.cat/ca/clubs/san-mauro-ud/categories/san-mauro-ud-a-pj"
+    },
+    "34028": {
+      "lp_team_id": "31684",
+      "lp_competition_id": "28013",
+      "calendar_source": "https://www.lapreferente.com/C28013-9/primera-division-catalana-gr5/calendario.html",
+      "lp_team": "Cerdanyola F.C. B",
+      "category": "juvenil",
+      "competition_label": "Primera División Catalana Gr.5 Juvenil",
+      "team": "CERDANYOLA VALLES, F.C.  \"B\"",
+      "group_id": "58161942",
+      "official_source": "https://www.fcf.cat/ca/clubs/cerdanyola-valles-fc/categories/cerdanyola-valles-fc-b-1j"
+    },
+    "40788987": {
+      "lp_team_id": "28280",
+      "lp_competition_id": "28037",
+      "calendar_source": "https://www.lapreferente.com/C28037-9/primera-division-catalana-gr7/calendario.html",
+      "lp_team": "Stoitchkov R.Sarrià",
+      "category": "juvenil",
+      "competition_label": "Primera División Catalana Gr.7 Juvenil",
+      "team": "ESCOLA DE FUTBOL STOITCHKOV-RACING SARRIA  \"A\"",
+      "group_id": "58161944",
+      "official_source": "https://www.fcf.cat/ca/clubs/escola-de-futbol-stoitchkov-racing-sarria/categories/escola-de-futbol-stoitchkov-racing-sarria-a-1j"
+    },
+    "25685008": {
+      "lp_team_id": "36877",
+      "lp_competition_id": "27638",
+      "calendar_source": "https://www.lapreferente.com/C27638-9/preferente-catalana-grupo-3/calendario.html",
+      "lp_team": "Gimnàstic Tarrag. C",
+      "category": "juvenil",
+      "competition_label": "Preferente Catalana Grupo 3 Juvenil",
+      "team": "GIMNASTIC TARRAGONA, C. \"C\"",
+      "group_id": "58161931",
+      "official_source": "https://www.fcf.cat/ca/clubs/gimnastic-tarragona-c/categories/gimnastic-tarragona-c-c-pj"
+    },
+    "54319905": {
+      "lp_team_id": "10582",
+      "lp_competition_id": "27639",
+      "calendar_source": "https://www.lapreferente.com/C27639-9/preferente-catalana-grupo-3/calendario.html",
+      "lp_team": "C.E. Manresa",
+      "category": "cadete",
+      "competition_label": "Preferente Catalana Grupo 3 Cadete",
+      "team": "MANRESA, C.E. \"A\"",
+      "group_id": "58268583",
+      "official_source": "https://www.fcf.cat/ca/clubs/manresa-ce/categories/manresa-ce-a-pc16"
+    },
+    "34788204": {
+      "lp_team_id": "32474",
+      "lp_competition_id": "27221",
+      "calendar_source": "https://www.lapreferente.com/C27221-9/liga-nacional-grupo-7/calendario.html",
+      "lp_team": "Fundació Reus",
+      "category": "juvenil",
+      "competition_label": "Liga Nacional Grupo 7 Juvenil",
+      "team": "FUNDACIÓ P. F.BASE REUS \"A\"",
+      "group_id": "58161927",
+      "official_source": "https://www.fcf.cat/ca/clubs/fundacio-p-fbase-reus/categories/fundacio-p-fbase-reus-a-nj"
+    },
+    "34032": {
+      "lp_team_id": "10556",
+      "lp_competition_id": "27638",
+      "calendar_source": "https://www.lapreferente.com/C27638-9/preferente-catalana-grupo-3/calendario.html",
+      "lp_team": "C.F.J. Mollerussa",
+      "category": "juvenil",
+      "competition_label": "Preferente Catalana Grupo 3 Juvenil",
+      "team": "MOLLERUSSA C.F.J. \"A\"",
+      "group_id": "58161931",
+      "official_source": "https://www.fcf.cat/ca/clubs/mollerussa-cfj/categories/mollerussa-cfj-a-pj"
+    }
+  },
+  "requested": {
+    "sant-andreu-barca-b": {
+      "lp_team_id": "30603",
+      "lp_competition_id": "27415",
+      "calendar_source": "https://www.lapreferente.com/C27415-9/cuarta-catalana-grupo-26/calendario.html",
+      "lp_team": "Sant Andreu Barca B",
+      "category": "senior",
+      "competition_label": "Cuarta Catalana Grupo 26 Senior",
+      "team": "Sant Andreu Barca B",
+      "requested_source": "https://www.fcf.cat/ca/clubs/sant-andreu-de-la-barca-agrup/categories/sant-andreu-de-la-barca-agrup-b-4cat"
+    },
+    "canyelles-assoc-b": {
+      "lp_team_id": "63518",
+      "lp_competition_id": "27415",
+      "calendar_source": "https://www.lapreferente.com/C27415-9/cuarta-catalana-grupo-26/calendario.html",
+      "lp_team": "Canyelles A.E. B",
+      "category": "senior",
+      "competition_label": "Cuarta Catalana Grupo 26 Senior",
+      "team": "Canyelles A.E. B",
+      "club_aliases": [
+        "CANYELLES ASSOC. ESP. CF"
+      ],
+      "requested_rank": "4"
+    }
+  }
+}

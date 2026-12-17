@@ -5,6 +5,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timedelta
 from urllib.parse import urlencode, urljoin
+from urllib.error import HTTPError
 
 import sync
 from sync import ROOT, FEDERATIONS, Client, now, normalized, fixture, integer, iso_date, http_time
@@ -36,6 +37,18 @@ def madrid_calendar(client,p):
 def read_calendar(client,p):
     if p.get('calendar_provider')=='WanaFutbol':
         from wana_calendar import calendar
+        try:return calendar(client,p)
+        except IntakeYield:raise
+        except HTTPError as error:
+            if error.code not in (500,502,503,504):raise
+            from wana_subscription import calendar as subscription
+            return subscription(client,p)
+        except ValueError as error:
+            if 'respuesta vacía' not in str(error):raise
+            from wana_subscription import calendar as subscription
+            return subscription(client,p)
+    if p.get('calendar_provider')=='LaPreferente':
+        from lapreferente_fcf import calendar
         return calendar(client,p)
     if p.get('provider'):
         from official_sources import upcoming_calendar,client_for
@@ -65,7 +78,11 @@ def read_calendar(client,p):
     except IntakeYield:raise
     except Exception:
         from wana_fcf import calendar
-        return calendar(client,p)
+        try:return calendar(client,p)
+        except IntakeYield:raise
+        except Exception:
+            from lapreferente_fcf import calendar as independent_calendar
+            return independent_calendar(client,p)
 
 
 def _fcf_calendar(client,p):
@@ -115,7 +132,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             if not matches:raise ValueError('Calendario vacío; se conserva el anterior')
             for m in matches:
                 if fid=='murcia' or m.get('schedule_provider'):m['id']=known.get(event(m),m['id'])
-                if m.get('schedule_provider')=='WanaFutbol':
+                if m.get('schedule_provider') in ('WanaFutbol','LaPreferente'):
                     same=[g for g in games.values() if g['federation']==fid and str(g.get('group_id'))==str(p.get('group_id')) and g.get('round')==m.get('round') and p['id'] in g.get('player_ids',[])]
                     if len(same)==1:m['id']=same[0]['id']
             # A game moved beyond the window must replace its old weekend entry too.
@@ -158,6 +175,10 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             m['schedule_status']='unconfirmed'
     for m in fresh.values():
         old=games.get(m['id'])
+        if old and m.get('schedule_provider') and old.get('venue') and not m.get('venue'):
+            for key in ('venue','address','locality','latitude','longitude'):m[key]=old.get(key)
+            m['venue_status']='last_known'
+            m['venue_checked_at']=old.get('venue_checked_at') or old.get('schedule_checked_at')
         if old and old.get('venue')==m.get('venue'):
             for k in ('address','locality','latitude','longitude'):
                 if old.get(k) and not m.get(k):m[k]=old[k]

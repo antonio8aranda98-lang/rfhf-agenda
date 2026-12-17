@@ -12,7 +12,7 @@ from besoccer_data import FIELDS, PublicBeSoccer, resolve as resolve_besoccer
 from intake_priority import plan as intake_plan, fingerprint, IntakeWatch, IntakeYield
 
 REGISTRY = 'https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/registry'
-RESOLVER_VERSION = 16
+RESOLVER_VERSION = 17
 
 
 def fetch_registry():
@@ -185,6 +185,20 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                     else:updated['players'].append(provisional);known[id]=provisional
                     results.append({'id':id,'state':'pending','calendar_available':True,'registration_status':'pending','message':NOTE,
                                     'automatic_source':provisional['source'],'checked_at':now(),'control_fingerprint':fingerprint(entry),'priority_calendar':selected_ids is not None})
+                    continue
+                except IntakeYield:stop_network=True
+                except Exception:pass
+            if entry.get('federation')=='catalunya':
+                try:
+                    from lapreferente_fcf import resolve_requested
+                    from team_calendar import NOTE
+                    provisional=resolve_requested(entry,updated,clients.setdefault('catalunya',Client(FEDERATIONS['catalunya'][2])))
+                    provisional.update(id=id,discovery_fingerprint=fingerprint(entry))
+                    if entry.get('_identity_revision'):provisional['identity_revision']=entry['_identity_revision']
+                    if existing:existing.clear();existing.update(provisional)
+                    else:updated['players'].append(provisional);known[id]=provisional
+                    results.append({'id':id,'state':'pending','calendar_available':True,'registration_status':'pending','message':NOTE,
+                                    'automatic_source':provisional['discovered_team_source'],'checked_at':now(),'control_fingerprint':fingerprint(entry),'priority_calendar':selected_ids is not None})
                     continue
                 except IntakeYield:stop_network=True
                 except Exception:pass

@@ -1,0 +1,137 @@
+import copy,json,sys,unittest
+from pathlib import Path
+from datetime import datetime,timedelta,timezone
+from unittest.mock import patch
+from urllib.error import HTTPError
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from lapreferente_fcf import parse_calendar,parse_detail,safe_url,reviewed_scope
+from wana_subscription import parse as parse_subscription
+from fixtures_refresh import read_calendar,refresh_region
+
+P=dict(id='followed',name='Persona Demo',federation='catalunya',team='CLUB OFICIAL A',team_id='77',group_id='88',season='2026-2027',source='https://www.fcf.cat/ca/clubs/demo/categories/demo-a-1j')
+S=dict(team=P['team'],group_id='88',lp_team='Club Demo',lp_team_id='123',lp_competition_id='900',category='juvenil',competition_label='Liga Demo Juvenil',calendar_source='https://www.lapreferente.com/C900-9/liga-demo/calendario.html')
+CONFIG=dict(season=P['season'],teams={'77':S},requested={})
+AT='2026-12-17T10:00:00+00:00'
+
+
+def context(category='2',season='20262027',comp='900'):
+    label={'1':'Senior','2':'Juvenil','3':'Cadete'}.get(category,'Otra')
+    return f'<select><option selected value="{season}">Temporada</option></select><select name="grupo"><option selected value="C{comp}-9/liga-demo/calendario.html">Liga Demo</option></select><select name="cat_grupos"><option selected value="{category}">{label}</option></select>'
+
+
+def panel(number=1,time='S-17:15',opponent='Rival Demo'):
+    day=datetime(2026,12,19)+timedelta(days=(number-1)*7)
+    slug="club-demo-vs-rival-d\\'exemple" if "'" in opponent else 'club-demo-vs-rival-demo'
+    return f'<table id="panelResultados900-{number}"><tr><th>JORNADA {number} - {day.strftime("%d/%m/%Y")}</th></tr><tr onclick="window.location=\'P{100+number}C900-9/2026-2027/{slug}\'"><td><span>Club Demo</span></td><td>{time}</td><td><span>{opponent}</span></td></tr></table>'
+
+
+def page(**kwargs):return context(**kwargs)+'<a href="E123C900-9/club-demo">Club Demo</a>'+''.join(panel(i) for i in range(1,9))
+
+
+class LaPreferenteTests(unittest.TestCase):
+    def test_calendar_reconciles_identity_date_and_canonical_followed_team(self):
+        games=parse_calendar(page(),P,S,CONFIG,AT)
+        self.assertEqual(len(games),8);m=games[0]
+        self.assertEqual((m['home'],m['home_team_id'],m['date'],m['time']),('CLUB OFICIAL A','77','2026-12-19','17:15'))
+        self.assertEqual(m['schedule_evidence_at'],AT);self.assertEqual(m['schedule_provider'],'LaPreferente')
+        self.assertEqual(m['participation'],{})
+
+    def test_wrong_season_category_competition_or_team_are_rejected(self):
+        for raw in [page(season='20252026'),page(category='3'),page(comp='901'),page().replace('E123C900','E124C900')]:
+            with self.assertRaises(ValueError):parse_calendar(raw,P,S,CONFIG,AT)
+        with self.assertRaises(ValueError):reviewed_scope({**P,'group_id':'89'},CONFIG)
+        with self.assertRaises(ValueError):reviewed_scope({**P,'season':'2027-2028'},CONFIG)
+
+    def test_duplicate_sidebar_is_deduplicated_and_conflicting_hours_rejected(self):
+        self.assertEqual(len(parse_calendar(page()+panel(),P,S,CONFIG,AT)),8)
+        with self.assertRaises(ValueError):parse_calendar(page()+panel(time='S-19:00'),P,S,CONFIG,AT)
+
+    def test_apostrophes_are_decoded_as_a_url_without_executing_javascript(self):
+        raw=page().replace(panel(),panel(opponent="Rival d'Exemple"))
+        game=parse_calendar(raw,P,S,CONFIG,AT)[0]
+        self.assertIn('%27',game['source']);self.assertEqual(game['publisher_away'],"Rival d'Exemple")
+        for bad in ['https://evil.invalid/C900-9/liga/calendario.html','https://user@www.lapreferente.com/C900-9/liga/calendario.html','https://www.lapreferente.com/C900-9/liga/calendario.html?other=1']:
+            with self.assertRaises(ValueError):safe_url(bad)
+
+    def test_unknown_clock_keeps_round_date_and_no_confirmed_time(self):
+        game=parse_calendar(page().replace(panel(),panel(time='-')),P,S,CONFIG,AT)[0]
+        self.assertIsNone(game['time']);self.assertEqual(game['date_precision'],'round')
+
+    def test_match_detail_confirms_real_day_hour_and_rejects_another_pair(self):
+        game=parse_calendar(page(),P,S,CONFIG,AT)[0]
+        raw='<title>Partido Club Demo - Rival Demo</title>'+context()+'<h3>FICHA DEL PARTIDO</h3><p>Fecha: Domingo, 20 De Diciembre De 2026 a las 12:45</p><p>Estadio: Campo Demo.</p>'
+        result=parse_detail(raw,game,P,S)
+        self.assertEqual((result['date'],result['time'],result['venue']),('2026-12-20','12:45','Campo Demo'))
+        with self.assertRaises(ValueError):parse_detail(raw.replace('Club Demo - Rival Demo','Otro Club - Rival Demo'),game,P,S)
+
+    def test_secondary_match_keeps_existing_id_and_reconfirms_old_hour(self):
+        player={**P,'competition_id':None};old=dict(id='catalunya-official',federation='catalunya',season=P['season'],group_id='88',competition_id=None,round=1,date='2026-12-19',time='17:30',home=P['team'],away='NOMBRE OFICIAL RIVAL A',status='scheduled',player_ids=[P['id']],participation={},venue='Campo anterior')
+        feed=dict(season=P['season'],players=[P],matches=[old],federations=[{'id':'catalunya'}]);roster=dict(season=P['season'],players=[player])
+        games=parse_calendar(page(),P,S,CONFIG,AT)
+        result=refresh_region(feed,roster,roster,'catalunya',client=object(),reader=lambda *a:games,clock=lambda:AT,today=datetime(2026,12,17).date())
+        m=next(m for m in result['matches'] if m['id']=='catalunya-official')
+        self.assertEqual(m['time'],'17:15');self.assertEqual(m['venue_status'],'last_known')
+        self.assertEqual(len([m for m in result['matches'] if m['round']==1]),1)
+
+
+W=dict(P,team='Club Demo',team_id='wana-7',group_id='wana-grup-30',competition_label='Juvenil Segona Divisió Grup 30',calendar_provider='WanaFutbol',source='https://wanafutbol.com/equipo/club-demo-juvenil-segona-divisio-a',wana_group_source='https://wanafutbol.com/competicion/juvenil-segona-divisio/grup-30')
+WS=dict(calendar_name='Club Demo (Juvenil Segona Divisió)',group_source=W['wana_group_source'])
+ICS='''BEGIN:VCALENDAR
+VERSION:2.0
+X-WR-CALNAME:Club Demo (Juvenil Segona Divisió)
+BEGIN:VEVENT
+UID:partido-123@wanafutbol.com
+DTSTAMP:20251201T000000Z
+SUMMARY:Club Rival - Club Demo
+DTSTART;TZID=Europe/Madrid:20261220T123000
+DESCRIPTION:Juvenil Segona Divisió · Jornada 11
+URL:https://wanafutbol.com/partido/123-club-rival-vs-club-demo
+LOCATION:Campo Demo\\, Ciudad
+END:VEVENT
+END:VCALENDAR
+'''
+
+
+class PublicSubscriptionTests(unittest.TestCase):
+    def test_real_clock_and_field_are_read_without_treating_dtstamp_as_upstream_sync(self):
+        m=parse_subscription(ICS,W,WS,AT)[0]
+        self.assertEqual((m['date'],m['time'],m['venue']),('2026-12-20','12:30','Campo Demo, Ciudad'))
+        self.assertEqual(m['schedule_evidence_at'],AT);self.assertEqual(m['schedule_evidence_kind'],'public_subscription')
+        self.assertNotIn('schedule_upstream_checked_at',m);self.assertEqual(m['participation'],{})
+
+    def test_wrong_team_season_timezone_or_uid_are_rejected(self):
+        for raw in [ICS.replace('Club Demo (Juvenil','Other Club (Juvenil'),ICS.replace('20261220T','20251220T'),ICS.replace(';TZID=Europe/Madrid',''),ICS.replace('UID:partido-123','UID:partido-124')]:
+            with self.assertRaises(ValueError):parse_subscription(raw,W,WS,AT)
+
+    def test_date_only_cancelled_event_never_invents_midnight(self):
+        raw=ICS.replace('DTSTART;TZID=Europe/Madrid:20261220T123000','DTSTART;VALUE=DATE:20261220').replace('END:VEVENT','STATUS:CANCELLED\nEND:VEVENT')
+        m=parse_subscription(raw,W,WS,AT)[0];self.assertIsNone(m['time']);self.assertEqual(m['status'],'cancelled')
+
+    def test_subscription_fallback_is_only_used_for_transport_failures(self):
+        for code in (500,503):
+            with patch('wana_calendar.calendar',side_effect=HTTPError(W['source'],code,'temporary',{},None)),patch('wana_subscription.calendar',return_value=['game']) as sub:
+                self.assertEqual(read_calendar(object(),W),['game']);self.assertEqual(sub.call_count,1)
+        for error in [HTTPError(W['source'],403,'denied',{},None),ValueError('El calendario de respaldo cambió de equipo o grupo')]:
+            with patch('wana_calendar.calendar',side_effect=error),patch('wana_subscription.calendar') as sub:
+                with self.assertRaises(Exception):read_calendar(object(),W)
+                self.assertEqual(sub.call_count,0)
+
+class RequestedCatalanCalendarTests(unittest.TestCase):
+    def test_existing_official_team_link_can_use_calendar_without_licence(self):
+        from lapreferente_fcf import resolve_requested
+        config=copy.deepcopy(CONFIG);config['teams']['77'].update(official_source=P['source'],competition_label='Primera Juvenil')
+        entry=dict(id='new',name='Nuevo Jugador',federation='catalunya',collaborator='Demo',source=P['source'])
+        with patch('lapreferente_fcf.configuration',return_value=config),patch('lapreferente_fcf.calendar',return_value=[{'id':'game'}]):
+            result=resolve_requested(entry,{'season':P['season']},object())
+        self.assertEqual(result['team_id'],'77');self.assertEqual(result['group_id'],'88');self.assertEqual(result['registration_status'],'pending')
+        self.assertNotIn('official_name',result);self.assertNotIn('player_id',result);self.assertNotIn('stats',result)
+        self.assertEqual(reviewed_scope({**result,'season':P['season']},config)['lp_team_id'],'123')
+
+    def test_automatic_lookup_requires_club_category_rank_and_explicit_filial(self):
+        from lapreferente_fcf import resolve_requested
+        config=copy.deepcopy(CONFIG);config['teams']['77'].update(official_source=P['source'],competition_label='Primera Juvenil')
+        entry=dict(id='new',name='Nuevo Jugador',federation='catalunya',collaborator='Demo',reported_club='Club Oficial',reported_squad='Juvenil A',reported_league='Primera')
+        with patch('lapreferente_fcf.configuration',return_value=config),patch('lapreferente_fcf.calendar',return_value=[{'id':'game'}]):
+            self.assertEqual(resolve_requested(entry,{'season':P['season']},object())['team_id'],'77')
+            for change in [dict(reported_squad='Juvenil'),dict(reported_squad='Juvenil B'),dict(reported_league='Preferente'),dict(reported_club='Otro Club')]:
+                with self.assertRaises(ValueError):resolve_requested({**entry,**change},{'season':P['season']},object())
