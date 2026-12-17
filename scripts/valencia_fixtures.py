@@ -92,6 +92,7 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
                 if old and old.get('venue') and not m.get('venue'):
                     for field in ('venue','address','locality','latitude','longitude'):m[field]=old.get(field)
                     m['venue_checked_at']=old.get('venue_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
+                    m['venue_status']='last_known'
                 fresh[m['id']]=merge_fixture(old,m,stamp)
             for old in games.values():
                 if (old.get('federation')=='valencia' and old['id'] not in seen and

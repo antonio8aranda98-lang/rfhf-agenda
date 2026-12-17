@@ -121,3 +121,9 @@ test('a recent statistics read cannot refresh an old or undated schedule',()=>{
     assert.equal(applyScheduleFreshness({matches:[entry]},at).matches[0].schedule_status,'unconfirmed');
   assert.notEqual(applyScheduleFreshness({matches:[{...base,schedule_checked_at:'2026-12-15T11:45:00Z'}]},at).matches[0].schedule_status,'unconfirmed');
 });
+
+test('una suscripción pública usa su lectura explícita y nunca el DTSTAMP del archivo',()=>{
+ const m={date:'2026-12-20',time:'12:30',status:'scheduled',schedule_provider:'WanaFutbol',schedule_evidence_kind:'public_subscription',schedule_evidence_at:'2026-12-17T10:00:00Z'};
+ assert.notEqual(applyScheduleFreshness({matches:[m]},new Date('2026-12-17T11:00:00Z')).matches[0].schedule_status,'unconfirmed');
+ assert.equal(applyScheduleFreshness({matches:[{...m,schedule_evidence_at:undefined,updated_at:'2026-12-17T10:30:00Z'}]},new Date('2026-12-17T11:00:00Z')).matches[0].schedule_status,'unconfirmed');
+});
