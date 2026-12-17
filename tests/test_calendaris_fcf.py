@@ -61,7 +61,8 @@ class CalendarisTests(unittest.TestCase):
         m=parse_calendar(ICS,P,S,UP,AT)[0]
         old={**m,'id':'catalunya-123','time':'18:00','player_ids':['p'],'schedule_upstream_checked_at':AT.isoformat()}
         f={'season':'2026-2027','players':[P],'matches':[old],'federations':[{'id':'catalunya'}]};r={'season':'2026-2027','players':[P]}
-        result=refresh_region(f,r,r,'catalunya',client=object(),reader=lambda *a:[m],clock=lambda:AT.isoformat(),today=date(2026,11,30))
+        # The newer saved hour is reused until its next scheduled check.
+        result=refresh_region(f,r,r,'catalunya',client=object(),reader=lambda *a:[m],clock=lambda:AT.replace(hour=18).isoformat(),today=date(2026,11,30))
         self.assertEqual(result['matches'][0]['time'],'18:00')
         self.assertEqual(result['matches'][0]['schedule_status'],'unconfirmed')
         self.assertEqual(result['federations'][0]['fixtures_groups_checked'],0)

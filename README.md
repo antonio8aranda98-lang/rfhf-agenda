@@ -43,7 +43,7 @@ python3 -m venv .venv
 npm start
 ```
 
-Abrir `http://localhost:8765`. La agenda es HTML/JS sin compilación y no requiere claves. `docs/` contiene los archivos publicados. Las consultas automáticas actuales usan HTTP; los scripts de navegador del primer piloto quedan solo como referencia de investigación.
+Abrir `http://localhost:8765`. La agenda es HTML/JS sin compilación y no requiere claves. `docs/` contiene los archivos publicados. Las consultas automáticas usan HTTP y, para respuestas públicas vacías de las fuentes admitidas, navegación ordinaria con Chrome. No se usa el navegador para superar rechazos de acceso ni verificaciones.
 
 ```sh
 npm test
@@ -52,9 +52,13 @@ npm test
 
 ## Publicación y operación
 
-GitHub Pages sirve `docs/`. `agenda.yml` actualiza las fuentes cada cuatro horas de lunes a jueves y cada hora de viernes a domingo; `cartera.yml` comprueba cambios del panel cada cinco minutos y solo valida/publica si hay trabajo. Los cron se interpretan en UTC y pueden retrasarse o desactivarse tras inactividad prolongada del repositorio.
+GitHub Pages sirve `docs/`. `valencia-horarios.yml` solicita revisión de las cuatro vistas cada 15 minutos; el disparador Render existente también puede solicitarla. `cartera.yml` comprueba cambios cada cinco minutos y solo valida/publica si hay trabajo. `agenda.yml` recupera actas cada seis horas, por separado. Los cron se interpretan en UTC y pueden retrasarse o desactivarse tras inactividad prolongada del repositorio.
 
-Los dos procesos comparten exclusión de publicación para evitar escrituras simultáneas. Entre peticiones deportivas comprueban el registro de Antonio, como máximo cada 30 segundos: si hay una revisión nueva guardan el avance válido y ceden el turno para aplicarla. No se descartan fichas ni actas ya publicadas. Una baja se aplica al feed antes de consultar las fuentes, por lo que un fallo posterior no vuelve a publicar al jugador. Las nuevas altas nunca se activan solo por parecido de nombre. Los escudos pertenecen a sus clubes y los horarios pueden ser corregidos por las federaciones: comprueba el enlace oficial antes de desplazarte.
+Cada ejecución reutiliza los calendarios guardados cuyo turno aún no ha llegado. El plan se conserva en `fixtures_refresh_plan` del feed, por temporada, fuente, equipo o grupo y revisión de identidad: seis horas si el próximo encuentro está a más de 48 horas, una hora entre 12 y 48 horas y treinta minutos en las últimas 12 horas. Sin encuentros futuros conocidos se revisa cada doce horas. Las nuevas altas, equipos e identidades no heredan el turno de otra ficha; cambiar únicamente de colaborador no dispara consultas deportivas.
+
+Un fallo aumenta la espera entre intentos (30 minutos, una, dos, cuatro y hasta seis horas; como máximo una hora cerca del partido), respetando siempre una pausa mayor exigida por el editor. La fecha/hora guardada y su sello original se conservan. Un fallo temporal no invalida de inmediato una comprobación de menos de 24 horas; después se muestra como pendiente de reconfirmar. Una desaparición del calendario o un conflicto explícito sí requieren reconfirmación. Reutilizar un calendario no modifica su fecha de lectura. Sin avisos de cambio del editor, detectar una reprogramación requiere estas comprobaciones periódicas.
+
+Los trabajos comparten exclusión de publicación para evitar escrituras simultáneas. Entre peticiones deportivas comprueban el registro de Antonio, como máximo cada 30 segundos: si hay una revisión nueva guardan el avance válido y ceden el turno para aplicarla. No se descartan fichas ni actas ya publicadas. Una baja se aplica al feed antes de consultar las fuentes, por lo que un fallo posterior no vuelve a publicar al jugador. Las nuevas altas nunca se activan solo por parecido de nombre. Los escudos pertenecen a sus clubes y los horarios pueden ser corregidos por las federaciones: comprueba el enlace oficial antes de desplazarte.
 
 En Valencia, el primer calendario consulta las tres jornadas más cercanas. La ficha indica «Calendario en carga» en los recuentos todavía incompletos; no presenta esos encuentros como el total de temporada. La actualización deportiva posterior completa el calendario y las estadísticas. Las pausas y los límites de la fuente se respetan también en las altas prioritarias.
 
