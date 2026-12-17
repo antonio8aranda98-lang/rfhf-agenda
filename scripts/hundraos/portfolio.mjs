@@ -54,6 +54,9 @@ export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(
   for(const entry of snapshot.players){
     let binding=state.links[entry.id],player=binding&&next.players.find(p=>p.id===binding.rfhf_id);
     if(binding&&!player){reviews.push({os_id:entry.id,reason:'missing_linked_player'});continue;}
+    // An explicit RFHF exclusion belongs to Antonio. Receiving an active OS
+    // entry must never silently undo it; reactivation clears this flag.
+    if(player?.tracking_excluded===true){player.active=false;player.inactive_reason='excluded';continue;}
     if(entry.state==='inactive'){
       // Only an explicit OS inactive state removes an OS-linked player.
       // Missing entries, failed reads and incomplete exports never mean a baja.
@@ -163,8 +166,9 @@ export function auditHundra(portfolio,state){
  const rows=portfolio.players.map(p=>{
   const entry=byPublic.get(p.id),linked=byPublic.has(p.id);
   let state=entry?.state??(linked?'absent':'unlinked');
-  const mismatch=entry?.state==='active'&&(p.active===false||p.collaborator!==entry.collaborator||p.federation!==regionForTerritory(entry.territory));
+  const mismatch=!p.tracking_excluded&&entry?.state==='active'&&(p.active===false||p.collaborator!==entry.collaborator||p.federation!==regionForTerritory(entry.territory));
   return {id:p.id,name:p.name,active:p.active!==false,source_state:state,mismatch:Boolean(mismatch),
+   excluded:p.tracking_excluded===true,
    ...(entry?.state==='active'?{source_team:reported(entry),source_collaborator:entry.collaborator}:{}),
    ...(p.inactive_reason?{inactive_reason:p.inactive_reason}:{}),...(p.replaced_by?{replaced_by:p.replaced_by}:{})};
  });

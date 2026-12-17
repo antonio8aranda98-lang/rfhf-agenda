@@ -135,3 +135,9 @@ test('auditoría separa baja explícita, ausencia y registro sin vínculo sin fi
  assert.equal(auditHundra(initial.portfolio,{...state,source_snapshot:snap([])}).rows[0].source_state,'absent');
  assert.equal(regionForTerritory('FEDE'),'valencia');
 });
+test('la baja manual de Antonio no se deshace con un jugador activo de OS',()=>{
+ const initial=sync(base);Object.assign(initial.portfolio.players[0],{active:false,tracking_excluded:true,inactive_reason:'excluded'});
+ const result=sync(initial.portfolio,initial.state,snap([person],{generated_at:'2026-12-07T10:00:01Z'}));
+ assert.equal(result.portfolio.players[0].active,false);assert.equal(result.portfolio.players[0].inactive_reason,'excluded');
+ const audit=auditHundra(result.portfolio,{...result.state,source_snapshot:snap()});assert.equal(audit.rows[0].mismatch,false);assert.equal(audit.rows[0].excluded,true);
+});
