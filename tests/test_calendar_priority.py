@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from refresh_statistics import preserve_upcoming
+from fixtures_refresh import read_calendar
 from calendaris_fcf import parse_calendar
 from test_calendaris_fcf import ICS,P,S,UP,AT
 
@@ -106,6 +107,28 @@ class CooperativeScheduleHandoffTests(unittest.TestCase):
         self.assertEqual(saved['matches'],feed['matches'])
 
 class MurciaLandingPageTests(unittest.TestCase):
+    def test_empty_calendar_can_use_ordinary_public_browser_and_still_must_validate_data(self):
+        class Public:
+            def get(self,url):
+                if url.endswith('/pnfg/'):return 'public landing'
+                raise ValueError('La fuente ha devuelto una respuesta vacía; no se guarda como calendario válido')
+        p={'federation':'murcia','season_id':'22','competition_id':'1','group_id':'2'}
+        with patch('official_sources.browser_page',return_value='public calendar') as browser,patch('fixtures_refresh.parse_murcia_calendar',return_value=['game']) as parser:
+            self.assertEqual(read_calendar(Public(),p),['game']);browser.assert_called_once()
+            self.assertTrue(browser.call_args.args[0].startswith('https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'))
+            self.assertEqual(parser.call_args.args[0],'public calendar')
+
+    def test_calendar_access_denial_does_not_open_another_transport(self):
+        from urllib.error import HTTPError
+        class Public:
+            def get(self,url):
+                if url.endswith('/pnfg/'):return 'public landing'
+                raise HTTPError(url,403,'denied',{},None)
+        p={'federation':'murcia','season_id':'22','competition_id':'1','group_id':'2'}
+        with patch('official_sources.browser_page') as browser:
+            with self.assertRaises(HTTPError):read_calendar(Public(),p)
+            browser.assert_not_called()
+
     def test_empty_public_landing_page_does_not_prevent_reading_real_calendar(self):
         from fixtures_refresh import read_calendar
         class Public:

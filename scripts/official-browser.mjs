@@ -2,7 +2,7 @@
 // proxies, credentials, fingerprint overrides or challenge interaction.
 import {chromium} from 'playwright';
 import readline from 'node:readline';
-const hosts=new Set(['rfef.es','resultados.rfef.es','www.ffcm.es','www.rfcylf.es','www.frfutbol.com','www.fcf.cat']);
+const hosts=new Set(['rfef.es','resultados.rfef.es','www.ffcm.es','www.rfcylf.es','www.frfutbol.com','www.fcf.cat','www.ffrm.es']);
 let browser;const pages=new Map();
 async function read(value){
   const u=new URL(value);
@@ -10,7 +10,14 @@ async function read(value){
   if(u.protocol!=='https:'||!hosts.has(u.hostname)||u.username||u.password||u.port||u.hash||u.href.length>700||(!fcf&&!['/es/resultados','/pnfg/NPcd/NFG_VisCalendario_Vis','/pnfg/NPcd/NFG_CmpJornada','/pnfg/NPcd/NFG_CmpPartido','/pnfg/NPcd/NFG_VisEquipos','/pnfg/NPcd/NFG_LstEquipos','/pnfg/NPcd/NFG_VisCompeticiones_Equipo','/pnfg/NPcd/NFG_VisCompeticiones_Grupo'].includes(u.pathname)))throw Error('Fuente fuera de la consulta pública permitida');
   browser ||= await chromium.launch({channel:'chrome',headless:true});
   let page=pages.get(u.hostname);
-  if(!page){page=await browser.newPage();pages.set(u.hostname,page);}
+  if(!page){
+    page=await browser.newPage();pages.set(u.hostname,page);
+    if(u.hostname==='www.ffrm.es'){
+      const landing=await page.goto('https://www.ffrm.es/pnfg/',{waitUntil:'domcontentloaded',timeout:40000});
+      if(!landing||landing.status()>=400)throw Error('Respuesta HTTP '+(landing?.status()||'sin respuesta'));
+      if(new URL(page.url()).hostname!==u.hostname||page.url().includes('/NLogin'))throw Error('La fuente requiere sesión o redirige fuera de su host');
+    }
+  }
   const response=await page.goto(u.href,{waitUntil:'domcontentloaded',timeout:40000});
   if(!response||response.status()>=400)throw Error('Respuesta HTTP '+(response?.status()||'sin respuesta'));
   if(new URL(page.url()).hostname!==u.hostname)throw Error('Redirección fuera del host: '+new URL(page.url()).hostname);
