@@ -30,7 +30,7 @@ def public_subscription(shared,url):
                 if getattr(error,'fp',None):error.close()
                 raise ValueError('El editor solicita una verificación; no se repite la consulta') from error
             if attempt:raise
-            pause=error.headers.get('Retry-After','')
+            pause=error.headers.get('Retry-After','').strip()
             try:
                 until=parsedate_to_datetime(pause) if pause and not pause.isdigit() else None
                 if until and not until.tzinfo:until=until.replace(tzinfo=timezone.utc)

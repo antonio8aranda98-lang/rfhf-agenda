@@ -201,7 +201,7 @@ class CanonicalSubscriptionTests(unittest.TestCase):
         from types import SimpleNamespace
         from unittest.mock import Mock
         from wana_subscription import public_subscription
-        for headers,body in [({},b'<html>cf-chl-platform</html>'),({'Retry-After':'120'},b'Service unavailable')]:
+        for headers,body in [({},b'<html>cf-chl-platform</html>'),({'Retry-After':'120 '},b'Service unavailable'),({'Retry-After':'Fri, 01 Jan 2100 00:00:00 GMT'},b'Service unavailable')]:
             shared=SimpleNamespace();client=SimpleNamespace(cache={},last_request=0,get=Mock(side_effect=HTTPError(W['source'],503,'unavailable',headers,io.BytesIO(body))))
             with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
                 with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
