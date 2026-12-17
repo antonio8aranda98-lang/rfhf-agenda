@@ -7,9 +7,18 @@ import json
 import re
 from datetime import datetime,timezone
 from urllib.parse import urlparse
+from urllib.error import HTTPError
 from calendaris_fcf import unescape
 from sync import ROOT,fixture,normalized,now,MADRID
 from wana_calendar import shared_client,safe,BASE,LABEL
+
+
+def public_subscription(shared,url):
+    if getattr(shared,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las suscripciones; se reintentará más adelante')
+    try:return shared_client(shared).get(url)
+    except HTTPError as error:
+        if error.code in (401,403,429):shared._wana_subscription_denied=True
+        raise
 
 
 def parse(raw,player,scope,at=None):
@@ -58,4 +67,33 @@ def calendar(shared,player):
     if (player.get('season')!=config['season'] or not scope or normalized(player.get('team'))!=normalized(scope['team']) or
         player.get('source')!=scope['source'] or player.get('wana_group_source')!=scope['group_source']):raise ValueError('No hay una suscripción revisada para este equipo, grupo y temporada')
     url=safe(scope['source'],r'/equipo/[a-z0-9-]+')+'/calendario.ics'
-    return parse(shared_client(shared).get(url),player,scope)
+    return parse(public_subscription(shared,url),player,scope)
+
+
+def canonical_scope(player,config=None):
+    config=config or json.loads((ROOT/'data/wana-subscriptions.json').read_text())
+    scope=config.get('canonical_teams',{}).get(str(player.get('team_id')))
+    if (player.get('federation')!='catalunya' or player.get('season')!=config['season'] or not scope or
+        str(player.get('group_id'))!=scope['group_id'] or normalized(player.get('team'))!=normalized(scope['team'])):
+        return None
+    return scope
+
+
+def canonical_calendar(shared,player):
+    """Use a reviewed public subscription, retaining the existing team identity.
+
+    The team page and its offered webcal link were reviewed together. The ICS
+    confirms the team/category/season; the group mapping is that reviewed scope,
+    not a live group field claimed to be present in the ICS.
+    """
+    config=json.loads((ROOT/'data/wana-subscriptions.json').read_text());scope=canonical_scope(player,config)
+    if not scope:raise ValueError('No hay suscripción revisada para este equipo, grupo y temporada')
+    url=safe(scope['source'],r'/equipo/[a-z0-9-]+')+'/calendario.ics'
+    games=parse(public_subscription(shared,url),{**player,'team':scope['public_team']},scope)
+    known={normalized(s['public_team']):(key,s['team']) for key,s in config['canonical_teams'].items() if s['group_id']==scope['group_id']}
+    for game in games:
+        for side in ('home','away'):
+            if normalized(game[side]) in known:game[side+'_team_id'],game[side]=known[normalized(game[side])]
+        game['official_source']=player.get('team_source') or player.get('source')
+        game['schedule_scope_reviewed_at']=config['reviewed_at']
+    return games

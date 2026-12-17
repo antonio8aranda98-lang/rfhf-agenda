@@ -135,3 +135,53 @@ class RequestedCatalanCalendarTests(unittest.TestCase):
             self.assertEqual(resolve_requested(entry,{'season':P['season']},object())['team_id'],'77')
             for change in [dict(reported_squad='Juvenil'),dict(reported_squad='Juvenil B'),dict(reported_league='Preferente'),dict(reported_club='Otro Club')]:
                 with self.assertRaises(ValueError):resolve_requested({**entry,**change},{'season':P['season']},object())
+
+class CanonicalSubscriptionTests(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        root=Path(self.tmp.name);(root/'data').mkdir()
+        self.scope=dict(team=P['team'],group_id=P['group_id'],public_team=W['team'],source=W['source'],group_source=W['wana_group_source'],calendar_name=WS['calendar_name'])
+        self.config=dict(season=P['season'],reviewed_at='2026-12-17',canonical_teams={'77':self.scope,'66':{**self.scope,'team':'RIVAL OFICIAL','public_team':'Club Rival'}})
+        (root/'data/wana-subscriptions.json').write_text(json.dumps(self.config))
+        patcher=patch('wana_subscription.ROOT',root);patcher.start();self.addCleanup(patcher.stop)
+
+    def test_subscription_preserves_official_ids_and_maps_both_followed_sides(self):
+        from types import SimpleNamespace
+        from wana_subscription import canonical_calendar
+        transport=SimpleNamespace(get=lambda url:ICS)
+        with patch('wana_subscription.shared_client',return_value=transport):m=canonical_calendar(SimpleNamespace(),P)[0]
+        self.assertEqual((m['home'],m['away'],m['home_team_id'],m['away_team_id']),('RIVAL OFICIAL',P['team'],'66','77'))
+        self.assertEqual((m['group_id'],m['date'],m['time']),('88','2026-12-20','12:30'))
+        self.assertEqual(m['schedule_scope_reviewed_at'],'2026-12-17');self.assertEqual(m['schedule_evidence_kind'],'public_subscription')
+        self.assertEqual(m['participation'],{});self.assertNotIn('official_name',m)
+
+    def test_other_team_group_or_season_never_fetches_subscription(self):
+        from types import SimpleNamespace
+        from wana_subscription import canonical_calendar
+        with patch('wana_subscription.public_subscription') as fetch:
+            for change in [dict(team_id='78'),dict(group_id='89'),dict(team='OTRO CLUB'),dict(season='2027-2028'),dict(federation='madrid')]:
+                with self.assertRaises(ValueError):canonical_calendar(SimpleNamespace(),{**P,**change})
+            fetch.assert_not_called()
+
+    def test_fcf_denial_can_use_independent_offered_subscription(self):
+        from types import SimpleNamespace
+        with patch('fixtures_refresh._fcf_calendar',side_effect=HTTPError(P['source'],403,'denied',{},None)),patch('wana_subscription.canonical_calendar',return_value=['current']) as read,patch('calendaris_fcf.calendar') as old:
+            self.assertEqual(read_calendar(SimpleNamespace(),P),['current']);read.assert_called_once();old.assert_not_called()
+
+    def test_existing_secondary_identity_uses_subscription_without_requesting_denied_html(self):
+        from types import SimpleNamespace
+        with patch('wana_subscription.canonical_calendar',return_value=['current']),patch('lapreferente_fcf.calendar') as denied:
+            self.assertEqual(read_calendar(SimpleNamespace(),{**P,'calendar_provider':'LaPreferente'}),['current']);denied.assert_not_called()
+
+    def test_subscription_denial_stops_other_subscriptions_and_html_for_that_run(self):
+        from types import SimpleNamespace
+        from wana_subscription import public_subscription
+        from wana_fcf import calendar as other_html
+        shared=SimpleNamespace()
+        with patch('wana_subscription.shared_client') as transport:
+            transport.return_value.get.side_effect=HTTPError(W['source'],403,'denied',{},None)
+            with self.assertRaises(HTTPError):public_subscription(shared,W['source']+'/calendario.ics')
+            with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
+            with self.assertRaises(ValueError):other_html(shared,P)
+            self.assertEqual(transport.return_value.get.call_count,1)

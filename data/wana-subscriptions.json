@@ -8,5 +8,103 @@
       "group_source": "https://wanafutbol.com/competicion/juvenil-segona-divisio/grup-30",
       "calendar_name": "Club Polidet Vallès Esportiu (Juvenil Segona Divisió)"
     }
+  },
+  "canonical_teams": {
+    "44581": {
+      "team": "UNIO F. BASE JABAC I TERRASSA A",
+      "group_id": "58161945",
+      "public_team": "Unio Futbol Base Jabac I Terrassa",
+      "source": "https://wanafutbol.com/equipo/unio-f-base-jabac-i-terrassa-juvenil-primera-divisio-a",
+      "group_source": "https://wanafutbol.com/competicion/juvenil-primera-divisio/grup-8",
+      "calendar_name": "Unio Futbol Base Jabac I Terrassa (Juvenil Primera Divisió)"
+    },
+    "54319905": {
+      "team": "MANRESA, C.E. \"A\"",
+      "group_id": "58268583",
+      "public_team": "CE Manresa",
+      "source": "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a",
+      "group_source": "https://wanafutbol.com/competicion/preferent-cadet-s16/grup-3",
+      "calendar_name": "CE Manresa (Preferent Cadet S16)"
+    },
+    "28484298": {
+      "team": "AQUA HOTEL FUTBOL CLUB \"B\"",
+      "group_id": "58161940",
+      "public_team": "Aqua Hotel Futbol Club \"B\"",
+      "source": "https://wanafutbol.com/equipo/aqua-hotel-futbol-club-juvenil-primera-divisio-b",
+      "group_source": "https://wanafutbol.com/competicion/juvenil-primera-divisio/grup-3",
+      "calendar_name": "Aqua Hotel Futbol Club \"B\" (Juvenil Primera Divisió)"
+    },
+    "33960": {
+      "team": "SAN MAURO, U.D. \"A\"",
+      "group_id": "58161931",
+      "public_team": "UD San Mauro",
+      "source": "https://wanafutbol.com/equipo/ud-san-mauro-preferent-juvenils-a",
+      "group_source": "https://wanafutbol.com/competicion/preferent-juvenils/grup-3",
+      "calendar_name": "UD San Mauro (Preferent Juvenils)"
+    },
+    "33091": {
+      "team": "RIUDEBITLLES, C.E. \"A\"",
+      "group_id": "58161921",
+      "public_team": "CE Riudebitlles",
+      "source": "https://wanafutbol.com/equipo/ce-riudebitlles-quarta-catalana-a",
+      "group_source": "https://wanafutbol.com/competicion/quarta-catalana/grup-28",
+      "calendar_name": "CE Riudebitlles (Quarta Catalana)"
+    },
+    "34788204": {
+      "team": "FUNDACIÓ P. F.BASE REUS \"A\"",
+      "group_id": "58161927",
+      "public_team": "Fundació Privada Futbol Base Reus",
+      "source": "https://wanafutbol.com/equipo/fundacio-pf-base-reus-lliga-nacional-juvenil-a",
+      "group_source": "https://wanafutbol.com/competicion/lliga-nacional-juvenil/grup-7",
+      "calendar_name": "Fundació Privada Futbol Base Reus (Lliga Nacional Juvenil)"
+    },
+    "34032": {
+      "team": "MOLLERUSSA C.F.J. \"A\"",
+      "group_id": "58161931",
+      "public_team": "Mollerussa CFJ",
+      "source": "https://wanafutbol.com/equipo/mollerussa-cfj-preferent-juvenils-a",
+      "group_source": "https://wanafutbol.com/competicion/preferent-juvenils/grup-3",
+      "calendar_name": "Mollerussa CFJ (Preferent Juvenils)"
+    },
+    "34028": {
+      "team": "CERDANYOLA VALLES, F.C.  \"B\"",
+      "group_id": "58161942",
+      "public_team": "FC Cerdanyola Valles \"B\"",
+      "source": "https://wanafutbol.com/equipo/fc-cerdanyola-valles-juvenil-primera-divisio-b",
+      "group_source": "https://wanafutbol.com/competicion/juvenil-primera-divisio/grup-5",
+      "calendar_name": "FC Cerdanyola Valles \"B\" (Juvenil Primera Divisió)"
+    },
+    "40788987": {
+      "team": "ESCOLA DE FUTBOL STOITCHKOV-RACING SARRIA  \"A\"",
+      "group_id": "58161944",
+      "public_team": "Escola de Futbol Stoitchkov-Racing Sarria",
+      "source": "https://wanafutbol.com/equipo/escola-de-futbol-stoitchkov-racing-sarria-juvenil-primera-divisio-a",
+      "group_source": "https://wanafutbol.com/competicion/juvenil-primera-divisio/grup-7",
+      "calendar_name": "Escola de Futbol Stoitchkov-Racing Sarria (Juvenil Primera Divisió)"
+    },
+    "25685008": {
+      "team": "GIMNASTIC TARRAGONA, C. \"C\"",
+      "group_id": "58161931",
+      "public_team": "Club Gimnastic Tarragona \"C\"",
+      "source": "https://wanafutbol.com/equipo/gimnastic-de-tarragona-preferent-juvenils-c",
+      "group_source": "https://wanafutbol.com/competicion/preferent-juvenils/grup-3",
+      "calendar_name": "Club Gimnastic Tarragona \"C\" (Preferent Juvenils)"
+    },
+    "lp-30603": {
+      "team": "Sant Andreu Barca B",
+      "group_id": "lp-27415",
+      "public_team": "Sant Andreu de la Barca Agrupació \"B\"",
+      "source": "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b",
+      "group_source": "https://wanafutbol.com/competicion/quarta-catalana/grup-26",
+      "calendar_name": "Sant Andreu de la Barca Agrupació \"B\" (Quarta Catalana)"
+    },
+    "lp-63518": {
+      "team": "Canyelles A.E. B",
+      "group_id": "lp-27415",
+      "public_team": "Canyelles AE CF \"B\"",
+      "source": "https://wanafutbol.com/equipo/canyelles-assoc-esp-cf-quarta-catalana-b",
+      "group_source": "https://wanafutbol.com/competicion/quarta-catalana/grup-26",
+      "calendar_name": "Canyelles AE CF \"B\" (Quarta Catalana)"
+    }
   }
 }
