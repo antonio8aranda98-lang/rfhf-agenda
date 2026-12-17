@@ -1,4 +1,4 @@
-import { madridToday, shiftDate, weekend, filterMatches, overlaps, matchups, applyPublicRegistry, applyScheduleFreshness,validFeed,matchScore, displayStat, statEvidence, escapeHTML as e, safeURL, clubLogoURL, calendarICS } from './model.mjs';
+import { madridToday, shiftDate, weekend, filterMatches, overlaps, matchups, applyPublicRegistry, applyScheduleFreshness,publicPortfolio,pendingProfiles,validFeed,matchScore, displayStat, statEvidence, escapeHTML as e, safeURL, clubLogoURL, calendarICS } from './model.mjs?v=20261217-intake';
 const $ = s => document.querySelector(s);
 let data, rawData, registryData, settings={}, healthData=null, registryUnavailable=false, region = 'madrid', collaborator = '', view = 'agenda', offset = 0, query = '', planOnly = false, sort = 'name';
 let planned = new Set();
@@ -22,7 +22,7 @@ function playerStat(player,key) {
 }
 async function readHealth(){try{const r=await fetch(new URL('data/health.json',import.meta.url),{cache:'no-cache',signal:AbortSignal.timeout(3000)});if(r.ok){const h=await r.json();if(h.schema_version===1&&typeof h.checked_at==='string')healthData=h;}}catch{}}
 function selectedPlayers() { return data.players.filter(p => p.federation === region && (!collaborator || p.collaborator === collaborator)); }
-function portfolioPlayers() { const rows=registryData?.initialized===true&&registryData?.season===data.season&&Array.isArray(registryData.players)?registryData.players:data.players; return rows.filter(p=>p.active!==false&&p.federation===region); }
+function portfolioPlayers() { return publicPortfolio(data,registryData).filter(p=>p.federation===region); }
 function visiblePlayers() { const q = query.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase(); return selectedPlayers().filter(p=>[p.name,p.team].join(' ').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q)); }
 function matches(dates=null) { return filterMatches(data.matches, selectedPlayers().map(p=>p.id), dates, query, planOnly ? planned : null); }
 function toast(text) { $('#toast').textContent=text; $('#toast').hidden=false; clearTimeout(toast.timer); toast.timer=setTimeout(()=>$('#toast').hidden=true,4500); }
@@ -33,7 +33,7 @@ function setupCollaborators() {
 }
 function render() {
   const days=weekend(madridToday(),offset), people=selectedPlayers(), games=matches(days);
-  $('#federations').innerHTML=data.federations.map(f=>`<button class="fed-button ${f.id===region?'active':''}" data-region="${e(f.id)}" ${f.id===region?'aria-current="page"':''}><span class="fed-icon">${fedIcons[f.id]}</span><span>${e(f.id==='valencia'?'C. Valenciana':f.label)}</span><span class="fed-count">${String(data.players.filter(p=>p.federation===f.id).length).padStart(2,'0')}</span></button>`).join('');
+  $('#federations').innerHTML=data.federations.map(f=>`<button class="fed-button ${f.id===region?'active':''}" data-region="${e(f.id)}" ${f.id===region?'aria-current="page"':''}><span class="fed-icon">${fedIcons[f.id]}</span><span>${e(f.id==='valencia'?'C. Valenciana':f.label)}</span><span class="fed-count">${String(publicPortfolio(data,registryData).filter(p=>p.federation===f.id).length).padStart(2,'0')}</span></button>`).join('');
   $('#region-title').textContent=data.federations.find(f=>f.id===region).label;
   const crosses=matchups(data.matches.filter(m=>m.federation===region),data.players,days);
   $('#matchups').hidden=!crosses.length;
@@ -113,7 +113,13 @@ function renderAgenda(days,games) {
 }
 function renderPlayers() {
   const people=visiblePlayers();
+  const q=query.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+  const pending=pendingProfiles(data,registryData).filter(p=>p.federation===region&&(!collaborator||p.collaborator===collaborator)&&[p.name,p.reported_club,p.reported_team].join(' ').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(q));
   $('#players').innerHTML=people.length?people.map(p=>`<button class="player-card" data-player="${e(p.id)}"><span class="profile-mark">${e(initials(p.name))}</span><span class="card-arrow">↗</span><h3>${e(p.name)}</h3>${dualLabel(p)}${p.registration_status==='pending'?'<p class="stat-note">Ficha pendiente · equipo solicitado</p>':''}<div class="club">${e(p.team)}</div><div class="competition">${e(p.competition_label)}${p.age_category?' · '+e(categoryNames[p.age_category]||p.age_category):''}</div><div class="mini-stats">${['called_up','minutes','goals'].map(k=>`<div class="mini-stat">${playerStat(p,k)}<small>${statNames[k]}</small></div>`).join('')}</div></button>`).join(''):'<div class="empty"><strong>No hay jugadores con esa búsqueda</strong>Prueba otro nombre o borra el filtro.</div>';
+  if(pending.length){
+    if(!people.length)$('#players').innerHTML='';
+    $('#players').innerHTML+=pending.map(p=>`<article class="player-card"><span class="profile-mark">${e(initials(p.name))}</span><h3>${e(p.name)}</h3><div class="club">${e(p.reported_team||p.reported_club||'Equipo pendiente de comprobar')}</div><div class="competition">${e(p.reported_league||categoryNames[p.age_category]||'')}</div><p class="stat-note">Alta o cambio guardado · Calendario pendiente</p><p class="stat-note">El calendario aparecerá cuando se compruebe el equipo. La ficha y las estadísticas se completan después.</p></article>`).join('');
+  }
 }
 function renderComparison() {
   const people=visiblePlayers().sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'es'):(b.stats?.[sort]??-1)-(a.stats?.[sort]??-1));
