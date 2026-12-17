@@ -83,7 +83,8 @@ def read_calendar(client,p):
             client._fcf_primary_unavailable=True
             client._fcf_primary_error=str(error)[:140]
     from wana_subscription import canonical_scope,canonical_calendar
-    if canonical_scope(p):
+    reviewed_subscription=canonical_scope(p)
+    if reviewed_subscription:
         try:return canonical_calendar(client,p)
         except IntakeYield:raise
         except Exception as error:
@@ -91,12 +92,13 @@ def read_calendar(client,p):
     try:return backup_calendar(client,p)
     except IntakeYield:raise
     except Exception:
-        from wana_fcf import calendar
-        try:return calendar(client,p)
-        except IntakeYield:raise
-        except Exception:
-            from lapreferente_fcf import calendar as independent_calendar
-            return independent_calendar(client,p)
+        if not reviewed_subscription:
+            from wana_fcf import calendar
+            try:return calendar(client,p)
+            except IntakeYield:raise
+            except Exception:pass
+        from lapreferente_fcf import calendar as independent_calendar
+        return independent_calendar(client,p)
 
 
 def _fcf_calendar(client,p):
@@ -212,6 +214,8 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
         meta['fixtures_primary_error']=getattr(client,'_fcf_primary_error',None)
         deadline=getattr(client,'_wana_subscription_retry_after',None)
         if deadline:meta['fixtures_wana_retry_after']=deadline
+        pauses=getattr(client,'_wana_subscription_pauses',None)
+        if pauses is not None:meta['fixtures_wana_subscription_pauses']=pauses
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))

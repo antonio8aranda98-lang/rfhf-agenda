@@ -55,6 +55,8 @@ function render() {
     sourceText=cooling&&fed.fixtures_status!=='backup'?sourceText:`${label} · ${timestamp(fed.fixtures_checked_at)}. ${history}${cooling?' Las consultas directas a '+fed.acronym+' están pausadas; el respaldo continúa disponible.':''}`;
   }
   if(fed.fixtures_wana_retry_after&&new Date(fed.fixtures_wana_retry_after)>new Date())sourceText+=' El editor del respaldo ha solicitado una pausa hasta '+timestamp(fed.fixtures_wana_retry_after)+'. Se retomará la consulta después.';
+  const calendarPauses=Object.values(fed.fixtures_wana_subscription_pauses||{}).filter(value=>new Date(value)>new Date()).sort((a,b)=>Date.parse(a)-Date.parse(b));
+  if(calendarPauses.length)sourceText+=' '+calendarPauses.length+' calendarios de respaldo tienen una pausa temporal; el primero podrá volver a consultarse desde '+timestamp(calendarPauses[0])+'. Los demás mantienen su revisión.';
   sourceText+=` ${games.filter(m=>m.time&&m.schedule_status!=='unconfirmed').length}/${games.length} partidos de este fin de semana con horario confirmado.`;
   const delayed=Date.now()-new Date(data.generated_at).getTime()>90*60000;
   const cycleProblem=['registry','fixtures'].some(key=>healthData?.pipeline?.[key]==='failure');
