@@ -36,8 +36,24 @@ def retry_deadline(error):
     if not value:return None
     try:
         stamp=datetime.now(timezone.utc)+timedelta(seconds=int(value)) if value.isdigit() else parsedate_to_datetime(value)
-        return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+        return (stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)).astimezone(timezone.utc)
     except (TypeError,ValueError,OverflowError):return None
+
+
+def remembered_calendar_pauses(shared):
+    if not hasattr(shared,'_wana_subscription_pauses'):
+        deadlines={}
+        for path in (ROOT/'docs/data/feed.json',ROOT/'docs/data/registry-status.json'):
+            try:
+                data=json.loads(path.read_text())
+                values=data.get('wana_subscription_pauses',{}) if path.name=='registry-status.json' else next((f.get('fixtures_wana_subscription_pauses',{}) for f in data.get('federations',[]) if f['id']=='catalunya'),{})
+                for url,value in values.items():
+                    safe(url.removesuffix('/calendario.ics'),r'/equipo/[a-z0-9-]+')
+                    stamp=datetime.fromisoformat(value)
+                    if stamp.tzinfo and (url not in deadlines or stamp>datetime.fromisoformat(deadlines[url])):deadlines[url]=value
+            except (OSError,ValueError,TypeError,KeyError,AttributeError):pass
+        shared._wana_subscription_pauses=deadlines
+    return shared._wana_subscription_pauses
 
 
 def public_subscription(shared,url):
@@ -46,26 +62,32 @@ def public_subscription(shared,url):
         shared._wana_subscription_denied=True
         raise ValueError('Suscripciones pausadas hasta '+pause.isoformat()+'; se respetará la espera entre ejecuciones')
     if getattr(shared,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las suscripciones; se reintentará más adelante')
+    pauses=remembered_calendar_pauses(shared)
+    if url in pauses and datetime.fromisoformat(pauses[url])>datetime.now(timezone.utc):
+        raise ValueError('Este calendario de respaldo está pausado hasta '+pauses[url]+'; los demás mantienen su revisión')
     client=shared_client(shared)
     for attempt in range(2):
         if url not in client.cache:time.sleep(max(0,3-(time.monotonic()-client.last_request)))
-        try:return client.get(url)
+        try:
+            result=client.get(url);pauses.pop(url,None);return result
         except HTTPError as error:
             deadline=retry_deadline(error)
-            if deadline:shared._wana_subscription_retry_after=deadline.isoformat()
+            if deadline:
+                if error.code==503:pauses[url]=deadline.isoformat()
+                else:shared._wana_subscription_retry_after=deadline.isoformat()
             if error.code in (401,403,429):shared._wana_subscription_denied=True
             if error.code!=503:raise
             body=error.read(8192) if getattr(error,'fp',None) else b''
             if re.search(br'cf-chl-|/cdn-cgi/challenge-platform/|checking your browser|verify you are human|request blocked|access denied|<title>\s*just a moment|enable javascript and cookies',body,re.I):
                 shared._wana_subscription_denied=True
+                if deadline:shared._wana_subscription_retry_after=deadline.isoformat()
                 if getattr(error,'fp',None):error.close()
                 raise ValueError('El editor solicita una verificación; no se repite la consulta') from error
             if attempt:raise
             delay=max(0,(deadline-datetime.now(timezone.utc)).total_seconds()) if deadline else 5
             if delay>10:
-                shared._wana_subscription_denied=True
                 if getattr(error,'fp',None):error.close()
-                raise ValueError('El editor solicita una pausa hasta '+deadline.isoformat()+'; la suscripción continuará después') from error
+                raise ValueError('Este calendario solicita una pausa hasta '+deadline.isoformat()+'; los demás mantienen su revisión') from error
             if getattr(error,'fp',None):error.close()
             time.sleep(delay)
 

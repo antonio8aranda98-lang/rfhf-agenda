@@ -205,7 +205,10 @@ class CanonicalSubscriptionTests(unittest.TestCase):
             shared=SimpleNamespace();client=SimpleNamespace(cache={},last_request=0,get=Mock(side_effect=HTTPError(W['source'],503,'unavailable',headers,io.BytesIO(body))))
             with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
                 with self.assertRaises(ValueError):public_subscription(shared,W['source']+'/calendario.ics')
-                self.assertEqual(client.get.call_count,1);self.assertTrue(shared._wana_subscription_denied)
+                self.assertEqual(client.get.call_count,1)
+                if headers:
+                    self.assertFalse(getattr(shared,'_wana_subscription_denied',False));self.assertIn(W['source']+'/calendario.ics',shared._wana_subscription_pauses)
+                else:self.assertTrue(shared._wana_subscription_denied)
 
     def test_publisher_pause_survives_a_new_client_and_another_execution(self):
         from types import SimpleNamespace
@@ -222,3 +225,24 @@ class CanonicalSubscriptionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'pausadas'):shared_client(SimpleNamespace())
                 transport.assert_not_called()
             target.unlink()
+
+    def test_one_unavailable_calendar_does_not_pause_another_public_calendar(self):
+        from types import SimpleNamespace
+        from datetime import timedelta
+        from unittest.mock import Mock
+        from wana_subscription import public_subscription
+        first=W['source']+'/calendario.ics';other='https://wanafutbol.com/equipo/otro-club-juvenil-a/calendario.ics'
+        deadline=(datetime.now(timezone.utc)+timedelta(minutes=5)).isoformat()
+        target=Path(self.tmp.name)/'docs/data/feed.json';target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_text(json.dumps({'federations':[{'id':'catalunya','fixtures_wana_subscription_pauses':{first:deadline}}]}))
+        client=SimpleNamespace(cache={},last_request=0,get=Mock(return_value=ICS));shared=SimpleNamespace()
+        with patch('wana_subscription.shared_client',return_value=client),patch('wana_subscription.time.sleep'):
+            with self.assertRaisesRegex(ValueError,'Este calendario'):public_subscription(shared,first)
+            self.assertEqual(public_subscription(shared,other),ICS)
+        self.assertEqual(client.get.call_args.args[0],other);self.assertEqual(client.get.call_count,1)
+
+    def test_a_reviewed_subscription_failure_does_not_try_its_html_as_another_transport(self):
+        from types import SimpleNamespace
+        client=SimpleNamespace(_fcf_primary_unavailable=True)
+        with patch('wana_subscription.canonical_calendar',side_effect=ValueError('calendario pausado')),patch('calendaris_fcf.calendar',side_effect=ValueError('origen antiguo')),patch('wana_fcf.calendar') as html,patch('lapreferente_fcf.calendar',return_value=['independent']):
+            self.assertEqual(read_calendar(client,P),['independent']);html.assert_not_called()
