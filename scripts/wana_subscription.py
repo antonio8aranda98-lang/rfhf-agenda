@@ -6,7 +6,7 @@ read is labelled as a subscription and never establishes a player's licence.
 import json
 import re
 import time
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse
 from urllib.error import HTTPError
@@ -15,13 +15,44 @@ from sync import ROOT,fixture,normalized,now,MADRID
 from wana_calendar import shared_client,safe,BASE,LABEL
 
 
+def remembered_pause(shared):
+    if not hasattr(shared,'_wana_subscription_retry_after'):
+        deadlines=[]
+        for path in (ROOT/'docs/data/feed.json',ROOT/'docs/data/registry-status.json'):
+            try:
+                data=json.loads(path.read_text())
+                value=data.get('wana_retry_after') if path.name=='registry-status.json' else next((f.get('fixtures_wana_retry_after') for f in data.get('federations',[]) if f['id']=='catalunya'),None)
+                if value:
+                    stamp=datetime.fromisoformat(value)
+                    if stamp.tzinfo:deadlines.append(stamp)
+            except (OSError,ValueError,TypeError,KeyError):pass
+        shared._wana_subscription_retry_after=max(deadlines).isoformat() if deadlines else None
+    value=shared._wana_subscription_retry_after
+    return datetime.fromisoformat(value) if value else None
+
+
+def retry_deadline(error):
+    value=error.headers.get('Retry-After','').strip()
+    if not value:return None
+    try:
+        stamp=datetime.now(timezone.utc)+timedelta(seconds=int(value)) if value.isdigit() else parsedate_to_datetime(value)
+        return stamp if stamp.tzinfo else stamp.replace(tzinfo=timezone.utc)
+    except (TypeError,ValueError,OverflowError):return None
+
+
 def public_subscription(shared,url):
+    pause=remembered_pause(shared)
+    if pause and pause>datetime.now(timezone.utc):
+        shared._wana_subscription_denied=True
+        raise ValueError('Suscripciones pausadas hasta '+pause.isoformat()+'; se respetará la espera entre ejecuciones')
     if getattr(shared,'_wana_subscription_denied',False):raise ValueError('El editor ha limitado las suscripciones; se reintentará más adelante')
     client=shared_client(shared)
     for attempt in range(2):
         if url not in client.cache:time.sleep(max(0,3-(time.monotonic()-client.last_request)))
         try:return client.get(url)
         except HTTPError as error:
+            deadline=retry_deadline(error)
+            if deadline:shared._wana_subscription_retry_after=deadline.isoformat()
             if error.code in (401,403,429):shared._wana_subscription_denied=True
             if error.code!=503:raise
             body=error.read(8192) if getattr(error,'fp',None) else b''
@@ -30,16 +61,11 @@ def public_subscription(shared,url):
                 if getattr(error,'fp',None):error.close()
                 raise ValueError('El editor solicita una verificación; no se repite la consulta') from error
             if attempt:raise
-            pause=error.headers.get('Retry-After','').strip()
-            try:
-                until=parsedate_to_datetime(pause) if pause and not pause.isdigit() else None
-                if until and not until.tzinfo:until=until.replace(tzinfo=timezone.utc)
-                delay=int(pause) if pause.isdigit() else max(0,(until-datetime.now(timezone.utc)).total_seconds()) if until else 5
-            except (TypeError,ValueError,OverflowError):delay=5
+            delay=max(0,(deadline-datetime.now(timezone.utc)).total_seconds()) if deadline else 5
             if delay>10:
                 shared._wana_subscription_denied=True
                 if getattr(error,'fp',None):error.close()
-                raise ValueError('El editor solicita una pausa; la suscripción continuará en otra ejecución') from error
+                raise ValueError('El editor solicita una pausa hasta '+deadline.isoformat()+'; la suscripción continuará después') from error
             if getattr(error,'fp',None):error.close()
             time.sleep(delay)
 

@@ -677,6 +677,8 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None, 
             meta['last_success'] = old_fed.get('last_success')
             if old_fed.get('status') not in ('ok','empty') and meta['status']=='ok':meta['status']='partial'
         meta.update({k:v for k,v in old_fed.items() if k.startswith('fixtures_')})
+        if fid=='catalunya' and getattr(client,'_wana_subscription_retry_after',None):
+            meta['fixtures_wana_retry_after']=client._wana_subscription_retry_after
         feed['federations'].append(meta)
     feed['federations'].sort(key=lambda f:list(FEDERATIONS).index(f['id']))
     feed = apply_roster(feed, roster)
@@ -699,6 +701,7 @@ def _sync(browser=False, registry_changes=False, intake=False, federation=None, 
     temp.replace(path)
     if intake and status_path.exists():
         status['intake_mode']='processed'
+        status['intake_ids']=[]
         status_path.write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
     print(f'Actualizadas {total_success}/{sum(p.get("active", True) for p in roster["players"])} fichas; {len(feed["matches"])} partidos publicados.')
     if preempted:print('Avance guardado. La siguiente sincronización continuará el trabajo pendiente.')

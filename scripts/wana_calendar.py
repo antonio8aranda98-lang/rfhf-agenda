@@ -13,6 +13,11 @@ MONTHS={'ene':1,'feb':2,'mar':3,'abr':4,'may':5,'jun':6,'jul':7,'ago':8,'sep':9,
 
 
 def shared_client(shared):
+    from wana_subscription import remembered_pause
+    from datetime import timezone
+    pause=remembered_pause(shared)
+    if getattr(shared,'_wana_subscription_denied',False) or pause and pause>datetime.now(timezone.utc):
+        raise ValueError('El editor mantiene pausadas las consultas públicas; se respetará la espera')
     if not hasattr(shared,'_wana'):shared._wana=Client(BASE)
     return shared._wana
 
