@@ -58,6 +58,7 @@ function render() {
   const calendarPauses=Object.values(fed.fixtures_wana_subscription_pauses||{}).filter(value=>new Date(value)>new Date()).sort((a,b)=>Date.parse(a)-Date.parse(b));
   if(calendarPauses.length)sourceText+=' '+calendarPauses.length+' calendarios de respaldo tienen una pausa temporal; el primero podrá volver a consultarse desde '+timestamp(calendarPauses[0])+'. Los demás mantienen su revisión.';
   if(fed.fixtures_wana_access_status==='verification_required'&&!['ok','backup'].includes(fed.fixtures_status))sourceText+=' El editor del respaldo bloquea la lectura automática con una verificación del navegador; se necesita una vía de acceso autorizada para reconfirmar sus horarios.';
+  if(Object.values(fed.fixtures_refresh_schedule||{}).some(plan=>plan.calendars_reused>0))sourceText+=' Se conservan calendarios ya comprobados sin volver a consultarlos en esta tanda.';
   sourceText+=` ${games.filter(m=>m.time&&m.schedule_status!=='unconfirmed').length}/${games.length} partidos de este fin de semana con horario confirmado.`;
   const delayed=Date.now()-new Date(data.generated_at).getTime()>90*60000;
   const cycleProblem=['registry','fixtures'].some(key=>healthData?.pipeline?.[key]==='failure');

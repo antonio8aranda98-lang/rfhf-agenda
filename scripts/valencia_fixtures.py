@@ -11,6 +11,7 @@ from sync import ROOT, MADRID, Client, now, iso_date, retain_participation
 from intake_priority import IntakeYield, IntakeWatch
 from registry_remote import fetch_registry, atomic_json
 from valencia_data import BASE, PublicFFCV, round_matches
+from schedule_refresh_plan import RefreshPlan, mark_failed, scope_matches
 
 
 def scopes_for(roster, desired, feed):
@@ -60,6 +61,7 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
     from sync import normalized
     reader=reader or calendar;today=today or datetime.now(MADRID).date()
     result=copy.deepcopy(feed);groups=scopes_for(roster,desired,feed);shared=Client(BASE)
+    plan=RefreshPlan(result,'valencia','backup',clock)
     primary=next(f for f in feed['federations'] if f['id']=='valencia')
     # A partial primary read already verified some groups this very cycle.
     # The independent publisher must not overwrite those fresh official hours.
@@ -75,6 +77,7 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
     for p in scopes:teams.setdefault((p['team_id'],p['group_id']),[]).append(p)
     for owners in teams.values():
         p=owners[0]
+        if not plan.due(owners):continue
         try:
             matches=reader(shared,p);stamp=clock()
             if not matches:raise ValueError('Calendario de respaldo vacío; se conserva el anterior')
@@ -100,18 +103,30 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
                     str(old.get('group_id'))==str(p['group_id']) and any(o['id'] in old.get('player_ids',[]) for o in owners)):
                     old['schedule_status']='unconfirmed'
             success.add((p['team_id'],p['group_id']))
+            plan.success(owners,matches,stamp)
             for public in result['players']:
                 if public['id'] in {o['id'] for o in owners}:public['fixtures_checked_at']=stamp
         except IntakeYield:yielded=True;break
-        except Exception as error:errors.append({'team':p['team'],'error':str(error)[:160]})
+        except Exception as error:
+            errors.append({'team':p['team'],'error':str(error)[:160]})
+            plan.failure(owners,clock(),getattr(shared,'retry_after',None))
     games.update(fresh);result['matches']=list(games.values())
     meta=next(f for f in result['federations'] if f['id']=='valencia')
-    if not yielded or success:
-        meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success or protected else 'error',
-                    fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=len(success),fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
+    valid=len(success)+plan.healthy
+    if plan.reads and (not yielded or success):
+        meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if valid and valid==len(teams) else 'partial' if valid or protected else 'error',
+                    fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=valid,fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
+    elif not yielded and valid and valid==len(teams):
+        # A failed official probe cannot relabel still-valid cached backup
+        # calendars as unavailable or pretend their evidence was read now.
+        stamps=[plan.records[plan.key(owners)]['last_success_at'] for owners in teams.values()]
+        meta.update(fixtures_status='backup',fixtures_backup_provider=LABEL,
+                    fixtures_backup_teams_checked=valid,fixtures_backup_teams_total=len(teams),
+                    fixtures_checked_at=min(stamps))
     meta['fixtures_interrupted']=yielded
     if success:meta['fixtures_updated_at']=clock()
-    if success and len(success)==len(teams):meta['fixtures_last_success']=clock()
+    if success and valid==len(teams):meta['fixtures_last_success']=clock()
+    plan.finish()
     result['generated_at']=clock()
     return result
 
@@ -120,12 +135,14 @@ def refresh(feed, roster, desired, api=None, today=None, clock=now):
     today=today or datetime.now(MADRID).date()
     result=copy.deepcopy(feed)
     groups=scopes_for(roster,desired,feed)
+    plan=RefreshPlan(result,'valencia','official',clock)
     games={m['id']:copy.deepcopy(m) for m in feed['matches']}
     players={p['id']:p for p in result['players']}
     client=api.client if api is not None else Client(BASE)
     successful=set()
     failed=[];errors=[];success=0;changed=0;yielded=False
     for key,scopes in groups.items():
+        if not plan.due(scopes):continue
         try:
             if api is None:api=PublicFFCV(client)
             rounds=api.get('filtros/jornadas_fetch.php',cod_grupo=key[2]).get('jornadas',[])
@@ -159,6 +176,7 @@ def refresh(feed, roster, desired, api=None, today=None, clock=now):
                             m.get('status')!='finished' and m['id'] not in fresh):
                         m['schedule_status']='unconfirmed'
             success+=1
+            plan.success(scopes,scope_matches(list(games.values()),scopes,roster['season']),clock())
             successful.add(key)
             for p in scopes:players[p['id']]['fixtures_checked_at']=clock()
             print('FFCV horarios: grupo '+key[2]+' · '+str(len(chosen))+' jornadas',flush=True)
@@ -166,26 +184,32 @@ def refresh(feed, roster, desired, api=None, today=None, clock=now):
             yielded=True;break
         except Exception as error:
             failed.append(key[2]);errors.append({'group':key[2],'error':str(error)[:140]});print('::warning::FFCV horarios '+key[2]+': '+str(error)[:160],flush=True)
+            plan.failure(scopes,clock(),getattr(client,'retry_after',None))
             # One source-wide refusal stops this batch; never probe every group
             # after an access denial or a persisted rate-limit pause.
             retry=getattr(client,'retry_after',None)
             if (retry and datetime.fromisoformat(retry)>datetime.now(MADRID)) or getattr(error,'code',None) in (403,429):
+                for other,owners in groups.items():
+                    if other not in successful and other!=key and other[2] not in failed:
+                        plan.failure(owners,clock(),retry)
                 failed.extend(k[2] for k in groups if k not in successful and k[2] not in failed)
                 break
     for m in games.values():
         if m.get('federation')=='valencia' and str(m.get('group_id')) in failed and today.isoformat()<=(m.get('date') or '')<=(today+timedelta(days=14)).isoformat() and m.get('status')!='finished':
-            m['schedule_status']='unconfirmed'
+            mark_failed(m,plan.at)
     meta=next(f for f in result['federations'] if f['id']=='valencia')
-    meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if success==len(groups) and groups else 'partial' if success else 'error',
+    valid=success+plan.healthy
+    if plan.reads:meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if valid==len(groups) and groups else 'partial' if valid else 'error',
                 fixtures_failed_groups=failed,fixtures_successful_groups=[list(k) for k in sorted(successful)],
-                fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
+                fixtures_groups_checked=valid,fixtures_groups_total=len(groups),fixtures_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
-    if success==len(groups) and groups:meta['fixtures_last_success']=clock()
+    if success and valid==len(groups) and groups:meta['fixtures_last_success']=clock()
     if yielded and not success:
         meta.clear();meta.update(copy.deepcopy(next(f for f in feed['federations'] if f['id']=='valencia')))
     elif yielded:meta['fixtures_status']='partial'
     meta['fixtures_interrupted']=yielded
     if getattr(client,'retry_after',None):meta['retry_after']=client.retry_after
+    plan.finish()
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))
     result['generated_at']=clock()
     print('FFCV horarios: '+str(success)+'/'+str(len(groups))+' grupos; '+str(changed)+' horarios/campos/estados corregidos.',flush=True)

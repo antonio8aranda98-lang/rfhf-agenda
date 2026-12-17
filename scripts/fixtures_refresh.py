@@ -14,6 +14,7 @@ from valencia_data import PublicFFCV, BASE
 from federation_acts import parse_murcia_calendar
 from registry_remote import fetch_registry, atomic_json
 from intake_priority import IntakeWatch, IntakeYield
+from schedule_refresh_plan import RefreshPlan, mark_failed, ScheduleConflict
 
 
 def madrid_calendar(client,p):
@@ -135,7 +136,8 @@ def targets(roster,desired,feed,fid):
 def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,clock=now,today=None):
     today=today or datetime.now(sync.MADRID).date();start=(today-timedelta(days=2)).isoformat();end=(today+timedelta(days=14)).isoformat()
     result=copy.deepcopy(feed);groups=targets(roster,desired,feed,fid);client=client or Client(FEDERATIONS[fid][2])
-    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];errors=[];success=0;backups=[];interrupted=False
+    plan=RefreshPlan(result,fid,'regional',clock)
+    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];conflicting=set();errors=[];success=0;backups=[];interrupted=False
     # Oldest unchecked teams first, including after a time-budget checkpoint.
     checked={p['id']:p.get('fixtures_checked_at') or '' for p in feed['players']}
     ordered=sorted(groups.values(),key=lambda owners:min(checked.get(p['id'],'') for p in owners))
@@ -143,6 +145,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
     known={event(m):m['id'] for m in feed['matches'] if m['federation']==fid}
     for owners in ordered:
         p=owners[0]
+        if not plan.due(owners):continue
         try:
             matches=reader(client,p)
             if not matches:raise ValueError('Calendario vacío; se conserva el anterior')
@@ -162,7 +165,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                     try:older=datetime.fromisoformat(m.get('schedule_upstream_checked_at') or m.get('schedule_evidence_at'))<datetime.fromisoformat(old_stamp)
                     except (ValueError,TypeError):older=False
                     conflict=any(old.get(k)!=m.get(k) for k in ('date','time')) or normalized(old.get('venue'))!=normalized(m.get('venue'))
-                    if older and conflict:raise ValueError('El respaldo es anterior al dato guardado y difiere; se conserva el más reciente')
+                    if older and conflict:raise ScheduleConflict('El respaldo es anterior al dato guardado y difiere; se conserva el más reciente')
             seen={m['id'] for m in matches}
             for old in games.values():
                 if old['federation']==fid and start<=(old.get('date') or '')<=end and old['id'] not in seen and any(
@@ -178,17 +181,21 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             for public in result['players']:
                 if public['id'] in {p['id'] for p in owners}:public['fixtures_checked_at']=stamp
             success+=1
+            plan.success(owners,matches,stamp)
             print(fid+' horarios: '+p['team']+' · '+str(len(scoped))+' partidos próximos',flush=True)
         except IntakeYield:interrupted=True;break
         except Exception as error:
             failed.append(p['team_id']);errors.append({'team':p['team'],'error':str(error)[:140]})
+            if isinstance(error,ScheduleConflict):conflicting.add(p['team_id'])
+            plan.failure(owners,clock(),getattr(client,'_wana_subscription_retry_after',None) or getattr(client,'retry_after',None))
             print('::warning::'+fid+' horarios '+p['team']+': '+str(error)[:140],flush=True)
     all_scopes=[p for owners in groups.values() for p in owners]
     failed_scopes=[p for p in all_scopes if p['team_id'] in failed]
     for m in games.values():
         if m['federation']!=fid or not today.isoformat()<=(m.get('date') or '')<=end:continue
         if any(p['id'] in m.get('player_ids',[]) and str(p.get('group_id'))==str(m.get('group_id')) for p in failed_scopes):
-            m['schedule_status']='unconfirmed'
+            if any(p['team_id'] in conflicting and p['id'] in m.get('player_ids',[]) and str(p.get('group_id'))==str(m.get('group_id')) for p in failed_scopes):m['schedule_status']='unconfirmed'
+            else:mark_failed(m,plan.at)
     for m in fresh.values():
         old=games.get(m['id'])
         if old and m.get('schedule_provider') and old.get('venue') and not m.get('venue'):
@@ -207,11 +214,12 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             for key in ('status','score_home','score_away'):m[key]=old.get(key)
         games[m['id']]=merge_fixture(old,m,clock())
     meta=next(f for f in result['federations'] if f['id']==fid)
-    if not interrupted or success:
-        meta.update(fixtures_checked_at=clock(),fixtures_status=('backup' if backups else 'ok') if success==len(groups) and groups else 'partial' if success else 'error',fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors,fixtures_backup_groups=backups)
+    valid=success+plan.healthy
+    if plan.reads and (not interrupted or success):
+        meta.update(fixtures_checked_at=clock(),fixtures_status=('backup' if backups or plan.healthy and meta.get('fixtures_status')=='backup' else 'ok') if valid==len(groups) and groups else 'partial' if valid else 'error',fixtures_groups_checked=valid,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors,fixtures_backup_groups=backups or meta.get('fixtures_backup_groups',[]))
     meta['fixtures_interrupted']=interrupted
     if fid=='catalunya':
-        meta['fixtures_primary_error']=getattr(client,'_fcf_primary_error',None)
+        if plan.reads:meta['fixtures_primary_error']=getattr(client,'_fcf_primary_error',None)
         deadline=getattr(client,'_wana_subscription_retry_after',None)
         if deadline:meta['fixtures_wana_retry_after']=deadline
         pauses=getattr(client,'_wana_subscription_pauses',None)
@@ -219,7 +227,8 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
         access=getattr(client,'_wana_access_status',None)
         if access:meta['fixtures_wana_access_status']=access
     if success:meta['fixtures_updated_at']=clock()
-    if success==len(groups) and groups:meta['fixtures_last_success']=clock()
+    if success and valid==len(groups) and groups:meta['fixtures_last_success']=clock()
+    plan.finish()
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))
     result['generated_at']=clock()
     return result
@@ -247,7 +256,8 @@ def main(watch=False):
             if meta.get('fixtures_interrupted'):
                 # Cooperative handoff is not an outage. Keep completed source
                 # health and checkpoint actual match progress before yielding.
-                meta.clear();meta.update(previous_meta)
+                decisions={k:copy.deepcopy(meta[k]) for k in ('fixtures_refresh_plan','fixtures_refresh_schedule') if k in meta}
+                meta.clear();meta.update(previous_meta);meta.update(decisions)
                 meta['fixtures_interrupted']=True
                 atomic_json(path,feed)
                 break
