@@ -44,7 +44,12 @@ def read_calendar(client,p):
     if p['federation']=='murcia':
         # Establish the ordinary public session before opening calendar filters.
         if not getattr(client,'_murcia_calendar_session',False):
-            client.get('https://www.ffrm.es/pnfg/')
+            try:client.get('https://www.ffrm.es/pnfg/')
+            except ValueError as error:
+                # The public landing page sometimes sets its session cookies
+                # with an empty body. It is not the sporting data source. Only
+                # the calendar itself must contain a complete verified payload.
+                if 'respuesta vacía' not in str(error):raise
             client._murcia_calendar_session=True
         url='https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'+urlencode(dict(cod_primaria='1000120',codtemporada=p['season_id'],codcompeticion=p['competition_id'],codgrupo=p['group_id'],CodJornada='1',CDetalle='1'))
         return parse_murcia_calendar(client.get(url),p,url)

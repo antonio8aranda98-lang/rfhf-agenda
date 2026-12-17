@@ -104,3 +104,27 @@ class CooperativeScheduleHandoffTests(unittest.TestCase):
         self.assertEqual(calls,['murcia'])
         self.assertTrue(all(f['fixtures_status']=='ok' for f in saved['federations']))
         self.assertEqual(saved['matches'],feed['matches'])
+
+class MurciaLandingPageTests(unittest.TestCase):
+    def test_empty_public_landing_page_does_not_prevent_reading_real_calendar(self):
+        from fixtures_refresh import read_calendar
+        class Public:
+            def __init__(self):self.calls=[]
+            def get(self,url):
+                self.calls.append(url)
+                if url=='https://www.ffrm.es/pnfg/':raise ValueError('La fuente ha devuelto una respuesta vacía; no se guarda como calendario válido')
+                return 'valid public calendar'
+        p={'federation':'murcia','season_id':'22','competition_id':'1','group_id':'2'};client=Public()
+        with patch('fixtures_refresh.parse_murcia_calendar',return_value=['game']):
+            self.assertEqual(read_calendar(client,p),['game']);self.assertEqual(read_calendar(client,p),['game'])
+        self.assertEqual(client.calls.count('https://www.ffrm.es/pnfg/'),1)
+
+    def test_denial_of_landing_page_still_stops_the_source(self):
+        from fixtures_refresh import read_calendar
+        from urllib.error import HTTPError
+        class Public:
+            def __init__(self):self.calls=[]
+            def get(self,url):self.calls.append(url);raise HTTPError(url,403,'denied',{},None)
+        client=Public();p={'federation':'murcia','season_id':'22','competition_id':'1','group_id':'2'}
+        with self.assertRaises(HTTPError):read_calendar(client,p)
+        self.assertEqual(client.calls,['https://www.ffrm.es/pnfg/'])
