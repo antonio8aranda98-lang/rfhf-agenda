@@ -68,7 +68,12 @@ def read_calendar(client,p):
                 if 'respuesta vacía' not in str(error):raise
             client._murcia_calendar_session=True
         url='https://www.ffrm.es/pnfg/NPcd/NFG_VisCalendario_Vis?'+urlencode(dict(cod_primaria='1000120',codtemporada=p['season_id'],codcompeticion=p['competition_id'],codgrupo=p['group_id'],CodJornada='1',CDetalle='1'))
-        return parse_murcia_calendar(client.get(url),p,url)
+        try:raw=client.get(url)
+        except ValueError as error:
+            if 'respuesta vacía' not in str(error):raise
+            from official_sources import browser_page
+            raw=browser_page(url)
+        return parse_murcia_calendar(raw,p,url)
     # One official attempt per run; no fingerprint, proxy or credential retries.
     from calendaris_fcf import calendar as backup_calendar
     if not getattr(client,'_fcf_primary_unavailable',False):
