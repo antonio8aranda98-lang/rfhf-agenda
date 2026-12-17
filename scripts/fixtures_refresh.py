@@ -86,7 +86,8 @@ def read_calendar(client,p):
     if canonical_scope(p):
         try:return canonical_calendar(client,p)
         except IntakeYield:raise
-        except Exception:pass
+        except Exception as error:
+            print('::warning::'+p['federation']+' suscripción '+p['team']+': '+type(error).__name__+': '+str(error)[:200],flush=True)
     try:return backup_calendar(client,p)
     except IntakeYield:raise
     except Exception:
