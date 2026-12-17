@@ -12,7 +12,7 @@ from besoccer_data import FIELDS, PublicBeSoccer, resolve as resolve_besoccer
 from intake_priority import plan as intake_plan, fingerprint, IntakeWatch, IntakeYield
 
 REGISTRY = 'https://rfhf-control-antonio.opalescentpaper1.chatgpt.site/api/registry'
-RESOLVER_VERSION = 14
+RESOLVER_VERSION = 15
 
 
 def fetch_registry():
@@ -91,7 +91,11 @@ def reconcile(current, desired, resolver=resolve_player, revalidate=None, select
                     existing.clear();existing.update(verified)
                 else:
                     updated['players'].append(verified);known[id]=verified
-                results.append({'id':id,'state':'verified','checked_at':now(),'control_fingerprint':fingerprint(entry),
+                registration_pending=verified.get('registration_status')=='pending'
+                from team_calendar import NOTE
+                results.append({'id':id,'state':'pending' if registration_pending else 'verified',
+                                **({'calendar_available':True,'registration_status':'pending','message':NOTE} if registration_pending else {}),
+                                'checked_at':now(),'control_fingerprint':fingerprint(entry),
                                 'automatic_source':verified['discovered_team_source'],'priority_calendar':selected_ids is not None})
                 continue
             if existing and existing.get('registration_status') in ('pending','backup_verified'):

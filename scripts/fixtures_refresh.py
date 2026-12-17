@@ -38,8 +38,8 @@ def read_calendar(client,p):
         from wana_calendar import calendar
         return calendar(client,p)
     if p.get('provider'):
-        from official_sources import calendar,client_for
-        return calendar(client_for(client,p['provider']),p)[0]
+        from official_sources import upcoming_calendar,client_for
+        return upcoming_calendar(client_for(client,p['provider']),p)[0]
     if p['federation']=='madrid':return madrid_calendar(client,p)
     if p['federation']=='murcia':
         # Establish the ordinary public session before opening calendar filters.

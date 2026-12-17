@@ -28,6 +28,29 @@ class API:
 
 
 class ValenciaFixturesTests(unittest.TestCase):
+    def test_backup_cannot_replace_successfully_checked_official_group(self):
+        from valencia_fixtures import backup
+        p2={**P,'id':'p2','team_id':'7','group_id':'4'}
+        roster={**R,'players':[P,p2]};feed=copy.deepcopy(F);feed['players'].append(p2)
+        official=refresh(feed,roster,roster,API(),today=date(2026,11,26),clock=lambda:AT)
+        # Emulate one failed group after the first official group succeeded.
+        official['federations'][0].update(fixtures_status='partial',fixtures_groups_checked=1,
+            fixtures_successful_groups=[['22','2','3']],fixtures_failed_groups=['4'])
+        calls=[]
+        def reader(client,p):
+            calls.append(p['id'])
+            return [{**M,'id':'valencia-backup-7','group_id':'4','home_team_id':'7','player_ids':['p2'],'time':'20:00','schedule_provider':'Backup'}]
+        result=backup(official,roster,roster,today=date(2026,11,26),clock=lambda:AT,reader=reader)
+        self.assertEqual(calls,['p2'])
+        saved=next(m for m in result['matches'] if m['id']=='valencia-9')
+        self.assertEqual(saved['time'],'12:30');self.assertNotIn('schedule_provider',saved)
+
+    def test_empty_backup_is_not_counted_as_a_success(self):
+        from valencia_fixtures import backup
+        result=backup(F,R,R,today=date(2026,11,26),clock=lambda:AT,reader=lambda *a:[])
+        self.assertEqual(result['federations'][0]['fixtures_status'],'error')
+        self.assertEqual(result['matches'],F['matches'])
+
     def test_source_denial_stops_other_groups_and_reconfirming_does_not_change_the_time(self):
         from urllib.error import HTTPError
         class Denied(API):

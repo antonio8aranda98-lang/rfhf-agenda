@@ -60,6 +60,14 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
     from sync import normalized
     reader=reader or calendar;today=today or datetime.now(MADRID).date()
     result=copy.deepcopy(feed);groups=scopes_for(roster,desired,feed);shared=Client(BASE)
+    primary=next(f for f in feed['federations'] if f['id']=='valencia')
+    # A partial primary read already verified some groups this very cycle.
+    # The independent publisher must not overwrite those fresh official hours.
+    protected=set()
+    if primary.get('fixtures_status')=='partial' and primary.get('fixtures_groups_checked',0)>0:
+        successful_groups={tuple(g) for g in primary.get('fixtures_successful_groups',[])}
+        protected=set(groups)&successful_groups
+    groups={key:owners for key,owners in groups.items() if key not in protected}
     games={m['id']:copy.deepcopy(m) for m in feed['matches']};success=set();errors=[];fresh={}
     event=lambda m:(str(m.get('group_id')),m.get('round'),str(m.get('home_team_id')),str(m.get('away_team_id')))
     known={event(m):m['id'] for m in feed['matches'] if m.get('federation')=='valencia'}
@@ -69,8 +77,11 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
         p=owners[0]
         try:
             matches=reader(shared,p);stamp=clock()
+            if not matches:raise ValueError('Calendario de respaldo vacío; se conserva el anterior')
+            seen=set()
             for m in matches:
                 m['id']=known.get(event(m),m['id']);old=games.get(m['id'])
+                seen.add(m['id'])
                 in_window=lambda value:today.isoformat()<=(value or '')<=(today+timedelta(days=14)).isoformat()
                 if not in_window(m.get('date')) and not (old and in_window(old.get('date'))):continue
                 m['player_ids']=[o['id'] for o in owners]
@@ -82,6 +93,11 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
                     for field in ('venue','address','locality','latitude','longitude'):m[field]=old.get(field)
                     m['venue_checked_at']=old.get('venue_checked_at') or old.get('schedule_checked_at') or old.get('updated_at')
                 fresh[m['id']]=merge_fixture(old,m,stamp)
+            for old in games.values():
+                if (old.get('federation')=='valencia' and old['id'] not in seen and
+                    today.isoformat()<=(old.get('date') or '')<=(today+timedelta(days=14)).isoformat() and
+                    str(old.get('group_id'))==str(p['group_id']) and any(o['id'] in old.get('player_ids',[]) for o in owners)):
+                    old['schedule_status']='unconfirmed'
             success.add((p['team_id'],p['group_id']))
             for public in result['players']:
                 if public['id'] in {o['id'] for o in owners}:public['fixtures_checked_at']=stamp
@@ -89,7 +105,7 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
         except Exception as error:errors.append({'team':p['team'],'error':str(error)[:160]})
     games.update(fresh);result['matches']=list(games.values())
     meta=next(f for f in result['federations'] if f['id']=='valencia')
-    meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success else 'error',
+    meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success or protected else 'error',
                 fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=len(success),fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
     if success and len(success)==len(teams):meta['fixtures_last_success']=clock()
@@ -158,7 +174,8 @@ def refresh(feed, roster, desired, api=None, today=None, clock=now):
             m['schedule_status']='unconfirmed'
     meta=next(f for f in result['federations'] if f['id']=='valencia')
     meta.update(fixtures_checked_at=clock(),fixtures_status='ok' if success==len(groups) and groups else 'partial' if success else 'error',
-                fixtures_failed_groups=failed,fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
+                fixtures_failed_groups=failed,fixtures_successful_groups=[list(k) for k in sorted(successful)],
+                fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
     if yielded:meta['fixtures_status']='partial'

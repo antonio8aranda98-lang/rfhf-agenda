@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink,approveExactLinks,approveNamedLinks,selectSyncSnapshot} from '../scripts/hundraos/portfolio.mjs';
+import {regionForTerritory,validateSnapshot,reconcileHundra,approveLink,approveExactLinks,approveNamedLinks,selectSyncSnapshot,auditHundra} from '../scripts/hundraos/portfolio.mjs';
 const at=new Date('2026-12-07T10:00:00Z'),season='2026-2027';
 const person={id:'os-01',state:'active',name:'Persona Ficticia Ejemplo',territory:'Alicante',collaborator:'Colaborador Demo',club:'Club Demo',team:'Juvenil A',league:'Primera',age_category:'juvenil'};
 const snap=(players=[person],extra={})=>({schema_version:1,complete:true,scope:['madrid','catalunya','murcia','valencia'],season,generated_at:at.toISOString(),players,...extra});
@@ -116,4 +116,22 @@ test('la búsqueda recibe club, filial y liga sin enlaces ni datos privados y so
  assert.equal(p.reported_club,person.club);assert.equal(p.reported_squad,person.team);assert.equal(p.reported_league,person.league);
  const next=sync(initial.portfolio,initial.state,snap([{...person,club:'Club Nuevo',team:'Juvenil B'}],{generated_at:'2026-12-07T10:00:01Z'}));
  assert.equal(next.portfolio.players[0].reported_club,'Club Nuevo');assert.equal(next.portfolio.players[0].reported_squad,'Juvenil B');assert.equal(next.portfolio.players[0].awaiting_team_source,true);
+});
+
+
+test('la baja tiene motivo, se conserva en omisiones y desaparece al reactivar desde OS',()=>{
+ const initial=sync(base),off=snap([{id:person.id,state:'inactive'}],{generated_at:'2026-12-07T10:00:01Z'});
+ const inactive=sync(initial.portfolio,initial.state,off);
+ assert.equal(inactive.portfolio.players[0].inactive_reason,'hundra_inactive');
+ const active=sync(inactive.portfolio,inactive.state,snap([person],{generated_at:'2026-12-07T10:00:02Z'}));
+ assert.equal(active.portfolio.players[0].active,true);assert.equal(active.portfolio.players[0].inactive_reason,undefined);
+});
+test('auditoría separa baja explícita, ausencia y registro sin vínculo sin filtrar IDs de OS',()=>{
+ const initial=sync(base);initial.portfolio.players.push({id:'manual',name:'Manual Demo',active:false});
+ const state={...initial.state,source_snapshot:snap([{id:person.id,state:'inactive'}])};
+ const audit=auditHundra(initial.portfolio,state);
+ assert.equal(audit.rows[0].source_state,'inactive');assert.equal(audit.rows[1].source_state,'unlinked');
+ assert.equal(JSON.stringify(audit).includes(person.id),false);
+ assert.equal(auditHundra(initial.portfolio,{...state,source_snapshot:snap([])}).rows[0].source_state,'absent');
+ assert.equal(regionForTerritory('FEDE'),'valencia');
 });

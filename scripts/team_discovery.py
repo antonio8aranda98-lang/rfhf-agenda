@@ -57,11 +57,12 @@ def eligible(entry, candidate):
     label = candidate.get('label', '')
     actual = candidate.get('category') or explicit_category(label)
     requested = explicit_category(squad) or entry.get('age_category')
+    if requested and not actual:return False
     if requested and actual and ORDER.get(actual, -1) < ORDER.get(requested, 0):return False
     # Explicit team category takes precedence over the player's age category.
     if explicit_category(squad) and actual and actual != explicit_category(squad):return False
     wanted_rank, actual_rank = rank(league), rank(label)
-    if wanted_rank and actual_rank and wanted_rank != actual_rank:return False
+    if wanted_rank and wanted_rank != actual_rank:return False
     letter = re.search(r'\b([A-H])\s*$', normalized(squad))
     actual_letter = re.search(r'\b([A-H])\s*$', normalized(candidate.get('team', '')))
     if letter and actual_letter and letter[1] != actual_letter[1]:return False
@@ -114,14 +115,46 @@ class TeamDiscovery:
             # A previous team's resolved source cannot stand for a new OS club.
             if control.get('awaiting_team_source') and not player.get('discovery_fingerprint'):continue
             if not club_matches(club,player.get('team','')):continue
-            source=player.get('team_source') or control.get('source') or player.get('source')
-            if fid=='madrid' and str(player.get('team_id','')).isdigit():source='https://www.rffm.es/fichaequipo/'+player['team_id']
+            source=player.get('team_source') or control.get('source') or player.get('source_request') or player.get('source')
+            if player.get('provider') in ('ffcm','rfcylf','frf') and str(player.get('external_team_id','')).isdigit():
+                from official_sources import PROVIDERS
+                source=PROVIDERS[player['provider']]['base']+'/pnfg/NPcd/NFG_VisEquipos?'+urlencode({'cod_primaria':'1000119','Codigo_Equipo':player['external_team_id']})
+            if fid=='madrid' and not player.get('provider') and str(player.get('team_id','')).isdigit():source='https://www.rffm.es/fichaequipo/'+player['team_id']
             try:
                 from registry import official_url
-                official_url(source,fid)
+                from official_sources import source_team
+                if not source_team(source):official_url(source,fid)
             except ValueError:continue
             candidates.append({'source':source,'team':player.get('team',''),'label':player.get('competition_label',''),'category':player.get('team_age_category')})
         return candidates
+
+    def other_publishers(self,entry,roster,desired,shared):
+        """Expand a known official club even when its publisher is outside the view.
+
+        Follow only observed club links on an already reviewed team fiche. The
+        directory does not establish a player's identity or select a season.
+        """
+        from official_sources import source_team,client_for,PROVIDERS,page
+        club,_,_=hints(entry);result=[];seen=set()
+        for seed in self.catalog(entry,roster,desired):
+            target=source_team(seed['source'])
+            if not target:continue
+            provider,_=target;base=PROVIDERS[provider]['base'];host=urlparse(base).hostname
+            client=SearchClient(client_for(shared,provider))
+            soup=BeautifulSoup(page(client,seed['source']),'html.parser')
+            for link in soup.select('a[href*="NFG_VerClub"]'):
+                url=urljoin(seed['source'],link['href']);u=urlparse(url);q=parse_qs(u.query)
+                if (u.scheme!='https' or u.hostname!=host or u.username or u.password or u.port not in (None,443) or u.fragment or
+                    u.path!='/pnfg/NPcd/NFG_VerClub' or set(q)-{'cod_primaria','codigo_club'} or
+                    len(q.get('codigo_club',[]))!=1 or not q['codigo_club'][0].isdigit()):continue
+                if url in seen:continue
+                seen.add(url);directory=BeautifulSoup(page(client,url),'html.parser')
+                for a in directory.select('a[href*="NFG_VisEquipos"]'):
+                    source=urljoin(url,a['href']);resolved=source_team(source)
+                    if not resolved or resolved[0]!=provider or not club_matches(club,a.get_text(' ',strip=True)):continue
+                    row=a.find_parent('tr')
+                    result.append({'source':source,'team':a.get_text(' ',strip=True),'label':row.get_text(' ',strip=True) if row else ''})
+        return result
 
     def madrid(self,entry,client):
         club,_,_=hints(entry);base='https://www.rffm.es'
@@ -214,7 +247,9 @@ class TeamDiscovery:
         key=(fid,normalized(club),roster['season'])
         if key not in self.directories:
             method=getattr(self,fid)
-            try:self.directories[key]=method(entry,client,roster) if fid=='valencia' else method(entry,client)
+            try:
+                foreign=self.other_publishers(entry,roster,desired,client)
+                self.directories[key]=foreign or (method(entry,client,roster) if fid=='valencia' else method(entry,client))
             except (ValueError,HTTPError) as error:
                 # Access denial is never a reason to try more URLs this run.
                 if (client.blocked or isinstance(error,HTTPError)) and not (fid=='valencia' and candidates):raise
@@ -235,6 +270,15 @@ class TeamDiscovery:
             category=verified.get('team_age_category') or team_category(verified.get('competition_label',''))
             if not club_matches(club,verified.get('team','')) or not eligible(entry,{'team':verified.get('team',''),'label':verified.get('competition_label',''),'category':category}):continue
             matches.append((verified,candidate['source']))
+        if not matches and len(candidates)==1:
+            # A requested team can have a verified calendar before the transfer
+            # licence is published. Never borrow another member's identity.
+            from team_calendar import resolve as requested_calendar
+            candidate=next(iter(candidates.values()))
+            try:
+                provisional=requested_calendar({**entry,'source':candidate['source']},roster,client=client)
+                return {**provisional,'discovered_team_source':candidate['source']}
+            except ValueError:pass
         if len(matches)!=1:
             raise ValueError('El nombre completo no confirma un único equipo con ficha y calendario de esta temporada. Se reintentará automáticamente; revisa nombre, filial y categoría en Hundra OS.')
         verified,source=matches[0]

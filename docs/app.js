@@ -60,8 +60,11 @@ function render() {
   if(delayed)sourceText+=' La actualización automática está retrasada; comprueba la fuente antes de desplazarte.';
   if(cycleProblem)sourceText+=' Alguna comprobación no se ha completado; se conserva el último dato válido.';
   if(waiting)sourceText+=` ${waiting} ${waiting===1?'jugador de tu cartera está pendiente':'jugadores de tu cartera están pendientes'} de ficha deportiva publicada.`;
+  const osStamp=registryData?.hundra_sync?.last_sync_at;
+  const osDelayed=Boolean(osStamp)&&Date.now()-Date.parse(osStamp)>40*60000;
+  if(osDelayed)sourceText+=' La sincronización con Hundra OS lleva más de 40 minutos sin una lectura nueva; los cambios recientes pueden estar pendientes.';
   if(registryUnavailable)sourceText+=' No se han podido comprobar cambios recientes de cartera; se conserva la última asignación disponible.';
-  $('#source-status').classList.toggle('warning',delayed||cycleProblem||registryUnavailable||!!cooling||!!waiting||games.some(m=>!m.time||m.schedule_status==='unconfirmed'));
+  $('#source-status').classList.toggle('warning',osDelayed||delayed||cycleProblem||registryUnavailable||!!cooling||!!waiting||games.some(m=>!m.time||m.schedule_status==='unconfirmed'));
   $('#source-status').innerHTML=`<span class="dot"></span><span>${e(sourceText)} ${people.some(p=>p.source_acronym)?'Consulta la fuente en cada jugador.':urlLink(fed.source,'Fuente oficial ↗')}</span>`;
   const countPending=games.filter(m=>m.status==='time_pending'||m.schedule_status==='unconfirmed').length;
   const metric=(label,val,small='',highlight=false)=>`<div class="metric ${highlight?'highlight':''}"><div class="metric-label">${label}</div><div class="metric-value">${val}${small?`<small>${small}</small>`:''}</div></div>`;
