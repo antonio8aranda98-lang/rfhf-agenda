@@ -23,10 +23,14 @@ async function read(value){
   if(new URL(page.url()).hostname!==u.hostname)throw Error('Redirección fuera del host: '+new URL(page.url()).hostname);
   if(page.url().includes('/NLogin'))throw Error('La fuente requiere sesión');
   if(/challenge|access denied|forbidden|request could not be satisfied/i.test(await page.title()))throw Error('La fuente solicita una verificación');
+  const initial=await page.content();
+  if(/Request blocked\.|403 ERROR|Access Denied|cf-chl-|\/cdn-cgi\/challenge-platform\//i.test(initial))throw Error('La fuente solicita una verificación o ha denegado el acceso');
   if(fcf)await page.waitForSelector('h1',{timeout:10000});
+  else await page.waitForSelector('h1,h2,h3,h4,h5,h6,table',{state:'attached',timeout:10000}).catch(()=>{});
+  if(new URL(page.url()).hostname!==u.hostname||page.url().includes('/NLogin'))throw Error('La fuente requiere sesión o redirige fuera de su host');
   const html=await page.content();
-  if(/Request blocked\.|403 ERROR|Access Denied/i.test(html))throw Error('Respuesta HTTP 403: acceso denegado');
-  if(Buffer.byteLength(html)>8000000||!/<h[2345]\b/i.test(html))throw Error('La fuente no entrega datos deportivos verificables');
+  if(/Request blocked\.|403 ERROR|Access Denied|cf-chl-|\/cdn-cgi\/challenge-platform\//i.test(html))throw Error('Respuesta HTTP 403: acceso denegado o verificación');
+  if(Buffer.byteLength(html)>8000000||!/<(?:h[1-6]|table)\b/i.test(html))throw Error('La fuente no entrega contenido deportivo tras esperar el documento público ('+Buffer.byteLength(html)+' bytes)');
   return html;
 }
 try{
