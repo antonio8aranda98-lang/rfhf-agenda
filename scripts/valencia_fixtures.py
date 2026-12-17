@@ -68,7 +68,7 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
         successful_groups={tuple(g) for g in primary.get('fixtures_successful_groups',[])}
         protected=set(groups)&successful_groups
     groups={key:owners for key,owners in groups.items() if key not in protected}
-    games={m['id']:copy.deepcopy(m) for m in feed['matches']};success=set();errors=[];fresh={}
+    games={m['id']:copy.deepcopy(m) for m in feed['matches']};success=set();errors=[];fresh={};yielded=False
     event=lambda m:(str(m.get('group_id')),m.get('round'),str(m.get('home_team_id')),str(m.get('away_team_id')))
     known={event(m):m['id'] for m in feed['matches'] if m.get('federation')=='valencia'}
     scopes=[p for owners in groups.values() for p in owners];teams={}
@@ -101,12 +101,14 @@ def backup(feed,roster,desired,today=None,clock=now,reader=None):
             success.add((p['team_id'],p['group_id']))
             for public in result['players']:
                 if public['id'] in {o['id'] for o in owners}:public['fixtures_checked_at']=stamp
-        except IntakeYield:break
+        except IntakeYield:yielded=True;break
         except Exception as error:errors.append({'team':p['team'],'error':str(error)[:160]})
     games.update(fresh);result['matches']=list(games.values())
     meta=next(f for f in result['federations'] if f['id']=='valencia')
-    meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success or protected else 'error',
-                fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=len(success),fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
+    if not yielded or success:
+        meta.update(fixtures_checked_at=clock(),fixtures_status='backup' if success and len(success)==len(teams) else 'partial' if success or protected else 'error',
+                    fixtures_backup_provider=LABEL,fixtures_backup_teams_checked=len(success),fixtures_backup_teams_total=len(teams),fixtures_backup_errors=errors)
+    meta['fixtures_interrupted']=yielded
     if success:meta['fixtures_updated_at']=clock()
     if success and len(success)==len(teams):meta['fixtures_last_success']=clock()
     result['generated_at']=clock()
@@ -178,7 +180,10 @@ def refresh(feed, roster, desired, api=None, today=None, clock=now):
                 fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_errors=errors)
     if success:meta['fixtures_updated_at']=clock()
     if success==len(groups) and groups:meta['fixtures_last_success']=clock()
-    if yielded:meta['fixtures_status']='partial'
+    if yielded and not success:
+        meta.clear();meta.update(copy.deepcopy(next(f for f in feed['federations'] if f['id']=='valencia')))
+    elif yielded:meta['fixtures_status']='partial'
+    meta['fixtures_interrupted']=yielded
     if getattr(client,'retry_after',None):meta['retry_after']=client.retry_after
     result['matches']=sorted(games.values(),key=lambda m:(m.get('date') or '9999',m.get('time') or '99:99',m['id']))
     result['generated_at']=clock()

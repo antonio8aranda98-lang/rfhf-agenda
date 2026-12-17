@@ -97,7 +97,7 @@ def targets(roster,desired,feed,fid):
 def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,clock=now,today=None):
     today=today or datetime.now(sync.MADRID).date();start=(today-timedelta(days=2)).isoformat();end=(today+timedelta(days=14)).isoformat()
     result=copy.deepcopy(feed);groups=targets(roster,desired,feed,fid);client=client or Client(FEDERATIONS[fid][2])
-    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];errors=[];success=0;backups=[]
+    games={m['id']:copy.deepcopy(m) for m in feed['matches']};fresh={};failed=[];errors=[];success=0;backups=[];interrupted=False
     # Oldest unchecked teams first, including after a time-budget checkpoint.
     checked={p['id']:p.get('fixtures_checked_at') or '' for p in feed['players']}
     ordered=sorted(groups.values(),key=lambda owners:min(checked.get(p['id'],'') for p in owners))
@@ -141,7 +141,7 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
                 if public['id'] in {p['id'] for p in owners}:public['fixtures_checked_at']=stamp
             success+=1
             print(fid+' horarios: '+p['team']+' · '+str(len(scoped))+' partidos próximos',flush=True)
-        except IntakeYield:break
+        except IntakeYield:interrupted=True;break
         except Exception as error:
             failed.append(p['team_id']);errors.append({'team':p['team'],'error':str(error)[:140]})
             print('::warning::'+fid+' horarios '+p['team']+': '+str(error)[:140],flush=True)
@@ -165,7 +165,9 @@ def refresh_region(feed,roster,desired,fid,client=None,reader=read_calendar,cloc
             for key in ('status','score_home','score_away'):m[key]=old.get(key)
         games[m['id']]=merge_fixture(old,m,clock())
     meta=next(f for f in result['federations'] if f['id']==fid)
-    meta.update(fixtures_checked_at=clock(),fixtures_status=('backup' if backups else 'ok') if success==len(groups) and groups else 'partial' if success else 'error',fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors,fixtures_backup_groups=backups)
+    if not interrupted or success:
+        meta.update(fixtures_checked_at=clock(),fixtures_status=('backup' if backups else 'ok') if success==len(groups) and groups else 'partial' if success else 'error',fixtures_groups_checked=success,fixtures_groups_total=len(groups),fixtures_failed_groups=failed,fixtures_errors=errors,fixtures_backup_groups=backups)
+    meta['fixtures_interrupted']=interrupted
     if fid=='catalunya':
         meta['fixtures_primary_error']=getattr(client,'_fcf_primary_error',None)
     if success:meta['fixtures_updated_at']=clock()
@@ -183,15 +185,24 @@ def main(watch=False):
     try:
         order=sorted(['murcia','madrid','catalunya','valencia'],key=lambda fid:next((f.get('fixtures_checked_at') or '' for f in feed['federations'] if f['id']==fid),''))
         for fid in order:
+            previous_meta=copy.deepcopy(next(f for f in feed['federations'] if f['id']==fid))
             if fid=='valencia':
                 try:feed=refresh_valencia(feed,roster,desired)
                 except IntakeYield:break
                 except Exception as e:
                     meta=next(f for f in feed['federations'] if f['id']==fid);meta.update(fixtures_status='error',fixtures_checked_at=now(),fixtures_errors=[{'error':str(e)[:140]}])
-                if next(f for f in feed['federations'] if f['id']==fid).get('fixtures_status')!='ok':
+                if not next(f for f in feed['federations'] if f['id']==fid).get('fixtures_interrupted') and next(f for f in feed['federations'] if f['id']==fid).get('fixtures_status')!='ok':
                     from valencia_fixtures import backup
                     feed=backup(feed,roster,desired)
             else:feed=refresh_region(feed,roster,desired,fid)
+            meta=next(f for f in feed['federations'] if f['id']==fid)
+            if meta.get('fixtures_interrupted'):
+                # Cooperative handoff is not an outage. Keep completed source
+                # health and checkpoint actual match progress before yielding.
+                meta.clear();meta.update(previous_meta)
+                meta['fixtures_interrupted']=True
+                atomic_json(path,feed)
+                break
             atomic_json(path,feed)
         atomic_json(path,sync.apply_roster(feed,roster))
     finally:sync.REQUEST_GUARD=previous
