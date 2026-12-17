@@ -3,7 +3,7 @@ export const ZONES=['madrid','catalunya','murcia','valencia'];
 const clean=s=>String(s??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const nameKey=s=>clean(s).split(' ').sort().join(' ');
 export function regionForTerritory(value){
-  return ({madrid:'madrid',catalunya:'catalunya',cataluna:'catalunya',barcelona:'catalunya',murcia:'murcia',valencia:'valencia',alicante:'valencia','comunitat valenciana':'valencia','comunidad valenciana':'valencia'})[clean(value)]??null;
+  return ({madrid:'madrid',catalunya:'catalunya',cataluna:'catalunya',barcelona:'catalunya',murcia:'murcia',valencia:'valencia',alicante:'valencia',fede:'valencia','comunitat valenciana':'valencia','comunidad valenciana':'valencia'})[clean(value)]??null;
 }
 function label(value,required=false){
   if(value==null&&!required)return '';
@@ -54,10 +54,14 @@ export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(
   for(const entry of snapshot.players){
     let binding=state.links[entry.id],player=binding&&next.players.find(p=>p.id===binding.rfhf_id);
     if(binding&&!player){reviews.push({os_id:entry.id,reason:'missing_linked_player'});continue;}
+    // An explicit RFHF exclusion belongs to Antonio. Receiving an active OS
+    // entry must never silently undo it; reactivation clears this flag.
+    if(player?.tracking_excluded===true){player.active=false;player.inactive_reason='excluded';continue;}
     if(entry.state==='inactive'){
       // Only an explicit OS inactive state removes an OS-linked player.
       // Missing entries, failed reads and incomplete exports never mean a baja.
       if(player&&player.active!==false){player.active=false;counts.inactive++;}
+      if(player){player.inactive_reason='hundra_inactive';delete player.replaced_by;}
       continue;
     }
     if(!binding){
@@ -100,6 +104,7 @@ export function reconcileHundra(portfolio,privateState,input,{newId,at=new Date(
     if(entry.age_category&&player.age_category!==entry.age_category&&(!player.age_category||binding.age_category!==undefined&&binding.age_category!==entry.age_category)){player.age_category=entry.age_category;player._verification_revision=revision;}
     binding.age_category=entry.age_category??null;
     if(player.active===false){player.active=true;player._activation_revision=revision;player._verification_revision=revision;}
+    delete player.inactive_reason;delete player.replaced_by;
   }
   counts.review=reviews.length;
   state.generated_at=snapshot.generated_at;state.reviews=reviews;
@@ -148,7 +153,25 @@ export function approveNamedLinks(state,portfolio,snapshot,pairs,at=new Date()){
   next=approveLink(next,nextPortfolio,snapshot,{os_id:source.id,rfhf_id:target.id},at);
   // Correcting a placeholder/obsolete record retires it, preserving its ID,
   // sporting sources and history. Only an explicit owner pair can do this.
-  if(previous&&previous!==target.id){const old=nextPortfolio.players.find(p=>p.id===previous);if(old)old.active=false;}
+  if(previous&&previous!==target.id){const old=nextPortfolio.players.find(p=>p.id===previous);if(old){old.active=false;old.inactive_reason='superseded';old.replaced_by=target.id;}}
  }
  return {state:next,portfolio:nextPortfolio};
+}
+
+// Owner-only diagnostic projection. Never return private OS IDs or the raw
+// source snapshot. Missing source entries are reported, never made into bajas.
+export function auditHundra(portfolio,state){
+ const links=state?.links??{},source=state?.source_snapshot?.players??[];
+ const entries=new Map(source.map(p=>[p.id,p])),byPublic=new Map(Object.entries(links).map(([id,b])=>[b.rfhf_id,entries.get(id)]));
+ const rows=portfolio.players.map(p=>{
+  const entry=byPublic.get(p.id),linked=byPublic.has(p.id);
+  let state=entry?.state??(linked?'absent':'unlinked');
+  const mismatch=!p.tracking_excluded&&entry?.state==='active'&&(p.active===false||p.collaborator!==entry.collaborator||p.federation!==regionForTerritory(entry.territory));
+  return {id:p.id,name:p.name,active:p.active!==false,source_state:state,mismatch:Boolean(mismatch),
+   excluded:p.tracking_excluded===true,
+   ...(entry?.state==='active'?{source_team:reported(entry),source_collaborator:entry.collaborator}:{}),
+   ...(p.inactive_reason?{inactive_reason:p.inactive_reason}:{}),...(p.replaced_by?{replaced_by:p.replaced_by}:{})};
+ });
+ return {source_active:source.filter(p=>p.state==='active').length,linked_active:rows.filter(p=>p.source_state==='active').length,
+  unlinked_source:source.filter(p=>p.state==='active'&&!links[p.id]).length,rows};
 }

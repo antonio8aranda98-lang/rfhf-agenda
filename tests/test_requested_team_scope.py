@@ -1,0 +1,39 @@
+import sys,unittest
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from team_calendar import resolve
+
+class RequestedTeamScopeTests(unittest.TestCase):
+    def test_first_player_can_follow_team_before_registration_without_copying_member(self):
+        entry=dict(id='new',name='Nuevo Jugador Ejemplo',federation='madrid',collaborator='Demo',source='https://www.rffm.es/fichaequipo/123',age_category='juvenil')
+        class Public:
+            def next_props(self,url):
+                if 'fichaequipo' in url:return {'team':{'nombre_equipo':'CLUB DEMO B','categoria':'PREFERENTE JUVENIL','jugadores_equipo':[{'cod_jugador':'77'}]}}
+                return {'player':{'nombre_temporada':'2026-2027','codigo_temporada':'22','codigo_jugador':'77','nombre':'OTRO, JUGADOR',
+                    'competiciones_participa':[{'codequipo':'123','codigo_competicion':'2','codgrupo':'3','nombre_competicion':'PREFERENTE JUVENIL','nombre_grupo':'Grupo 1'}]}}
+        with patch('fixtures_refresh.madrid_calendar',return_value=[{'id':'game'}]):
+            result=resolve(entry,{'season':'2026-2027','players':[]},client=Public())
+        self.assertEqual(result['competition_id'],'2');self.assertEqual(result['registration_status'],'pending')
+        self.assertEqual(result['name'],entry['name']);self.assertNotIn('official_name',result);self.assertNotIn('player_id',result);self.assertNotIn('stats',result)
+
+    def test_unavailable_calendar_prevents_publication(self):
+        # A local team scope is insufficient without a current public calendar.
+        entry=dict(id='new',name='Nuevo Jugador',federation='madrid',source='https://www.rffm.es/fichaequipo/123')
+        roster={'season':'2026-2027','players':[dict(federation='madrid',team_id='123',team='CLUB',competition_id='2',group_id='3',season_id='22',competition_label='JUVENIL')]}
+        public=type('Public',(),{'next_props':lambda self,url:{'team':{'nombre_equipo':'CLUB','categoria':'JUVENIL'}}})()
+        with patch('fixtures_refresh.madrid_calendar',side_effect=ValueError('No calendar')):
+            with self.assertRaises(ValueError):resolve(entry,roster,client=public)
+
+class NearbyOfficialScheduleTests(unittest.TestCase):
+    def test_round_page_replaces_round_sunday_with_actual_saturday_without_act(self):
+        from official_sources import upcoming_calendar
+        from datetime import date
+        p={'provider':'ffcm','federation':'madrid'}
+        old=dict(id='stable',round=11,date='2026-12-20',time=None,home='CLUB A',away='CLUB B',status='time_pending',date_precision='round')
+        actual={**old,'id':'act-link','date':'2026-12-19','time':'12:00','status':'scheduled','venue':'Campo Demo'}
+        with patch('official_sources.calendar',return_value=([old],'Liga')),patch('official_sources.page',return_value='public schedule') as read,patch('official_sources.parse_round',return_value=[actual]):
+            games,_=upcoming_calendar(object(),p,date(2026,12,17))
+        self.assertEqual((games[0]['id'],games[0]['date'],games[0]['time']),('stable','2026-12-19','12:00'))
+        self.assertEqual(games[0]['date_precision'],'match')
+        self.assertIn('NFG_CmpJornada',read.call_args.args[1]);self.assertNotIn('NFG_CmpPartido',read.call_args.args[1])

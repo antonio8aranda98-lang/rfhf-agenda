@@ -326,6 +326,35 @@ def parse_team_calendar(html, player, source):
     return games,label
 
 
+def upcoming_calendar(client,player,today=None):
+    """Refresh public scheduling rows even when no match reports are requested.
+
+    Basic season calendars may contain only the Sunday allocated to a round.
+    The match-day page can already publish Saturday's actual kick-off instead.
+    """
+    from datetime import timedelta
+    from urllib.error import HTTPError
+    from sync import MADRID
+    games,label=calendar(client,player)
+    today=today or datetime.now(MADRID).date()
+    start=(today-timedelta(days=2)).isoformat();end=(today+timedelta(days=14)).isoformat()
+    rounds=sorted({m['round'] for m in games if start<=(m.get('date') or '')<=end and m.get('status')!='finished' and m.get('round') is not None})[:3]
+    for number in rounds:
+        if getattr(client,'_schedule_rounds_denied',False):break
+        try:
+            source=round_url(player['provider'],number,player)
+            refs=parse_round(page(client,source),player,number,source)
+            for game in games:
+                if game.get('round')!=number:continue
+                matching=[r for r in refs if norm(r['home'])==norm(game['home']) and norm(r['away'])==norm(game['away'])]
+                if len(matching)==1:
+                    key=game['id'];game.update(matching[0]);game['id']=key;game['date_precision']='match'
+        except HTTPError as error:
+            if error.code in (401,403,429):client._schedule_rounds_denied=True
+        except ValueError:pass
+    return games,label
+
+
 def sides_in_act(soup):
     return [d for d in soup.select('div.details') if d.select_one('.number') and any(h.get_text(' ',strip=True)=='Titulares' for h in d.select('h4,h5'))]
 

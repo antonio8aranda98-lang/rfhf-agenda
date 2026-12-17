@@ -15,9 +15,10 @@ async function read(value){
   if(!response||response.status()>=400)throw Error('Respuesta HTTP '+(response?.status()||'sin respuesta'));
   if(new URL(page.url()).hostname!==u.hostname)throw Error('Redirección fuera del host: '+new URL(page.url()).hostname);
   if(page.url().includes('/NLogin'))throw Error('La fuente requiere sesión');
-  if(/challenge|access denied|forbidden/i.test(await page.title()))throw Error('La fuente solicita una verificación');
+  if(/challenge|access denied|forbidden|request could not be satisfied/i.test(await page.title()))throw Error('La fuente solicita una verificación');
   if(fcf)await page.waitForSelector('h1',{timeout:10000});
   const html=await page.content();
+  if(/Request blocked\.|403 ERROR|Access Denied/i.test(html))throw Error('Respuesta HTTP 403: acceso denegado');
   if(Buffer.byteLength(html)>8000000||!/<h[2345]\b/i.test(html))throw Error('La fuente no entrega datos deportivos verificables');
   return html;
 }

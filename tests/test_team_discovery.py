@@ -160,5 +160,32 @@ class DiscoveryTests(unittest.TestCase):
         desired={**self.desired,'players':[{'id':'old','federation':'madrid'},ENTRY]}
         self.assertEqual(plan(desired,status,{'players':[]})['resolve_ids'],['demo'])
 
+    def test_known_foreign_publisher_expands_club_without_searching_wrong_federation(self):
+        source='https://www.ffcm.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=123'
+        club='https://www.ffcm.es/pnfg/NPcd/NFG_VerClub?cod_primaria=1000118&codigo_club=99'
+        raw=FakeClient();raw.cache[source]='<a href="NFG_VerClub?cod_primaria=1000118&codigo_club=99">Club</a>'
+        newsource=source.replace('Equipo=123','Equipo=456')
+        raw.cache[club]='<table><tr><td><a href="'+newsource+'">CLUB EJEMPLO B</a></td><td>PREFERENTE JUVENIL</td></tr></table>'
+        known={**CANDIDATE,'source':source,'source_request':source,'provider':'ffcm','federation':'madrid','id':'known','team_id':'ffcm-123'}
+        roster={**self.roster,'players':[known]};finder=TeamDiscovery({'madrid':FakeClient()})
+        with patch('official_sources.client_for',return_value=raw):
+            candidates=finder.other_publishers(ENTRY,roster,self.desired,finder.client('madrid'))
+        self.assertEqual([x['source'] for x in candidates],[newsource])
+        self.assertEqual(finder.client('madrid').calls,[])
+        self.assertEqual(finder.catalog(ENTRY,roster,self.desired)[0]['source'],source)
+
+    def test_unique_requested_team_calendar_does_not_invent_player_membership(self):
+        def absent(*args,**kwargs):raise ValueError('No se identifica un único jugador')
+        provisional={**ENTRY,'team':CANDIDATE['team'],'team_id':'123','registration_status':'pending','source':SOURCE}
+        with patch('team_calendar.resolve',return_value=provisional):
+            updated,status=reconcile(self.roster,self.desired,resolver=absent,discovery=Directory())
+        self.assertEqual(updated['players'][0]['id'],'demo')
+        self.assertNotIn('player_id',updated['players'][0])
+        self.assertEqual(status['players'][0]['state'],'pending')
+        self.assertTrue(status['players'][0]['calendar_available'])
+        with patch('team_calendar.resolve',side_effect=AssertionError('Ambiguous team cannot use fallback')):
+            updated,status=reconcile(self.roster,self.desired,resolver=absent,discovery=Directory([CANDIDATE,{**CANDIDATE,'source':SOURCE+'4'}]))
+        self.assertEqual(updated['players'],[])
+
 
 if __name__=='__main__':unittest.main()
