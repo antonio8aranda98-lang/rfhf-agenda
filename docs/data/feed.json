@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T21:31:40+00:00",
+  "generated_at": "2026-12-18T21:46:30+00:00",
   "season": "2026-2027",
   "registry_revision": 61,
   "federations": [
@@ -675,9 +675,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-18T21:18:15+00:00",
-          "calendars_read": 66,
-          "calendars_reused": 2,
+          "planned_at": "2026-12-18T21:46:30+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 68,
           "next_check_at": "2026-12-18T22:18:19+00:00"
         }
       }
@@ -901,7 +901,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-18T21:17:15+00:00",
+          "planned_at": "2026-12-18T21:46:29+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-19T01:31:02+00:00"
@@ -1024,9 +1024,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-18T21:17:16+00:00",
-          "calendars_read": 8,
-          "calendars_reused": 1,
+          "planned_at": "2026-12-18T21:46:29+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 9,
           "next_check_at": "2026-12-18T22:17:27+00:00"
         }
       }
@@ -1044,7 +1044,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-18T20:31:32+00:00",
-      "fixtures_checked_at": "2026-12-18T21:20:00+00:00",
+      "fixtures_checked_at": "2026-12-18T21:19:19+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1413,7 +1413,7 @@
             "failures": 0,
             "last_attempt_at": "2026-12-18T21:19:33+00:00",
             "last_success_at": "2026-12-18T21:19:33+00:00",
-            "next_check_at": "2026-12-18T22:19:33+00:00"
+            "next_check_at": "2026-12-18T21:49:33+00:00"
           },
           "3a396dbd7569fb09cffd9a35": {
             "members": {
@@ -1612,16 +1612,16 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-18T21:19:18+00:00",
+          "planned_at": "2026-12-18T21:46:30+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-19T01:31:32+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-18T21:19:18+00:00",
-          "calendars_read": 33,
-          "calendars_reused": 0,
-          "next_check_at": "2026-12-18T21:49:58+00:00"
+          "planned_at": "2026-12-18T21:46:30+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 33,
+          "next_check_at": "2026-12-18T21:49:33+00:00"
         }
       }
     }
