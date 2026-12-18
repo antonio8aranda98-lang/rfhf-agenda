@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-18T11:18:49+00:00",
-  "feed_generated_at": "2026-12-18T11:18:49+00:00",
+  "checked_at": "2026-12-18T11:31:45+00:00",
+  "feed_generated_at": "2026-12-18T11:31:44+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
     "registry": "success",
-    "fixtures": "success",
+    "fixtures": "skipped",
     "stats": "deferred"
   },
-  "players": 152,
-  "matches": 3649,
+  "players": 151,
+  "matches": 3619,
   "warnings": [
     "catalunya: calendario pendiente de reconfirmar",
     "valencia: calendario de respaldo; actas oficiales pendientes"

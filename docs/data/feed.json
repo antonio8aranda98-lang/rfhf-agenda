@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T11:18:49+00:00",
+  "generated_at": "2026-12-18T11:31:44+00:00",
   "season": "2026-2027",
-  "registry_revision": 59,
+  "registry_revision": 60,
   "federations": [
     {
       "id": "madrid",
@@ -6548,49 +6548,6 @@
       "calendar_complete": true
     },
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
-      "name": "Hugo Andres Ruiz Rojas",
-      "federation": "madrid",
-      "collaborator": "Sergio Martin",
-      "team": "SP. CABANILLAS \"B\"",
-      "competition_label": "PRIMERA AUTONOMICA, GRUPO 4",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "provider": "ffcm",
-      "stats_attempted_at": "2026-12-18T09:31:14+00:00",
-      "fixtures_checked_at": "2026-12-18T11:03:00+00:00",
-      "team_id": "ffcm-33164",
-      "age_category": "senior",
-      "team_age_category": "senior",
-      "source_acronym": "FFCM",
-      "official_adapter_version": 2,
-      "registration_status": "pending",
-      "stats": {
-        "team_played": 14,
-        "called_up": null,
-        "starts": null,
-        "bench": null,
-        "minutes": null,
-        "goals": null,
-        "played": null,
-        "assists": null,
-        "yellow": null,
-        "red": null
-      },
-      "logo": null,
-      "stats_note": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "coverage": {
-        "team_played": 14,
-        "acts_checked": 0,
-        "minutes_checked": 0,
-        "minutes_method": "Tiempo reglamentario según acta; no incluye añadido.",
-        "confirmed": {},
-        "field_checked": {},
-        "calendar_complete": true
-      },
-      "calendar_complete": true
-    },
-    {
       "id": "p-caa0133b-9b5f-4165-961a-2349bf6e02e5",
       "name": "Angel Hernan Sanz Varela",
       "federation": "madrid",
@@ -11897,45 +11854,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-1-C-D-JADRAQUE-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. JADRAQUE",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-09-12",
-      "time": "18:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Campo Municipal Valdituero - Jadraque (Hierba)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 1,
-      "score_away": 1,
-      "round": 1,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "valencia-26476315",
       "federation": "valencia",
       "player_ids": [
@@ -15321,45 +15239,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-2-SP-CABANILLAS-B-E-F-B-JESUS-DE-LA-OSSA",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "E.F.B. JESUS DE LA OSSA",
-      "date": "2026-09-19",
-      "time": "16:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 4,
-      "score_away": 1,
-      "round": 2,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -23697,45 +23576,6 @@
       "is_internal_matchup": true
     },
     {
-      "id": "madrid-ffcm-22916208-3-SP-CABANILLAS-B-A-C-D-M-HORCHE",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "A.C.D.M. HORCHE",
-      "date": "2026-09-27",
-      "time": "16:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": "https://ffcm.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000255_ACDM%20HORCHE.jpg",
-      "score_home": 0,
-      "score_away": 0,
-      "round": 3,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "catalunya-4194142",
       "federation": "catalunya",
       "player_ids": [
@@ -25817,45 +25657,6 @@
       "away_player_ids": [
         "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c"
       ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-4-SP-CABANILLAS-B-A-D-HOGAR-ALCARRENO",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "A.D. HOGAR ALCARREÑO",
-      "date": "2026-10-03",
-      "time": "16:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 4,
-      "score_away": 1,
-      "round": 4,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
       "is_internal_matchup": false
     },
     {
@@ -31826,45 +31627,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-d31e3297-f329-4af6-a3ef-04b33c70887e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-5-C-D-YUNQUERA-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. YUNQUERA",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-10-10",
-      "time": "16:30",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "El Jaenal - Yunquera de Henares. (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 0,
-      "score_away": 1,
-      "round": 5,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
       ],
       "is_internal_matchup": false
     },
@@ -39642,45 +39404,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-6-SP-CABANILLAS-B-C-D-SAGRENO",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. SAGREÑO",
-      "date": "2026-10-18",
-      "time": "16:30",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 0,
-      "score_away": 3,
-      "round": 6,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "catalunya-4107576",
       "federation": "catalunya",
       "player_ids": [
@@ -42947,45 +42670,6 @@
         "p-b5b862b3-35b6-4a3b-87bc-602409f340f8"
       ],
       "is_internal_matchup": true
-    },
-    {
-      "id": "madrid-ffcm-22916208-7-ALMOGUERA-C-F-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "ALMOGUERA C.F.",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-10-24",
-      "time": "17:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Campo Mirabueno - Almoguera (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 2,
-      "score_away": 1,
-      "round": 7,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
     },
     {
       "id": "murcia-14472340-7",
@@ -51487,45 +51171,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-8-SP-CABANILLAS-B-A-D-SESENA-C-F",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "A.D. SESEÑA C.F.",
-      "date": "2026-11-01",
-      "time": "17:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 4,
-      "score_away": 0,
-      "round": 8,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-frf-21959329-9-LA-CALZADA-SAN-MARCIAL",
       "federation": "madrid",
       "player_ids": [
@@ -57391,45 +57036,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-9-C-D-A-D-YELES-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. A.D. YELES",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-11-08",
-      "time": "16:30",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal - Yeles (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 1,
-      "score_away": 1,
-      "round": 9,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-frf-21959329-10-PRADEJON-LA-CALZADA",
       "federation": "madrid",
       "player_ids": [
@@ -61915,45 +61521,6 @@
       "is_internal_matchup": true
     },
     {
-      "id": "madrid-ffcm-22916208-10-SP-CABANILLAS-B-C-D-CEDILLO-DEL-CONDADO",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. CEDILLO DEL CONDADO",
-      "date": "2026-11-15",
-      "time": "12:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 1,
-      "score_away": 0,
-      "round": 10,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "murcia-14449902-7",
       "federation": "murcia",
       "player_ids": [
@@ -64049,8 +63616,7 @@
       "id": "madrid-ffcm-23077218-7-SP-CABANILLAS-B-C-D-GUADALAJARA-C",
       "federation": "madrid",
       "player_ids": [
-        "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
+        "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527"
       ],
       "home": "SP. CABANILLAS \"B\"",
       "away": "C.D. GUADALAJARA \"C\"",
@@ -64092,13 +63658,11 @@
       },
       "updated_at": "2026-12-16T06:09:14+00:00",
       "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
+      "home_player_ids": [],
       "away_player_ids": [
         "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527"
       ],
-      "is_internal_matchup": true
+      "is_internal_matchup": false
     },
     {
       "id": "madrid-rfcylf-24218970-10-C-D-CLARET-B-C-D-QUINTANAR-PALACIO-B",
@@ -69608,45 +69172,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-11-F-C-ANOVER-DE-TAJO-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "F.C. AÑOVER DE TAJO",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-11-22",
-      "time": "16:30",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal - Añover Tajo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 4,
-      "score_away": 2,
-      "round": 11,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-frf-21959329-12-LA-CALZADA-OYONESA",
       "federation": "madrid",
       "player_ids": [
@@ -75033,45 +74558,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-12-SP-CABANILLAS-B-YEPES-C-F",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "YEPES C.F.",
-      "date": "2026-11-29",
-      "time": "16:30",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Blas (anexo 1) / Cabanillas del Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 3,
-      "score_away": 2,
-      "round": 12,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "murcia-14472340-12",
       "federation": "murcia",
       "player_ids": [
@@ -79672,45 +79158,6 @@
         "p-8331d66f-11f8-46a2-ba70-e1b577dfb24b"
       ],
       "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-13-C-D-AZUQUECA-SAD-B-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. AZUQUECA SAD \"B\"",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-12-12",
-      "time": "18:00",
-      "status": "finished",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Miguel (campo 2)  (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": 1,
-      "score_away": 1,
-      "round": 13,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
       "is_internal_matchup": false
     },
     {
@@ -86722,48 +86169,6 @@
       "participation_source": {}
     },
     {
-      "id": "madrid-ffcm-22916208-14-C-D-UGENA-E-F-M-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. UGENA E.F.M.",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2026-12-19",
-      "time": "18:45",
-      "status": "scheduled",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Campo Municipal Guillermo Díaz - Ugena (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 14,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "home_team_id": null,
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-18T11:03:50+00:00",
-      "schedule_status": "ok",
-      "updated_at": "2026-12-18T11:03:50+00:00",
-      "participation_checked_at": {},
-      "participation_attempted_at": {},
-      "participation_source": {}
-    },
-    {
       "id": "catalunya-4107640",
       "federation": "catalunya",
       "player_ids": [
@@ -90988,45 +90393,6 @@
       "away_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
       ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-15-SP-CABANILLAS-B-C-D-OPTENSE",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. OPTENSE",
-      "date": "2027-01-10",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 15,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
       "is_internal_matchup": false
     },
     {
@@ -95513,45 +94879,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-16-SP-CABANILLAS-B-C-D-JADRAQUE",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. JADRAQUE",
-      "date": "2027-01-17",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 16,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-13-C-D-SIGUENZA-B-C-D-GUADALAJARA-C",
       "federation": "madrid",
       "player_ids": [
@@ -99866,45 +99193,6 @@
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
       ],
       "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-17-E-F-B-JESUS-DE-LA-OSSA-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "E.F.B. JESUS DE LA OSSA",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-01-24",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "San Isidro - Tarancon (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 17,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
       "is_internal_matchup": false
     },
     {
@@ -104270,45 +103558,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-18-A-C-D-M-HORCHE-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "A.C.D.M. HORCHE",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-01-31",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Pendiente de asignar",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://ffcm.filesnovanet.es/pnfg/pimg/Equipos/00100_0000000255_ACDM%20HORCHE.jpg",
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 18,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
       ],
       "is_internal_matchup": false
     },
@@ -112456,45 +111705,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-19-A-D-HOGAR-ALCARRENO-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "A.D. HOGAR ALCARREÑO",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-02-14",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Fuente de la Niña (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 19,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-16-C-D-GUADALAJARA-C-DESCANSA",
       "federation": "madrid",
       "player_ids": [
@@ -116482,45 +115692,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-20-SP-CABANILLAS-B-C-D-YUNQUERA",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. YUNQUERA",
-      "date": "2027-02-21",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 20,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -121010,45 +120181,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-21-C-D-SAGRENO-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. SAGREÑO",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-02-28",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Manuel Ferrer - Yuncler (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 21,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-18-C-D-GUADALAJARA-C-C-D-SALESIANOS-GUADALAJARA",
       "federation": "madrid",
       "player_ids": [
@@ -125408,45 +124540,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-22-SP-CABANILLAS-B-ALMOGUERA-C-F",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "ALMOGUERA C.F.",
-      "date": "2027-03-07",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 22,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-19-C-D-TORREJON-DEL-REY-C-D-GUADALAJARA-C",
       "federation": "madrid",
       "player_ids": [
@@ -129699,50 +128792,10 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-23-A-D-SESENA-C-F-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "A.D. SESEÑA C.F.",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-03-14",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Estadio Fernando Jiménez Serrano (El Quiñón-Seseña) (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 23,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-20-C-D-GUADALAJARA-C-SP-CABANILLAS-B",
       "federation": "madrid",
       "player_ids": [
-        "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
+        "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527"
       ],
       "home": "C.D. GUADALAJARA \"C\"",
       "away": "SP. CABANILLAS \"B\"",
@@ -129774,10 +128827,8 @@
       "home_player_ids": [
         "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527"
       ],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": true
+      "away_player_ids": [],
+      "is_internal_matchup": false
     },
     {
       "id": "madrid-frf-21959329-26-COMILLAS-ALFARO",
@@ -133106,45 +132157,6 @@
       "away_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
       ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-24-SP-CABANILLAS-B-C-D-A-D-YELES",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. A.D. YELES",
-      "date": "2027-03-21",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 24,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
       "is_internal_matchup": false
     },
     {
@@ -137754,45 +136766,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-25-C-D-CEDILLO-DEL-CONDADO-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. CEDILLO DEL CONDADO",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-04-04",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Complejo Cidello - Cedillo del Condado (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 25,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-21-RAYO-ARRIACENSE-A-C-D-GUADALAJARA-C",
       "federation": "madrid",
       "player_ids": [
@@ -142045,45 +141018,6 @@
       "away_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
       ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-26-SP-CABANILLAS-B-F-C-ANOVER-DE-TAJO",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "F.C. AÑOVER DE TAJO",
-      "date": "2027-04-11",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 26,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
       "is_internal_matchup": false
     },
     {
@@ -146463,45 +145397,6 @@
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
       ],
       "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-27-YEPES-C-F-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "YEPES C.F.",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-04-18",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Nuevo Campo de Futbol - Yepes (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 27,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
       "is_internal_matchup": false
     },
     {
@@ -150939,45 +149834,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-28-SP-CABANILLAS-B-C-D-AZUQUECA-SAD-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. AZUQUECA SAD \"B\"",
-      "date": "2027-04-25",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 28,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-24-C-D-GUADALAJARA-C-C-D-MARCHAMALO-B",
       "federation": "madrid",
       "player_ids": [
@@ -155384,45 +154240,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-ffcm-22916208-29-SP-CABANILLAS-B-C-D-UGENA-E-F-M",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "SP. CABANILLAS \"B\"",
-      "away": "C.D. UGENA E.F.M.",
-      "date": "2027-05-02",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "Municipal Ramiro Almendros - Cabanillas Campo (Césped Art)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 29,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "home_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-25-DINAMO-GUADALAJARA-A-C-D-GUADALAJARA-C",
       "federation": "madrid",
       "player_ids": [
@@ -159735,45 +158552,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-ffcm-22916208-30-C-D-OPTENSE-SP-CABANILLAS-B",
-      "federation": "madrid",
-      "player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
-      ],
-      "home": "C.D. OPTENSE",
-      "away": "SP. CABANILLAS \"B\"",
-      "date": "2027-05-09",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
-      "venue": "La Chopera - Huete (Tierra)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": null,
-      "away_logo": null,
-      "score_home": null,
-      "score_away": null,
-      "round": 30,
-      "competition_id": null,
-      "group_id": null,
-      "season": "2026-2027",
-      "participation": {},
-      "provider": "ffcm",
-      "date_precision": "match",
-      "away_team_id": "ffcm-33164",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-18T09:31:17+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc"
       ],
       "is_internal_matchup": false
     },

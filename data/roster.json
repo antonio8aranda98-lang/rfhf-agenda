@@ -3088,7 +3088,7 @@
       "collaborator": "Sergio Martin",
       "age_category": "senior",
       "registration_status": "pending",
-      "active": true,
+      "active": false,
       "official_adapter_version": 2,
       "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916204&codgrupo=22916208&codtemporada=22&CDetalle=1",
       "competition_label": "PRIMERA AUTONOMICA, GRUPO 4",
@@ -3168,5 +3168,5 @@
       "identity_revision": 52
     }
   ],
-  "registry_revision": 59
+  "registry_revision": 60
 }
