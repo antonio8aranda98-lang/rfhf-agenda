@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T13:24:16+00:00",
-  "feed_generated_at": "2026-12-19T13:24:16+00:00",
+  "checked_at": "2026-12-19T13:32:15+00:00",
+  "feed_generated_at": "2026-12-19T13:32:14+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
@@ -30,12 +30,12 @@
     {
       "id": "catalunya",
       "last_success": "2026-12-04T22:22:40+00:00",
-      "fixtures_checked_at": "2026-12-19T13:17:31+00:00",
+      "fixtures_checked_at": "2026-12-19T13:32:13+00:00",
       "fixtures_status": "error",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 13,
       "fixtures_last_success": "2026-12-10T11:49:31+00:00",
-      "fixtures_wana_retry_after": "2026-12-19T13:22:25.038629+00:00"
+      "fixtures_wana_retry_after": "2026-12-19T13:36:50.155053+00:00"
     },
     {
       "id": "murcia",
@@ -50,7 +50,7 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-19T14:16:20+00:00",
-      "fixtures_checked_at": "2026-12-19T13:17:12+00:00",
+      "fixtures_checked_at": "2026-12-19T11:33:02+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
