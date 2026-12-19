@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-19T19:47:03+00:00",
-  "feed_generated_at": "2026-12-19T19:47:03+00:00",
+  "checked_at": "2026-12-19T20:03:31+00:00",
+  "feed_generated_at": "2026-12-19T20:03:30+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
     "registry": "success",
-    "fixtures": "skipped",
+    "fixtures": "success",
     "stats": "deferred"
   },
   "players": 151,
@@ -21,7 +21,7 @@
     {
       "id": "madrid",
       "last_success": "2026-12-08T11:05:49+00:00",
-      "fixtures_checked_at": "2026-12-19T19:33:22+00:00",
+      "fixtures_checked_at": "2026-12-19T20:02:46+00:00",
       "fixtures_status": "partial",
       "fixtures_groups_checked": 66,
       "fixtures_groups_total": 68,
@@ -30,17 +30,17 @@
     {
       "id": "catalunya",
       "last_success": "2026-12-04T22:22:40+00:00",
-      "fixtures_checked_at": "2026-12-19T19:34:02+00:00",
+      "fixtures_checked_at": "2026-12-19T20:03:01+00:00",
       "fixtures_status": "partial",
-      "fixtures_groups_checked": 9,
+      "fixtures_groups_checked": 10,
       "fixtures_groups_total": 13,
       "fixtures_last_success": "2026-12-10T11:49:31+00:00",
-      "fixtures_wana_retry_after": "2026-12-19T19:38:24.077933+00:00"
+      "fixtures_wana_retry_after": "2026-12-19T20:07:56.594043+00:00"
     },
     {
       "id": "murcia",
       "last_success": "2026-11-18T11:29:31+00:00",
-      "fixtures_checked_at": "2026-12-19T19:35:35+00:00",
+      "fixtures_checked_at": "2026-12-19T20:03:30+00:00",
       "fixtures_status": "partial",
       "fixtures_groups_checked": 8,
       "fixtures_groups_total": 9,
@@ -50,11 +50,11 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-19T20:16:40+00:00",
-      "fixtures_checked_at": "2026-12-19T19:34:21+00:00",
+      "fixtures_checked_at": "2026-12-19T20:03:04+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_last_success": "2026-12-19T19:34:21+00:00"
+      "fixtures_last_success": "2026-12-19T20:03:04+00:00"
     }
   ]
 }
