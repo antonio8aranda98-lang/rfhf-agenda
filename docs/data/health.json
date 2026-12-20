@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-20T00:53:18+00:00",
-  "feed_generated_at": "2026-12-20T00:53:18+00:00",
+  "checked_at": "2026-12-20T01:01:29+00:00",
+  "feed_generated_at": "2026-12-20T01:01:29+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
     "registry": "success",
-    "fixtures": "skipped",
+    "fixtures": "success",
     "stats": "deferred"
   },
   "players": 151,
@@ -21,7 +21,7 @@
     {
       "id": "madrid",
       "last_success": "2026-12-08T11:05:49+00:00",
-      "fixtures_checked_at": "2026-12-20T00:47:14+00:00",
+      "fixtures_checked_at": "2026-12-20T01:01:29+00:00",
       "fixtures_status": "partial",
       "fixtures_groups_checked": 65,
       "fixtures_groups_total": 68,
@@ -50,11 +50,11 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-20T01:33:58+00:00",
-      "fixtures_checked_at": "2026-12-19T18:57:09+00:00",
+      "fixtures_checked_at": "2026-12-20T01:01:26+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_last_success": "2026-12-20T00:34:10+00:00"
+      "fixtures_last_success": "2026-12-20T01:01:26+00:00"
     }
   ]
 }
