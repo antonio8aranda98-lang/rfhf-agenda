@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T05:56:29+00:00",
+  "generated_at": "2026-12-20T06:03:33+00:00",
   "season": "2026-2027",
   "registry_revision": 61,
   "federations": [
@@ -16,14 +16,14 @@
       "failed_players": [
         "p-4cdaa4af-82f2-4025-b34e-574c80a10f9f"
       ],
-      "fixtures_checked_at": "2026-12-20T05:55:48+00:00",
+      "fixtures_checked_at": "2026-12-20T06:03:23+00:00",
       "fixtures_status": "ok",
       "fixtures_groups_checked": 68,
       "fixtures_groups_total": 68,
       "fixtures_failed_groups": [],
       "fixtures_errors": [],
-      "fixtures_updated_at": "2026-12-20T05:55:48+00:00",
-      "fixtures_last_success": "2026-12-20T05:55:48+00:00",
+      "fixtures_updated_at": "2026-12-20T06:03:23+00:00",
+      "fixtures_last_success": "2026-12-20T06:03:23+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
       "fixtures_refresh_plan": {
@@ -558,9 +558,9 @@
               "p-7d9db757-0ff4-4832-8e47-1861287d0b0f": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-20T05:31:08+00:00",
-            "last_success_at": "2026-12-20T05:31:08+00:00",
-            "next_check_at": "2026-12-20T06:01:08+00:00"
+            "last_attempt_at": "2026-12-20T06:03:23+00:00",
+            "last_success_at": "2026-12-20T06:03:23+00:00",
+            "next_check_at": "2026-12-20T06:33:23+00:00"
           },
           "90f6ccb35cb78180bc4c3e96": {
             "members": {
@@ -675,10 +675,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T05:55:23+00:00",
-          "calendars_read": 33,
-          "calendars_reused": 35,
-          "next_check_at": "2026-12-20T06:01:08+00:00"
+          "planned_at": "2026-12-20T06:03:22+00:00",
+          "calendars_read": 1,
+          "calendars_reused": 67,
+          "next_check_at": "2026-12-20T06:25:31+00:00"
         }
       }
     },
@@ -930,7 +930,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T05:55:48+00:00",
+          "planned_at": "2026-12-20T06:03:17+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-20T06:16:39+00:00"
@@ -954,14 +954,14 @@
         "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
         "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83"
       ],
-      "fixtures_checked_at": "2026-12-20T05:56:29+00:00",
+      "fixtures_checked_at": "2026-12-20T06:03:33+00:00",
       "fixtures_status": "ok",
       "fixtures_groups_checked": 9,
       "fixtures_groups_total": 9,
       "fixtures_failed_groups": [],
       "fixtures_errors": [],
-      "fixtures_updated_at": "2026-12-20T05:56:29+00:00",
-      "fixtures_last_success": "2026-12-20T05:56:29+00:00",
+      "fixtures_updated_at": "2026-12-20T06:03:33+00:00",
+      "fixtures_last_success": "2026-12-20T06:03:33+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
       "fixtures_refresh_plan": {
@@ -1027,9 +1027,9 @@
               "p-a7f65893-119e-475d-87f0-28a139edc33d": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-20T05:31:37+00:00",
-            "last_success_at": "2026-12-20T05:31:37+00:00",
-            "next_check_at": "2026-12-20T06:01:37+00:00"
+            "last_attempt_at": "2026-12-20T06:03:33+00:00",
+            "last_success_at": "2026-12-20T06:03:33+00:00",
+            "next_check_at": "2026-12-20T06:33:33+00:00"
           },
           "56fb26d419867db6cd9791be": {
             "members": {
@@ -1053,10 +1053,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T05:55:48+00:00",
-          "calendars_read": 6,
-          "calendars_reused": 3,
-          "next_check_at": "2026-12-20T06:01:37+00:00"
+          "planned_at": "2026-12-20T06:03:24+00:00",
+          "calendars_read": 1,
+          "calendars_reused": 8,
+          "next_check_at": "2026-12-20T06:26:21+00:00"
         }
       }
     },
@@ -1073,7 +1073,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-20T06:55:12+00:00",
-      "fixtures_checked_at": "2026-12-20T05:55:22+00:00",
+      "fixtures_checked_at": "2026-12-20T06:03:22+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431548",
@@ -1103,8 +1103,8 @@
       ],
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_updated_at": "2026-12-20T05:55:22+00:00",
-      "fixtures_last_success": "2026-12-20T05:55:22+00:00",
+      "fixtures_updated_at": "2026-12-20T06:03:22+00:00",
+      "fixtures_last_success": "2026-12-20T06:03:22+00:00",
       "fixtures_errors": [
         {
           "group": "905431548",
@@ -1383,9 +1383,9 @@
               "p-49513978-5e9a-460f-941a-fbca921333c7": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-20T00:02:57+00:00",
-            "last_success_at": "2026-12-20T00:02:57+00:00",
-            "next_check_at": "2026-12-20T06:02:57+00:00"
+            "last_attempt_at": "2026-12-20T06:03:19+00:00",
+            "last_success_at": "2026-12-20T06:03:19+00:00",
+            "next_check_at": "2026-12-20T12:03:19+00:00"
           },
           "0af1962d10b080daa9a08d4d": {
             "members": {
@@ -1458,9 +1458,9 @@
               "p-17c0205a-e138-40a1-bd73-de4bbfa284b5": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-20T00:03:00+00:00",
-            "last_success_at": "2026-12-20T00:03:00+00:00",
-            "next_check_at": "2026-12-20T06:03:00+00:00"
+            "last_attempt_at": "2026-12-20T06:03:20+00:00",
+            "last_success_at": "2026-12-20T06:03:20+00:00",
+            "next_check_at": "2026-12-20T12:03:20+00:00"
           },
           "721958066eed43c767dcc7d1": {
             "members": {
@@ -1570,9 +1570,9 @@
               "p-a8bea594-70c1-4ce7-9536-9e28e70d3f7d": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-20T00:03:07+00:00",
-            "last_success_at": "2026-12-20T00:03:07+00:00",
-            "next_check_at": "2026-12-20T06:03:07+00:00"
+            "last_attempt_at": "2026-12-20T06:03:22+00:00",
+            "last_success_at": "2026-12-20T06:03:22+00:00",
+            "next_check_at": "2026-12-20T12:03:22+00:00"
           },
           "bcf0c661c2ba7683e82e4356": {
             "members": {
@@ -1641,16 +1641,16 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-20T05:55:09+00:00",
-          "calendars_read": 1,
-          "calendars_reused": 1,
+          "planned_at": "2026-12-20T06:03:17+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 24,
           "next_check_at": "2026-12-20T06:55:12+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-20T05:55:12+00:00",
-          "calendars_read": 14,
-          "calendars_reused": 19,
-          "next_check_at": "2026-12-20T06:02:57+00:00"
+          "planned_at": "2026-12-20T06:03:17+00:00",
+          "calendars_read": 3,
+          "calendars_reused": 30,
+          "next_check_at": "2026-12-20T06:25:14+00:00"
         }
       }
     }
@@ -6247,7 +6247,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-20T05:31:08+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:23+00:00"
     },
     {
       "id": "p-85788fbf-28ec-422a-bb16-b627987f3fb4",
@@ -7695,7 +7695,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-20T05:31:37+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:33+00:00"
     },
     {
       "id": "iker-piqueras-mora",
@@ -8374,7 +8374,7 @@
       },
       "secondary_stats": null,
       "calendar_complete": false,
-      "fixtures_checked_at": "2026-12-20T00:03:07+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:22+00:00"
     },
     {
       "id": "p-fb80c8cc-c288-4c04-bdb9-b513de81b860",
@@ -8544,7 +8544,7 @@
       },
       "secondary_stats": null,
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-20T00:03:00+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:20+00:00"
     },
     {
       "id": "p-f6d34d3c-e46c-43e8-8224-97a2b67dac81",
@@ -9113,7 +9113,7 @@
       },
       "secondary_stats": null,
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-20T00:02:57+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:19+00:00"
     },
     {
       "id": "p-46a95a14-de56-43c3-b119-3d0f567ef0f5",
@@ -10309,7 +10309,7 @@
       },
       "secondary_stats": null,
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-20T00:02:57+00:00"
+      "fixtures_checked_at": "2026-12-20T06:03:19+00:00"
     },
     {
       "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
@@ -88171,9 +88171,9 @@
       ],
       "away_player_ids": [],
       "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-20T05:31:37+00:00",
+      "schedule_checked_at": "2026-12-20T06:03:33+00:00",
       "schedule_status": "ok",
-      "updated_at": "2026-12-20T05:31:37+00:00",
+      "updated_at": "2026-12-20T06:03:33+00:00",
       "participation_checked_at": {},
       "participation_attempted_at": {},
       "participation_source": {}
@@ -88389,9 +88389,9 @@
       ],
       "away_player_ids": [],
       "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-20T05:31:08+00:00",
+      "schedule_checked_at": "2026-12-20T06:03:23+00:00",
       "schedule_status": "ok",
-      "updated_at": "2026-12-20T05:31:08+00:00",
+      "updated_at": "2026-12-20T06:03:23+00:00",
       "participation_checked_at": {},
       "participation_attempted_at": {},
       "participation_source": {}
