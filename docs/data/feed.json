@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T22:19:56+00:00",
+  "generated_at": "2026-12-20T22:31:16+00:00",
   "season": "2026-2027",
   "registry_revision": 61,
   "federations": [
@@ -689,9 +689,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T22:18:18+00:00",
-          "calendars_read": 27,
-          "calendars_reused": 41,
+          "planned_at": "2026-12-20T22:31:16+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 68,
           "next_check_at": "2026-12-20T22:48:52+00:00"
         }
       }
@@ -889,9 +889,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T22:17:52+00:00",
-          "calendars_read": 5,
-          "calendars_reused": 8,
+          "planned_at": "2026-12-20T22:31:16+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 13,
           "next_check_at": "2026-12-20T23:17:53+00:00"
         }
       }
@@ -1024,9 +1024,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-20T22:16:15+00:00",
-          "calendars_read": 2,
-          "calendars_reused": 7,
+          "planned_at": "2026-12-20T22:31:15+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 9,
           "next_check_at": "2026-12-20T22:47:41+00:00"
         }
       }
@@ -1044,7 +1044,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-20T23:18:06+00:00",
-      "fixtures_checked_at": "2026-12-20T22:18:18+00:00",
+      "fixtures_checked_at": "2026-12-20T16:47:27+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1612,15 +1612,15 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-20T22:18:04+00:00",
-          "calendars_read": 1,
-          "calendars_reused": 0,
+          "planned_at": "2026-12-20T22:31:16+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 24,
           "next_check_at": "2026-12-20T23:18:06+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-20T22:18:06+00:00",
-          "calendars_read": 7,
-          "calendars_reused": 26,
+          "planned_at": "2026-12-20T22:31:16+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 33,
           "next_check_at": "2026-12-20T22:47:27+00:00"
         }
       }
