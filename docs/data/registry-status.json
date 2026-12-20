@@ -2,14 +2,29 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 61,
-  "checked_at": "2026-12-20T22:02:31+00:00",
+  "checked_at": "2026-12-20T22:45:47+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
       "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-20T22:02:31+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
+      "checked_at": "2026-12-20T22:45:41+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-20T22:45:53+00:00"
+    },
+    {
+      "id": "p-caa0133b-9b5f-4165-961a-2349bf6e02e5",
+      "state": "pending",
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
+      "checked_at": "2026-12-20T22:45:47+00:00",
+      "control_fingerprint": "25129503adf8ef05ba7bf5d8c16de1ed146a99beba59a6831df53d82778801c4",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-20T22:45:51+00:00"
     },
     {
       "id": "jorge-martin-andres",
@@ -358,17 +373,6 @@
       "state": "verified"
     },
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
-      "checked_at": "2026-12-20T17:47:03+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-20T17:47:15+00:00"
-    },
-    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -427,23 +431,20 @@
       "calendar_attempted_at": "2026-12-20T21:01:56+00:00"
     },
     {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-20T22:02:31+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
+    },
+    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
     {
       "id": "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d",
       "state": "verified"
-    },
-    {
-      "id": "p-caa0133b-9b5f-4165-961a-2349bf6e02e5",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
-      "checked_at": "2026-12-20T17:47:10+00:00",
-      "control_fingerprint": "25129503adf8ef05ba7bf5d8c16de1ed146a99beba59a6831df53d82778801c4",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-20T17:47:13+00:00"
     },
     {
       "id": "p-b6864476-e8c9-4d54-a220-e80ffa5a5361",
@@ -791,6 +792,6 @@
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "priority",
+  "intake_mode": "processed",
   "intake_ids": []
 }
