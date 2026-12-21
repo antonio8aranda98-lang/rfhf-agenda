@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "resolver_version": 18,
-  "revision": 61,
-  "checked_at": "2026-12-21T08:16:05+00:00",
+  "revision": 62,
+  "checked_at": "2026-12-21T08:32:06+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-7ad6807d-7185-4f06-b5f6-2150e4ddec10",
       "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-21T08:16:05+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-21T08:32:06+00:00",
+      "control_fingerprint": "66484995bfac02a8b4a236dbdd5f0c81cb180f4da1adb4d04ce60e2958e90695"
     },
     {
       "id": "jorge-martin-andres",
@@ -426,6 +426,14 @@
       "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
       "priority_calendar": false,
       "calendar_attempted_at": "2026-12-21T07:17:17+00:00"
+    },
+    {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-21T08:16:05+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
