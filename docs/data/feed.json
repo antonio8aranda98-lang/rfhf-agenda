@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T13:47:16+00:00",
+  "generated_at": "2026-12-22T14:02:12+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -675,9 +675,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-22T13:33:58+00:00",
-          "calendars_read": 8,
-          "calendars_reused": 60,
+          "planned_at": "2026-12-22T14:02:12+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 68,
           "next_check_at": "2026-12-22T14:03:10+00:00"
         }
       }
@@ -880,7 +880,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-22T13:33:58+00:00",
+          "planned_at": "2026-12-22T14:02:11+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-22T14:02:36+00:00"
@@ -1003,9 +1003,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-22T13:33:24+00:00",
-          "calendars_read": 5,
-          "calendars_reused": 4,
+          "planned_at": "2026-12-22T14:02:12+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 9,
           "next_check_at": "2026-12-22T14:02:58+00:00"
         }
       }
@@ -1023,7 +1023,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-22T14:34:11+00:00",
-      "fixtures_checked_at": "2026-12-22T08:02:45+00:00",
+      "fixtures_checked_at": "2026-12-22T14:02:11+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431903",
@@ -1053,8 +1053,8 @@
       ],
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_updated_at": "2026-12-22T13:16:18+00:00",
-      "fixtures_last_success": "2026-12-22T13:16:18+00:00",
+      "fixtures_updated_at": "2026-12-22T14:02:11+00:00",
+      "fixtures_last_success": "2026-12-22T14:02:11+00:00",
       "fixtures_errors": [
         {
           "group": "905431903",
@@ -1556,9 +1556,9 @@
               "p-a8f2c383-0c07-4afd-9402-926a2a17e524": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-22T13:16:18+00:00",
-            "last_success_at": "2026-12-22T13:16:18+00:00",
-            "next_check_at": "2026-12-22T13:46:18+00:00"
+            "last_attempt_at": "2026-12-22T14:02:11+00:00",
+            "last_success_at": "2026-12-22T14:02:11+00:00",
+            "next_check_at": "2026-12-22T14:32:11+00:00"
           },
           "2ffccc40e6376f933950b762": {
             "members": {
@@ -1591,16 +1591,16 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-22T13:34:08+00:00",
-          "calendars_read": 1,
-          "calendars_reused": 20,
+          "planned_at": "2026-12-22T14:02:09+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 24,
           "next_check_at": "2026-12-22T14:34:11+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-22T13:34:11+00:00",
-          "calendars_read": 0,
-          "calendars_reused": 33,
-          "next_check_at": "2026-12-22T13:46:18+00:00"
+          "planned_at": "2026-12-22T14:02:09+00:00",
+          "calendars_read": 1,
+          "calendars_reused": 32,
+          "next_check_at": "2026-12-22T14:02:45+00:00"
         }
       }
     }
@@ -8014,7 +8014,7 @@
       "source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=16862",
       "provider": "federation",
       "stats_attempted_at": "2026-11-30T08:25:07+00:00",
-      "fixtures_checked_at": "2026-12-22T13:16:18+00:00",
+      "fixtures_checked_at": "2026-12-22T14:02:11+00:00",
       "team_id": "16862",
       "competition_id": "905431892",
       "group_id": "905431903",
@@ -89028,7 +89028,7 @@
       "home_team_id": "16862",
       "away_team_id": "18119",
       "schedule_provider": "El Balón de la Comunitat",
-      "schedule_evidence_at": "2026-12-22T13:16:18+00:00",
+      "schedule_evidence_at": "2026-12-22T14:02:11+00:00",
       "schedule_evidence_kind": "public_page",
       "official_source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=16862",
       "home_player_ids": [
@@ -89036,9 +89036,9 @@
       ],
       "away_player_ids": [],
       "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-22T13:16:18+00:00",
+      "schedule_checked_at": "2026-12-22T14:02:11+00:00",
       "schedule_status": "ok",
-      "updated_at": "2026-12-22T13:16:18+00:00",
+      "updated_at": "2026-12-22T14:02:11+00:00",
       "participation_checked_at": {},
       "participation_attempted_at": {},
       "participation_source": {}
