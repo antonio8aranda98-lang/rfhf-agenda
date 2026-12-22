@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T08:17:11+00:00",
+  "generated_at": "2026-12-22T08:32:53+00:00",
   "season": "2026-2027",
-  "registry_revision": 63,
+  "registry_revision": 64,
   "federations": [
     {
       "id": "madrid",
@@ -3894,7 +3894,7 @@
       "id": "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c",
       "name": "JORGE PEREZ BUENO",
       "federation": "madrid",
-      "collaborator": "Jesus Sanchez",
+      "collaborator": "Sergio Martin",
       "team": "C.D. GUADALAJARA",
       "competition_label": "LIGA NACIONAL JUVENIL, GRUPO XV",
       "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916199&codgrupo=22916200&codtemporada=22&CDetalle=1",

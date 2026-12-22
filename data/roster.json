@@ -3059,7 +3059,7 @@
       "id": "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c",
       "federation": "madrid",
       "name": "JORGE PEREZ BUENO",
-      "collaborator": "Jesus Sanchez",
+      "collaborator": "Sergio Martin",
       "match_duration": 90,
       "source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisCalendario_Vis?cod_primaria=1000120&codcompeticion=22916199&codgrupo=22916200&codtemporada=22&CDetalle=1",
       "competition_label": "LIGA NACIONAL JUVENIL, GRUPO XV",
@@ -3168,5 +3168,5 @@
       "identity_revision": 52
     }
   ],
-  "registry_revision": 63
+  "registry_revision": 64
 }
