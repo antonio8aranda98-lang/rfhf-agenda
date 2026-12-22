@@ -2,23 +2,14 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 62,
-  "checked_at": "2026-12-22T05:47:20+00:00",
+  "checked_at": "2026-12-22T06:02:11+00:00",
   "players": [
     {
-      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-      "state": "verified",
-      "checked_at": "2026-12-22T05:47:16+00:00",
-      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
-      "identity_provider": "El Balón de la Comunitat",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-22T05:47:21+00:00"
-    },
-    {
-      "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-22T05:47:20+00:00",
-      "control_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36"
+      "checked_at": "2026-12-22T06:02:11+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
     },
     {
       "id": "jorge-martin-andres",
@@ -437,14 +428,6 @@
       "calendar_attempted_at": "2026-12-22T04:17:06+00:00"
     },
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-22T05:16:07+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
-      "waiting_priority": true
-    },
-    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
@@ -731,6 +714,22 @@
       "calendar_attempted_at": "2026-12-20T23:46:50+00:00"
     },
     {
+      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
+      "state": "verified",
+      "checked_at": "2026-12-22T05:47:16+00:00",
+      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
+      "identity_provider": "El Balón de la Comunitat",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-22T05:47:21+00:00"
+    },
+    {
+      "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-22T05:47:20+00:00",
+      "control_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36"
+    },
+    {
       "id": "p-e9fe4628-fa0a-431c-81a8-564b491aee1b",
       "state": "inactive"
     },
@@ -801,6 +800,6 @@
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "processed",
+  "intake_mode": "priority",
   "intake_ids": []
 }
