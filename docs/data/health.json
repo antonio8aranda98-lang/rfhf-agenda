@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T07:45:34+00:00",
-  "feed_generated_at": "2026-12-23T07:45:33+00:00",
+  "checked_at": "2026-12-23T07:56:39+00:00",
+  "feed_generated_at": "2026-12-23T07:56:37+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
-    "registry": "success",
-    "fixtures": "success",
-    "stats": "deferred"
+    "registry": "unknown",
+    "fixtures": "unknown",
+    "stats": "unknown"
   },
   "players": 151,
   "matches": 3619,
