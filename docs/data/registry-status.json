@@ -2,14 +2,23 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 64,
-  "checked_at": "2026-12-23T20:02:17+00:00",
+  "checked_at": "2026-12-23T20:46:17+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
+      "state": "verified",
+      "checked_at": "2026-12-23T20:46:13+00:00",
+      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
+      "identity_provider": "El Balón de la Comunitat",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-23T20:46:19+00:00"
+    },
+    {
+      "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-23T20:02:17+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "checked_at": "2026-12-23T20:46:17+00:00",
+      "control_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36"
     },
     {
       "id": "jorge-martin-andres",
@@ -428,6 +437,14 @@
       "calendar_attempted_at": "2026-12-23T18:47:16+00:00"
     },
     {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-23T20:02:17+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
+    },
+    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
@@ -714,22 +731,6 @@
       "calendar_attempted_at": "2026-12-20T23:46:50+00:00"
     },
     {
-      "id": "p-719be684-ca03-49dd-994d-c16b2a6a27c3",
-      "state": "verified",
-      "checked_at": "2026-12-23T16:17:23+00:00",
-      "control_fingerprint": "6aa2cada88c51a6e5d33f1b08247a1ca175048d0bf20b502eda6af6aae3bf887",
-      "identity_provider": "El Balón de la Comunitat",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-23T16:17:28+00:00"
-    },
-    {
-      "id": "p-0167707f-f560-4aea-ada1-2df59b4a2b4d",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-23T16:17:27+00:00",
-      "control_fingerprint": "fa521accb070a1553a2e19b5b9dae47e08e56384b3877b0699004558b9878b36"
-    },
-    {
       "id": "p-e9fe4628-fa0a-431c-81a8-564b491aee1b",
       "state": "inactive"
     },
@@ -783,7 +784,7 @@
       "control_fingerprint": "960cc075f1bcf56f89c9477f512cd64a057f9ea01b21efd04cd8056f5da6030e"
     }
   ],
-  "wana_retry_after": "2026-12-23T18:52:06.719683+00:00",
+  "wana_retry_after": "2026-12-23T20:51:17.458251+00:00",
   "wana_subscription_pauses": {
     "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-23T15:38:52.060623+00:00",
     "https://wanafutbol.com/equipo/aqua-hotel-futbol-club-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T07:53:04.244857+00:00",
@@ -794,12 +795,12 @@
     "https://wanafutbol.com/equipo/fc-cerdanyola-valles-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T02:06:48.902437+00:00",
     "https://wanafutbol.com/equipo/escola-de-futbol-stoitchkov-racing-sarria-juvenil-primera-divisio-a/calendario.ics": "2026-12-17T10:09:33.461448+00:00",
     "https://wanafutbol.com/equipo/gimnastic-de-tarragona-preferent-juvenils-c/calendario.ics": "2026-12-17T10:09:36.458833+00:00",
-    "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b/calendario.ics": "2026-12-23T18:52:06.719683+00:00",
-    "https://wanafutbol.com/equipo/canyelles-assoc-esp-cf-quarta-catalana-b/calendario.ics": "2026-12-23T16:22:27.235326+00:00",
+    "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b/calendario.ics": "2026-12-23T20:22:27.213043+00:00",
+    "https://wanafutbol.com/equipo/canyelles-assoc-esp-cf-quarta-catalana-b/calendario.ics": "2026-12-23T20:51:17.458251+00:00",
     "https://wanafutbol.com/equipo/unio-f-base-jabac-i-terrassa-juvenil-primera-divisio-a/calendario.ics": "2026-12-19T02:06:56.263012+00:00",
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "priority",
+  "intake_mode": "processed",
   "intake_ids": []
 }
