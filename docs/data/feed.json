@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T21:22:29+00:00",
+  "generated_at": "2026-12-23T21:32:52+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -718,9 +718,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-23T21:18:31+00:00",
-          "calendars_read": 8,
-          "calendars_reused": 60,
+          "planned_at": "2026-12-23T21:32:52+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 68,
           "next_check_at": "2026-12-23T22:03:35+00:00"
         }
       }
@@ -923,7 +923,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-23T21:16:26+00:00",
+          "planned_at": "2026-12-23T21:32:51+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-23T21:33:53+00:00"
@@ -1073,9 +1073,9 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-23T21:16:26+00:00",
-          "calendars_read": 5,
-          "calendars_reused": 4,
+          "planned_at": "2026-12-23T21:32:51+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 9,
           "next_check_at": "2026-12-23T21:48:28+00:00"
         }
       }
@@ -1093,7 +1093,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-23T16:34:03+00:00",
-      "fixtures_checked_at": "2026-12-23T21:18:31+00:00",
+      "fixtures_checked_at": "2026-12-23T15:34:04+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1661,15 +1661,15 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-23T21:18:29+00:00",
+          "planned_at": "2026-12-23T21:32:52+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-23T21:34:03+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-23T21:18:29+00:00",
-          "calendars_read": 1,
-          "calendars_reused": 32,
+          "planned_at": "2026-12-23T21:32:52+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 33,
           "next_check_at": "2026-12-23T21:34:04+00:00"
         }
       }
