@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-23T05:03:25+00:00",
-  "feed_generated_at": "2026-12-23T05:03:24+00:00",
+  "checked_at": "2026-12-23T05:17:16+00:00",
+  "feed_generated_at": "2026-12-23T05:17:15+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
     "registry": "success",
-    "fixtures": "success",
+    "fixtures": "skipped",
     "stats": "deferred"
   },
   "players": 151,
