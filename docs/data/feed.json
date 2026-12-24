@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T20:03:26+00:00",
+  "generated_at": "2026-12-24T20:18:12+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -16,71 +16,14 @@
       "failed_players": [
         "p-327c7b24-937c-4dd7-919d-5cf271aea7ef"
       ],
-      "fixtures_checked_at": "2026-12-24T19:40:57+00:00",
-      "fixtures_status": "partial",
-      "fixtures_groups_checked": 57,
+      "fixtures_checked_at": "2026-12-24T20:18:12+00:00",
+      "fixtures_status": "ok",
+      "fixtures_groups_checked": 68,
       "fixtures_groups_total": 68,
-      "fixtures_failed_groups": [
-        "ffcm-229284",
-        "rfcylf-16389",
-        "rfcylf-15245",
-        "rfef-23289693",
-        "frf-2007200301",
-        "ffcm-1857647",
-        "rfef-23289692",
-        "frf-2007214201",
-        "ffcm-33272",
-        "ffcm-33266",
-        "ffcm-30995"
-      ],
-      "fixtures_errors": [
-        {
-          "team": "C.D. GUADALAJARA \"C\"",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. Quintanar-Palacio \"B\"",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. Isoba",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "AD Sporting Hortaleza",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "ALFARO",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. ALAMEDA DE LA SAGRA E.M.F.",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "CF Trival Valderas Alcorcón",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "LA CALZADA",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. AZUQUECA SAD",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. GUADALAJARA \"B\"",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "C.D. GUADALAJARA",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        }
-      ],
-      "fixtures_updated_at": "2026-12-24T16:32:45+00:00",
-      "fixtures_last_success": "2026-12-24T16:32:45+00:00",
+      "fixtures_failed_groups": [],
+      "fixtures_errors": [],
+      "fixtures_updated_at": "2026-12-24T20:18:12+00:00",
+      "fixtures_last_success": "2026-12-24T20:18:12+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
       "fixtures_refresh_plan": {
@@ -98,102 +41,102 @@
             "members": {
               "p-caa0133b-9b5f-4165-961a-2349bf6e02e5": 49
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:36:09+00:00",
-            "last_success_at": "2026-12-24T13:17:07+00:00",
-            "next_check_at": "2026-12-24T20:06:09+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:01+00:00",
+            "last_success_at": "2026-12-24T20:18:01+00:00",
+            "next_check_at": "2026-12-25T02:18:01+00:00"
           },
           "2e775a071cb6cc1ee6684493": {
             "members": {
               "p-0029c9b5-bf44-46c2-af2a-bb4afeac950b": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:38:16+00:00",
-            "last_success_at": "2026-12-24T13:17:13+00:00",
-            "next_check_at": "2026-12-24T20:08:16+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:09+00:00",
+            "last_success_at": "2026-12-24T20:18:09+00:00",
+            "next_check_at": "2026-12-25T02:18:09+00:00"
           },
           "7e59db5f88f047f501dd842e": {
             "members": {
               "p-d31e3297-f329-4af6-a3ef-04b33c70887e": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:39:47+00:00",
-            "last_success_at": "2026-12-24T13:17:15+00:00",
-            "next_check_at": "2026-12-24T20:09:47+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:10+00:00",
+            "last_success_at": "2026-12-24T20:18:10+00:00",
+            "next_check_at": "2026-12-25T02:18:10+00:00"
           },
           "39ef436c3f0a6362f6821c9f": {
             "members": {
               "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c": 55
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:40:57+00:00",
-            "last_success_at": "2026-12-24T13:17:17+00:00",
-            "next_check_at": "2026-12-24T20:10:57+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:12+00:00",
+            "last_success_at": "2026-12-24T20:18:12+00:00",
+            "next_check_at": "2026-12-25T02:18:12+00:00"
           },
           "88fcf00b00bd8dfd13329871": {
             "members": {
               "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:35:35+00:00",
-            "last_success_at": "2026-12-24T13:17:04+00:00",
-            "next_check_at": "2026-12-24T20:05:35+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:58+00:00",
+            "last_success_at": "2026-12-24T20:17:58+00:00",
+            "next_check_at": "2026-12-25T02:17:58+00:00"
           },
           "2dc6a7441a1222a731d13305": {
             "members": {
               "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:40:22+00:00",
-            "last_success_at": "2026-12-24T13:17:17+00:00",
-            "next_check_at": "2026-12-24T20:10:22+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:12+00:00",
+            "last_success_at": "2026-12-24T20:18:12+00:00",
+            "next_check_at": "2026-12-25T02:18:12+00:00"
           },
           "7e41d1a120052fa80d928786": {
             "members": {
               "p-9258719a-7296-44bf-9a09-41eb00107cda": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:38:39+00:00",
-            "last_success_at": "2026-12-24T13:17:14+00:00",
-            "next_check_at": "2026-12-24T20:08:39+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:09+00:00",
+            "last_success_at": "2026-12-24T20:18:09+00:00",
+            "next_check_at": "2026-12-25T02:18:09+00:00"
           },
           "160656ab1ec4d05eafdc73a8": {
             "members": {
               "p-a1bb9309-65b3-451b-96ee-080aa8537660": 0,
               "p-4756c9a7-0982-40ff-b10f-f4cc5d1511ed": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:37:41+00:00",
-            "last_success_at": "2026-12-24T13:17:12+00:00",
-            "next_check_at": "2026-12-24T20:07:41+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:07+00:00",
+            "last_success_at": "2026-12-24T20:18:07+00:00",
+            "next_check_at": "2026-12-25T02:18:07+00:00"
           },
           "63d249e8867e50cb2a9a6e16": {
             "members": {
               "p-ee275004-f785-42ef-99df-be2df81d225e": 0,
               "p-de77b47c-d2ae-4cb9-ab18-373a4dc26a68": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:37:07+00:00",
-            "last_success_at": "2026-12-24T13:17:10+00:00",
-            "next_check_at": "2026-12-24T20:07:07+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:05+00:00",
+            "last_success_at": "2026-12-24T20:18:05+00:00",
+            "next_check_at": "2026-12-25T02:18:05+00:00"
           },
           "5e1aefb393453a5d1ed4d766": {
             "members": {
               "p-5ae2cf0b-fdcb-4ab3-91cd-8ee188983405": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:36:43+00:00",
-            "last_success_at": "2026-12-24T13:17:08+00:00",
-            "next_check_at": "2026-12-24T20:06:43+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:02+00:00",
+            "last_success_at": "2026-12-24T20:18:02+00:00",
+            "next_check_at": "2026-12-25T02:18:02+00:00"
           },
           "64a908b49023fe797e9b2926": {
             "members": {
               "p-a53947ba-45d7-4e5a-962f-26696e074f29": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:39:13+00:00",
-            "last_success_at": "2026-12-24T13:17:14+00:00",
-            "next_check_at": "2026-12-24T20:09:13+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:18:09+00:00",
+            "last_success_at": "2026-12-24T20:18:09+00:00",
+            "next_check_at": "2026-12-25T02:18:09+00:00"
           },
           "a3cb80efa5e9507b310132a1": {
             "members": {
@@ -732,10 +675,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T19:47:33+00:00",
-          "calendars_read": 0,
-          "calendars_reused": 68,
-          "next_check_at": "2026-12-24T20:05:35+00:00"
+          "planned_at": "2026-12-24T20:17:54+00:00",
+          "calendars_read": 11,
+          "calendars_reused": 57,
+          "next_check_at": "2026-12-24T21:04:17+00:00"
         }
       }
     },
@@ -957,7 +900,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T19:47:33+00:00",
+          "planned_at": "2026-12-24T20:17:54+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-24T21:04:16+00:00"
@@ -981,56 +924,14 @@
         "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
         "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83"
       ],
-      "fixtures_checked_at": "2026-12-24T19:34:40+00:00",
-      "fixtures_status": "partial",
-      "fixtures_groups_checked": 1,
+      "fixtures_checked_at": "2026-12-24T20:17:54+00:00",
+      "fixtures_status": "ok",
+      "fixtures_groups_checked": 9,
       "fixtures_groups_total": 9,
-      "fixtures_failed_groups": [
-        "56738",
-        "14449902",
-        "14452280",
-        "14452266",
-        "14472340",
-        "14448990",
-        "56859",
-        "34067"
-      ],
-      "fixtures_errors": [
-        {
-          "team": "UNION MOLINENSE C.F.",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "CLUB DEPORTIVO ALBERCA",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "E. F. MURCIA PROMESAS",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "E. F. MURCIA PROMESAS",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "CLUB DEPORTIVO ESCUELA FORMATIVA DE FUTBOL JUMILLA",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "UCAM UNIVERSIDAD CATOLICA DE MURCIA C.F.",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "ARCHENA FC CREAMUR",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        },
-        {
-          "team": "CD PUEBLA DE SOTO",
-          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
-        }
-      ],
-      "fixtures_updated_at": "2026-12-24T14:16:44+00:00",
-      "fixtures_last_success": "2026-12-24T14:16:44+00:00",
+      "fixtures_failed_groups": [],
+      "fixtures_errors": [],
+      "fixtures_updated_at": "2026-12-24T20:17:54+00:00",
+      "fixtures_last_success": "2026-12-24T20:17:54+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
       "fixtures_refresh_plan": {
@@ -1040,92 +941,92 @@
               "p-b2dd7482-24e2-4895-b761-d6e63264da85": 0,
               "p-787af8bf-494e-43a7-8f50-97c240e4efd6": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:34:05+00:00",
-            "last_success_at": "2026-12-24T13:17:59+00:00",
-            "next_check_at": "2026-12-24T20:04:05+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:30+00:00",
+            "last_success_at": "2026-12-24T20:17:30+00:00",
+            "next_check_at": "2026-12-25T02:17:30+00:00"
           },
           "7090e4421617ba1d009c6a70": {
             "members": {
               "p-15a79cbf-3b9b-42f0-9f3e-8916c071f814": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:34:28+00:00",
-            "last_success_at": "2026-12-24T13:18:07+00:00",
-            "next_check_at": "2026-12-24T20:04:28+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:38+00:00",
+            "last_success_at": "2026-12-24T20:17:38+00:00",
+            "next_check_at": "2026-12-25T02:17:38+00:00"
           },
           "715be970c7e72b932fec513b": {
             "members": {
               "p-093e1f03-53b8-4c04-8315-c64a44760528": 0,
               "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:34:40+00:00",
-            "last_success_at": "2026-12-24T13:18:15+00:00",
-            "next_check_at": "2026-12-24T20:04:40+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:46+00:00",
+            "last_success_at": "2026-12-24T20:17:46+00:00",
+            "next_check_at": "2026-12-25T02:17:46+00:00"
           },
           "005a5dc5123ed5f5315ef254": {
             "members": {
               "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:33:20+00:00",
-            "last_success_at": "2026-12-24T13:17:27+00:00",
-            "next_check_at": "2026-12-24T20:03:20+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:16:58+00:00",
+            "last_success_at": "2026-12-24T20:16:58+00:00",
+            "next_check_at": "2026-12-25T02:16:58+00:00"
           },
           "dbd22292073ee4cb487c433a": {
             "members": {
               "p-1ec56ec6-4a97-47fa-8931-9f86e8d9aef5": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:33:31+00:00",
-            "last_success_at": "2026-12-24T13:17:35+00:00",
-            "next_check_at": "2026-12-24T20:03:31+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:06+00:00",
+            "last_success_at": "2026-12-24T20:17:06+00:00",
+            "next_check_at": "2026-12-25T02:17:06+00:00"
           },
           "2796a08a255a0492febc9a57": {
             "members": {
               "p-a7f65893-119e-475d-87f0-28a139edc33d": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:33:42+00:00",
-            "last_success_at": "2026-12-24T13:17:43+00:00",
-            "next_check_at": "2026-12-24T20:03:42+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:14+00:00",
+            "last_success_at": "2026-12-24T20:17:14+00:00",
+            "next_check_at": "2026-12-25T02:17:14+00:00"
           },
           "bc6df16f75c8a3db7745abbf": {
             "members": {
               "p-a7f65893-119e-475d-87f0-28a139edc33d": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:33:54+00:00",
-            "last_success_at": "2026-12-24T13:17:51+00:00",
-            "next_check_at": "2026-12-24T20:03:54+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:22+00:00",
+            "last_success_at": "2026-12-24T20:17:22+00:00",
+            "next_check_at": "2026-12-25T02:17:22+00:00"
           },
           "56fb26d419867db6cd9791be": {
             "members": {
               "iker-piqueras-mora": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-24T14:16:44+00:00",
-            "last_success_at": "2026-12-24T14:16:44+00:00",
-            "next_check_at": "2026-12-24T20:16:44+00:00"
+            "last_attempt_at": "2026-12-24T20:17:54+00:00",
+            "last_success_at": "2026-12-24T20:17:54+00:00",
+            "next_check_at": "2026-12-25T02:17:54+00:00"
           },
           "0fc0c91aba809abcb583a95d": {
             "members": {
               "p-8ac9c7af-8a26-4557-bb6a-b06d1839d624": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T19:34:17+00:00",
-            "last_success_at": "2026-12-24T13:18:07+00:00",
-            "next_check_at": "2026-12-24T20:04:17+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T20:17:38+00:00",
+            "last_success_at": "2026-12-24T20:17:38+00:00",
+            "next_check_at": "2026-12-25T02:17:38+00:00"
           }
         }
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T19:47:33+00:00",
-          "calendars_read": 0,
-          "calendars_reused": 9,
-          "next_check_at": "2026-12-24T20:03:20+00:00"
+          "planned_at": "2026-12-24T20:16:48+00:00",
+          "calendars_read": 9,
+          "calendars_reused": 0,
+          "next_check_at": "2026-12-25T02:16:58+00:00"
         }
       }
     },
@@ -1710,13 +1611,13 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-24T19:47:32+00:00",
+          "planned_at": "2026-12-24T20:16:48+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-24T22:32:00+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-24T19:47:32+00:00",
+          "planned_at": "2026-12-24T20:16:48+00:00",
           "calendars_read": 0,
           "calendars_reused": 33,
           "next_check_at": "2026-12-24T21:04:09+00:00"
@@ -3855,7 +3756,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:12+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:07+00:00"
     },
     {
       "id": "p-0029c9b5-bf44-46c2-af2a-bb4afeac950b",
@@ -3911,7 +3812,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:13+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:09+00:00"
     },
     {
       "id": "p-9258719a-7296-44bf-9a09-41eb00107cda",
@@ -3967,7 +3868,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:14+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:09+00:00"
     },
     {
       "id": "p-ee275004-f785-42ef-99df-be2df81d225e",
@@ -4023,7 +3924,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:10+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:05+00:00"
     },
     {
       "id": "p-de77b47c-d2ae-4cb9-ab18-373a4dc26a68",
@@ -4079,7 +3980,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:10+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:05+00:00"
     },
     {
       "id": "p-4756c9a7-0982-40ff-b10f-f4cc5d1511ed",
@@ -4135,7 +4036,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:12+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:07+00:00"
     },
     {
       "id": "p-5ae2cf0b-fdcb-4ab3-91cd-8ee188983405",
@@ -4191,7 +4092,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:08+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:02+00:00"
     },
     {
       "id": "p-a53947ba-45d7-4e5a-962f-26696e074f29",
@@ -4247,7 +4148,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:14+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:09+00:00"
     },
     {
       "id": "p-d31e3297-f329-4af6-a3ef-04b33c70887e",
@@ -4303,7 +4204,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:15+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:10+00:00"
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
@@ -4359,7 +4260,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:04+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:58+00:00"
     },
     {
       "id": "p-b6864476-e8c9-4d54-a220-e80ffa5a5361",
@@ -5635,7 +5536,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:17+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:12+00:00"
     },
     {
       "id": "p-b2f9fc89-652e-4862-8d30-f973dcec5215",
@@ -5748,7 +5649,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:17+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:12+00:00"
     },
     {
       "id": "jorge-martin-andres",
@@ -6664,7 +6565,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:07+00:00"
+      "fixtures_checked_at": "2026-12-24T20:18:01+00:00"
     },
     {
       "id": "p-29d8881d-ecf7-4778-ae88-e6f27572450c",
@@ -7509,7 +7410,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:35+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:06+00:00"
     },
     {
       "id": "p-15a79cbf-3b9b-42f0-9f3e-8916c071f814",
@@ -7565,7 +7466,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:18:07+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:38+00:00"
     },
     {
       "id": "p-787af8bf-494e-43a7-8f50-97c240e4efd6",
@@ -7621,7 +7522,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:59+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:30+00:00"
     },
     {
       "id": "p-8ac9c7af-8a26-4557-bb6a-b06d1839d624",
@@ -7678,7 +7579,7 @@
       },
       "secondary_stats": null,
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:18:07+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:38+00:00"
     },
     {
       "id": "p-a7f65893-119e-475d-87f0-28a139edc33d",
@@ -7784,7 +7685,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:51+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:22+00:00"
     },
     {
       "id": "iker-piqueras-mora",
@@ -7839,7 +7740,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T14:16:44+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:54+00:00"
     },
     {
       "id": "p-b2dd7482-24e2-4895-b761-d6e63264da85",
@@ -7895,7 +7796,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:59+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:30+00:00"
     },
     {
       "id": "p-093e1f03-53b8-4c04-8315-c64a44760528",
@@ -7951,7 +7852,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:18:15+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:46+00:00"
     },
     {
       "id": "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
@@ -8007,7 +7908,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:18:15+00:00"
+      "fixtures_checked_at": "2026-12-24T20:17:46+00:00"
     },
     {
       "id": "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83",
@@ -8063,7 +7964,7 @@
         "calendar_complete": true
       },
       "calendar_complete": true,
-      "fixtures_checked_at": "2026-12-24T13:17:27+00:00"
+      "fixtures_checked_at": "2026-12-24T20:16:58+00:00"
     },
     {
       "id": "p-7dc51770-5927-40f9-befc-2363e018466e",
@@ -89708,9 +89609,9 @@
         "p-d31e3297-f329-4af6-a3ef-04b33c70887e"
       ],
       "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-24T13:17:17+00:00",
+      "schedule_checked_at": "2026-12-24T20:18:12+00:00",
       "schedule_status": "ok",
-      "updated_at": "2026-12-24T13:17:17+00:00",
+      "updated_at": "2026-12-24T20:18:12+00:00",
       "participation_checked_at": {},
       "participation_attempted_at": {},
       "participation_source": {}
