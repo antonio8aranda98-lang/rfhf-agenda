@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:47:00+00:00",
+  "generated_at": "2026-12-24T13:02:50+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -675,7 +675,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T12:46:58+00:00",
+          "planned_at": "2026-12-24T13:01:23+00:00",
           "calendars_read": 0,
           "calendars_reused": 68,
           "next_check_at": "2026-12-24T13:03:59+00:00"
@@ -880,7 +880,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T12:46:58+00:00",
+          "planned_at": "2026-12-24T13:01:23+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-24T13:03:39+00:00"
@@ -904,7 +904,7 @@
         "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
         "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83"
       ],
-      "fixtures_checked_at": "2026-12-24T12:19:29+00:00",
+      "fixtures_checked_at": "2026-12-24T13:02:50+00:00",
       "fixtures_status": "partial",
       "fixtures_groups_checked": 8,
       "fixtures_groups_total": 9,
@@ -992,10 +992,10 @@
             "members": {
               "iker-piqueras-mora": 0
             },
-            "failures": 1,
-            "last_attempt_at": "2026-12-24T12:19:28+00:00",
+            "failures": 2,
+            "last_attempt_at": "2026-12-24T13:02:50+00:00",
             "last_success_at": "2026-12-24T06:02:03+00:00",
-            "next_check_at": "2026-12-24T12:49:28+00:00"
+            "next_check_at": "2026-12-24T14:02:50+00:00"
           },
           "0fc0c91aba809abcb583a95d": {
             "members": {
@@ -1010,10 +1010,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T12:47:00+00:00",
-          "calendars_read": 0,
-          "calendars_reused": 9,
-          "next_check_at": "2026-12-24T12:49:28+00:00"
+          "planned_at": "2026-12-24T13:01:23+00:00",
+          "calendars_read": 1,
+          "calendars_reused": 8,
+          "next_check_at": "2026-12-24T13:04:28+00:00"
         }
       }
     },
@@ -1598,13 +1598,13 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-24T12:46:59+00:00",
+          "planned_at": "2026-12-24T13:01:22+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-24T16:16:54+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-24T12:46:59+00:00",
+          "planned_at": "2026-12-24T13:01:22+00:00",
           "calendars_read": 0,
           "calendars_reused": 33,
           "next_check_at": "2026-12-24T13:05:18+00:00"
