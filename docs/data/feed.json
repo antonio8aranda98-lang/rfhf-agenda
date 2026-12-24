@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T14:01:50+00:00",
+  "generated_at": "2026-12-24T14:16:44+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -676,7 +676,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T14:01:50+00:00",
+          "planned_at": "2026-12-24T14:16:34+00:00",
           "calendars_read": 0,
           "calendars_reused": 68,
           "next_check_at": "2026-12-24T14:48:01+00:00"
@@ -901,7 +901,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T14:01:50+00:00",
+          "planned_at": "2026-12-24T14:16:34+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-24T14:47:59+00:00"
@@ -925,14 +925,14 @@
         "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
         "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83"
       ],
-      "fixtures_checked_at": "2026-12-24T13:18:15+00:00",
-      "fixtures_status": "partial",
-      "fixtures_groups_checked": 8,
+      "fixtures_checked_at": "2026-12-24T14:16:44+00:00",
+      "fixtures_status": "ok",
+      "fixtures_groups_checked": 9,
       "fixtures_groups_total": 9,
       "fixtures_failed_groups": [],
       "fixtures_errors": [],
-      "fixtures_updated_at": "2026-12-24T13:18:15+00:00",
-      "fixtures_last_success": "2026-12-24T07:05:15+00:00",
+      "fixtures_updated_at": "2026-12-24T14:16:44+00:00",
+      "fixtures_last_success": "2026-12-24T14:16:44+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
       "fixtures_refresh_plan": {
@@ -1006,10 +1006,10 @@
             "members": {
               "iker-piqueras-mora": 0
             },
-            "failures": 2,
-            "last_attempt_at": "2026-12-24T13:02:50+00:00",
-            "last_success_at": "2026-12-24T06:02:03+00:00",
-            "next_check_at": "2026-12-24T14:02:50+00:00"
+            "failures": 0,
+            "last_attempt_at": "2026-12-24T14:16:44+00:00",
+            "last_success_at": "2026-12-24T14:16:44+00:00",
+            "next_check_at": "2026-12-24T20:16:44+00:00"
           },
           "0fc0c91aba809abcb583a95d": {
             "members": {
@@ -1024,10 +1024,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T14:01:50+00:00",
-          "calendars_read": 0,
-          "calendars_reused": 9,
-          "next_check_at": "2026-12-24T14:02:50+00:00"
+          "planned_at": "2026-12-24T14:16:35+00:00",
+          "calendars_read": 1,
+          "calendars_reused": 8,
+          "next_check_at": "2026-12-24T19:17:27+00:00"
         }
       }
     },
@@ -1612,13 +1612,13 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-24T14:01:49+00:00",
+          "planned_at": "2026-12-24T14:16:33+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-24T16:16:54+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-24T14:01:49+00:00",
+          "planned_at": "2026-12-24T14:16:33+00:00",
           "calendars_read": 0,
           "calendars_reused": 33,
           "next_check_at": "2026-12-24T14:47:52+00:00"
@@ -7699,7 +7699,7 @@
       "source": "https://www.ffrm.es/pnfg/NPcd/NFG_VisEquipos?Codigo_Equipo=24069902&cod_primaria=3001860",
       "provider": "federation",
       "stats_attempted_at": "2026-12-15T11:52:30+00:00",
-      "fixtures_checked_at": "2026-12-24T06:02:03+00:00",
+      "fixtures_checked_at": "2026-12-24T14:16:44+00:00",
       "team_id": "24069902",
       "competition_id": "24032708",
       "group_id": "24032710",
