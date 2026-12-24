@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T15:30:56+00:00",
+  "generated_at": "2026-12-24T15:47:45+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -676,7 +676,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T15:30:56+00:00",
+          "planned_at": "2026-12-24T15:47:17+00:00",
           "calendars_read": 0,
           "calendars_reused": 68,
           "next_check_at": "2026-12-24T16:17:28+00:00"
@@ -881,7 +881,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T15:30:56+00:00",
+          "planned_at": "2026-12-24T15:47:17+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-24T16:17:22+00:00"
@@ -1004,7 +1004,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-24T15:30:53+00:00",
+          "planned_at": "2026-12-24T15:47:17+00:00",
           "calendars_read": 0,
           "calendars_reused": 9,
           "next_check_at": "2026-12-24T19:17:27+00:00"
@@ -1024,7 +1024,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-24T11:16:54+00:00",
-      "fixtures_checked_at": "2026-12-24T15:30:56+00:00",
+      "fixtures_checked_at": "2026-12-24T15:47:45+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1054,8 +1054,8 @@
       ],
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
-      "fixtures_updated_at": "2026-12-24T15:30:56+00:00",
-      "fixtures_last_success": "2026-12-24T15:30:56+00:00",
+      "fixtures_updated_at": "2026-12-24T15:47:45+00:00",
+      "fixtures_last_success": "2026-12-24T15:47:45+00:00",
       "fixtures_errors": [
         {
           "group": "905431882",
@@ -1287,9 +1287,9 @@
               "daniel-otero-serrano": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-24T09:33:08+00:00",
-            "last_success_at": "2026-12-24T09:33:08+00:00",
-            "next_check_at": "2026-12-24T15:33:08+00:00"
+            "last_attempt_at": "2026-12-24T15:47:43+00:00",
+            "last_success_at": "2026-12-24T15:47:43+00:00",
+            "next_check_at": "2026-12-24T21:47:43+00:00"
           },
           "c8c8d30308eb0d6e0e0882b3": {
             "members": {
@@ -1315,9 +1315,9 @@
               "p-14fe2d86-4679-4291-b2b2-ea2219f875bd": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-24T09:33:09+00:00",
-            "last_success_at": "2026-12-24T09:33:09+00:00",
-            "next_check_at": "2026-12-24T15:33:09+00:00"
+            "last_attempt_at": "2026-12-24T15:47:45+00:00",
+            "last_success_at": "2026-12-24T15:47:45+00:00",
+            "next_check_at": "2026-12-24T21:47:45+00:00"
           },
           "9e7f91629e17dcabf5b9917e": {
             "members": {
@@ -1592,16 +1592,16 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-24T15:30:54+00:00",
+          "planned_at": "2026-12-24T15:47:18+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-24T16:16:54+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-24T15:30:54+00:00",
-          "calendars_read": 1,
-          "calendars_reused": 32,
-          "next_check_at": "2026-12-24T15:33:08+00:00"
+          "planned_at": "2026-12-24T15:47:18+00:00",
+          "calendars_read": 2,
+          "calendars_reused": 31,
+          "next_check_at": "2026-12-24T16:16:55+00:00"
         }
       }
     }
@@ -8927,7 +8927,7 @@
       "source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=14347",
       "provider": "federation",
       "stats_attempted_at": "2026-12-11T05:19:59+00:00",
-      "fixtures_checked_at": "2026-12-24T09:33:08+00:00",
+      "fixtures_checked_at": "2026-12-24T15:47:43+00:00",
       "team_id": "14347",
       "competition_id": "905431880",
       "group_id": "905431882",
@@ -8983,7 +8983,7 @@
       "source": "https://ffcv.es/competiciones/equipos/equipo.php?cod_equipo=14782",
       "provider": "federation",
       "stats_attempted_at": "2026-12-11T06:26:51+00:00",
-      "fixtures_checked_at": "2026-12-24T09:33:09+00:00",
+      "fixtures_checked_at": "2026-12-24T15:47:45+00:00",
       "team_id": "14782",
       "competition_id": "905431546",
       "group_id": "905431548",
