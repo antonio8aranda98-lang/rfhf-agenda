@@ -2,14 +2,25 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 64,
-  "checked_at": "2026-12-24T15:17:23+00:00",
+  "checked_at": "2026-12-24T15:48:54+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "state": "pending",
+      "calendar_available": true,
+      "registration_status": "pending",
+      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
+      "checked_at": "2026-12-24T15:48:52+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0",
+      "priority_calendar": false,
+      "calendar_attempted_at": "2026-12-24T15:48:57+00:00"
+    },
+    {
+      "id": "p-7ad6807d-7185-4f06-b5f6-2150e4ddec10",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-24T15:17:23+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "checked_at": "2026-12-24T15:48:54+00:00",
+      "control_fingerprint": "960cc075f1bcf56f89c9477f512cd64a057f9ea01b21efd04cd8056f5da6030e"
     },
     {
       "id": "jorge-martin-andres",
@@ -359,17 +370,6 @@
       "state": "verified"
     },
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
-      "state": "pending",
-      "calendar_available": true,
-      "registration_status": "pending",
-      "message": "Calendario del equipo solicitado. La inscripción o competición del jugador con este equipo no está confirmada: participación y estadísticas pendientes.",
-      "checked_at": "2026-12-24T11:17:39+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-24T11:17:43+00:00"
-    },
-    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -426,6 +426,14 @@
       "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
       "priority_calendar": false,
       "calendar_attempted_at": "2026-12-24T12:17:47+00:00"
+    },
+    {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-24T15:17:23+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
@@ -774,16 +782,9 @@
       "automatic_source": "https://www.ffcm.es/pnfg/NPcd/NFG_VisEquipos?cod_primaria=1000119&Codigo_Equipo=30995",
       "control_fingerprint": "cb15b9f861499f4ba111c7c98ff7f4f1a0af257b77d12e825e0f177b6094a6e6",
       "priority_calendar": false
-    },
-    {
-      "id": "p-7ad6807d-7185-4f06-b5f6-2150e4ddec10",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-24T11:17:40+00:00",
-      "control_fingerprint": "960cc075f1bcf56f89c9477f512cd64a057f9ea01b21efd04cd8056f5da6030e"
     }
   ],
-  "wana_retry_after": "2026-12-24T14:21:31.529350+00:00",
+  "wana_retry_after": "2026-12-24T15:09:16.617534+00:00",
   "wana_subscription_pauses": {
     "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-24T10:22:20.627659+00:00",
     "https://wanafutbol.com/equipo/aqua-hotel-futbol-club-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T07:53:04.244857+00:00",
@@ -800,6 +801,6 @@
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "priority",
+  "intake_mode": "processed",
   "intake_ids": []
 }
