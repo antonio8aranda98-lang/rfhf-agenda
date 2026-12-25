@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T19:03:39+00:00",
+  "generated_at": "2026-12-25T19:16:05+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -675,7 +675,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T19:02:31+00:00",
+          "planned_at": "2026-12-25T19:16:04+00:00",
           "calendars_read": 0,
           "calendars_reused": 68,
           "next_check_at": "2026-12-25T20:48:27+00:00"
@@ -880,7 +880,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T19:02:30+00:00",
+          "planned_at": "2026-12-25T19:16:04+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-25T20:31:26+00:00"
@@ -1003,7 +1003,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T19:02:30+00:00",
+          "planned_at": "2026-12-25T19:16:03+00:00",
           "calendars_read": 0,
           "calendars_reused": 9,
           "next_check_at": "2026-12-25T20:47:27+00:00"
@@ -1023,7 +1023,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-25T18:17:02+00:00",
-      "fixtures_checked_at": "2026-12-25T19:02:30+00:00",
+      "fixtures_checked_at": "2026-12-25T14:31:13+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1591,15 +1591,15 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-25T19:02:22+00:00",
+          "planned_at": "2026-12-25T19:16:05+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-25T23:17:02+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-25T19:02:23+00:00",
-          "calendars_read": 4,
-          "calendars_reused": 29,
+          "planned_at": "2026-12-25T19:16:05+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 33,
           "next_check_at": "2026-12-25T20:31:13+00:00"
         }
       }

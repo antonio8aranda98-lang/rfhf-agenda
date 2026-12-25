@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-25T19:05:41+00:00",
-  "feed_generated_at": "2026-12-25T19:03:39+00:00",
+  "checked_at": "2026-12-25T19:16:06+00:00",
+  "feed_generated_at": "2026-12-25T19:16:05+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
-    "registry": "unknown",
-    "fixtures": "unknown",
-    "stats": "success"
+    "registry": "success",
+    "fixtures": "success",
+    "stats": "deferred"
   },
   "players": 151,
   "matches": 3618,
@@ -48,7 +48,7 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-25T18:17:02+00:00",
-      "fixtures_checked_at": "2026-12-25T19:02:30+00:00",
+      "fixtures_checked_at": "2026-12-25T14:31:13+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
