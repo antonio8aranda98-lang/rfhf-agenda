@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T13:01:35+00:00",
+  "generated_at": "2026-12-25T13:16:57+00:00",
   "season": "2026-2027",
   "registry_revision": 64,
   "federations": [
@@ -676,7 +676,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T13:01:34+00:00",
+          "planned_at": "2026-12-25T13:16:57+00:00",
           "calendars_read": 0,
           "calendars_reused": 68,
           "next_check_at": "2026-12-25T14:47:07+00:00"
@@ -881,7 +881,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T13:01:34+00:00",
+          "planned_at": "2026-12-25T13:16:57+00:00",
           "calendars_read": 0,
           "calendars_reused": 13,
           "next_check_at": "2026-12-25T14:16:33+00:00"
@@ -1004,7 +1004,7 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-25T13:01:34+00:00",
+          "planned_at": "2026-12-25T13:16:57+00:00",
           "calendars_read": 0,
           "calendars_reused": 9,
           "next_check_at": "2026-12-25T14:46:06+00:00"
@@ -1592,13 +1592,13 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-25T13:01:35+00:00",
+          "planned_at": "2026-12-25T13:16:57+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-25T17:16:38+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-25T13:01:35+00:00",
+          "planned_at": "2026-12-25T13:16:57+00:00",
           "calendars_read": 0,
           "calendars_reused": 33,
           "next_check_at": "2026-12-25T14:16:22+00:00"
