@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T12:46:13+00:00",
-  "feed_generated_at": "2026-12-26T12:46:12+00:00",
+  "checked_at": "2026-12-26T13:02:54+00:00",
+  "feed_generated_at": "2026-12-26T13:02:54+00:00",
   "validation_ok": true,
   "status": "attention",
   "pipeline": {
@@ -48,7 +48,7 @@
       "id": "valencia",
       "last_success": "2026-11-18T11:30:01+00:00",
       "retry_after": "2026-12-26T12:46:50+00:00",
-      "fixtures_checked_at": "2026-12-26T12:46:12+00:00",
+      "fixtures_checked_at": "2026-12-26T07:46:43+00:00",
       "fixtures_status": "backup",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 24,
