@@ -2,21 +2,21 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 67,
-  "checked_at": "2026-12-28T13:47:35+00:00",
+  "checked_at": "2026-12-28T14:33:11+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
       "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-28T13:47:35+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "message": "La fuente no ha publicado los datos esperados del equipo",
+      "checked_at": "2026-12-28T14:33:11+00:00",
+      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
     },
     {
-      "id": "p-8167645e-ac79-49a9-9eae-b0ed6e5e0119",
+      "id": "p-7ad6807d-7185-4f06-b5f6-2150e4ddec10",
       "state": "pending",
-      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
-      "checked_at": "2026-12-28T13:47:35+00:00",
-      "control_fingerprint": "41b68d486b37cabda9dfb200c7b98bd8312710aacf416f7e91a1632753e33e0a"
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-28T14:33:11+00:00",
+      "control_fingerprint": "960cc075f1bcf56f89c9477f512cd64a057f9ea01b21efd04cd8056f5da6030e"
     },
     {
       "id": "jorge-martin-andres",
@@ -405,13 +405,6 @@
       "state": "verified"
     },
     {
-      "id": "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
-      "state": "pending",
-      "message": "La fuente no ha publicado los datos esperados del equipo",
-      "checked_at": "2026-12-28T08:46:02+00:00",
-      "control_fingerprint": "c21ec8c63b7c1c8e268e68755f8f966c7124e947ce715911d9a901ed896d392a"
-    },
-    {
       "id": "p-241a5873-e1ac-4408-ac98-e2d44219156a",
       "state": "verified"
     },
@@ -421,6 +414,14 @@
       "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
       "checked_at": "2026-12-28T09:34:21+00:00",
       "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
+    },
+    {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-28T13:47:35+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
@@ -771,23 +772,23 @@
       "priority_calendar": false
     },
     {
-      "id": "p-7ad6807d-7185-4f06-b5f6-2150e4ddec10",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-28T08:46:02+00:00",
-      "control_fingerprint": "960cc075f1bcf56f89c9477f512cd64a057f9ea01b21efd04cd8056f5da6030e"
-    },
-    {
       "id": "p-9f5db05a-3a2d-40fd-8dc2-1b1ca1be660a",
       "state": "pending",
       "message": "El nombre completo no confirma un único equipo con ficha y calendario de esta temporada. Se reintentará automáticamente; revisa nombre, filial y categoría en Hundra OS.",
       "checked_at": "2026-12-28T10:47:32+00:00",
       "control_fingerprint": "7f45566bdba7ba7687e0b9f891d14c9719d4381fc95adb64868aad1609d761e4"
+    },
+    {
+      "id": "p-8167645e-ac79-49a9-9eae-b0ed6e5e0119",
+      "state": "pending",
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-28T13:47:35+00:00",
+      "control_fingerprint": "41b68d486b37cabda9dfb200c7b98bd8312710aacf416f7e91a1632753e33e0a"
     }
   ],
-  "wana_retry_after": "2026-12-28T12:51:38.185872+00:00",
+  "wana_retry_after": "2026-12-28T14:38:11.476917+00:00",
   "wana_subscription_pauses": {
-    "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-28T07:36:44.761131+00:00",
+    "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-28T13:38:32.556533+00:00",
     "https://wanafutbol.com/equipo/aqua-hotel-futbol-club-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T07:53:04.244857+00:00",
     "https://wanafutbol.com/equipo/ud-san-mauro-preferent-juvenils-a/calendario.ics": "2026-12-19T18:21:07.124171+00:00",
     "https://wanafutbol.com/equipo/ce-riudebitlles-quarta-catalana-a/calendario.ics": "2026-12-17T10:09:20.840620+00:00",
@@ -796,12 +797,12 @@
     "https://wanafutbol.com/equipo/fc-cerdanyola-valles-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T02:06:48.902437+00:00",
     "https://wanafutbol.com/equipo/escola-de-futbol-stoitchkov-racing-sarria-juvenil-primera-divisio-a/calendario.ics": "2026-12-28T05:07:30.905960+00:00",
     "https://wanafutbol.com/equipo/gimnastic-de-tarragona-preferent-juvenils-c/calendario.ics": "2026-12-17T10:09:36.458833+00:00",
-    "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b/calendario.ics": "2026-12-28T12:26:39.703824+00:00",
+    "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b/calendario.ics": "2026-12-28T14:38:11.476917+00:00",
     "https://wanafutbol.com/equipo/canyelles-assoc-esp-cf-quarta-catalana-b/calendario.ics": "2026-12-28T12:51:38.185872+00:00",
     "https://wanafutbol.com/equipo/unio-f-base-jabac-i-terrassa-juvenil-primera-divisio-a/calendario.ics": "2026-12-19T02:06:56.263012+00:00",
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "priority",
+  "intake_mode": "backfill",
   "intake_ids": []
 }
