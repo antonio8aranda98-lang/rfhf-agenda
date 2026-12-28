@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T10:19:00+00:00",
+  "generated_at": "2026-12-28T10:35:02+00:00",
   "season": "2026-2027",
-  "registry_revision": 65,
+  "registry_revision": 66,
   "federations": [
     {
       "id": "madrid",
@@ -2836,62 +2836,6 @@
           "played": 8,
           "minutes": 0,
           "goals": 8
-        },
-        "calendar_complete": true
-      },
-      "calendar_complete": true
-    },
-    {
-      "id": "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e",
-      "name": "Estevao Gomes",
-      "federation": "madrid",
-      "collaborator": "Mario Rodriguez",
-      "team": "CDE RACING VICALVARO",
-      "competition_label": "SEGUNDA AFICIONADO · Grupo 5",
-      "source": "https://www.rffm.es/fichajugador/16723772",
-      "provider": "federation",
-      "stats_attempted_at": "2026-12-25T19:05:01+00:00",
-      "fixtures_checked_at": "2026-12-28T06:02:47+00:00",
-      "team_id": "24026721",
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "age_category": "senior",
-      "team_age_category": "senior",
-      "stats": {
-        "team_played": 12,
-        "called_up": 0,
-        "starts": 0,
-        "bench": 0,
-        "minutes": 0,
-        "goals": 0,
-        "played": 0,
-        "assists": null,
-        "yellow": null,
-        "red": null
-      },
-      "logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "stats_note": "Convocado = titular o suplente en el acta. Los minutos calculados usan tiempo reglamentario, sin añadido.",
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "coverage": {
-        "team_played": 12,
-        "acts_checked": 12,
-        "minutes_checked": 12,
-        "minutes_method": "Tiempo reglamentario según acta; no incluye añadido.",
-        "confirmed": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        },
-        "field_checked": {
-          "called_up": 12,
-          "starts": 12,
-          "bench": 12,
-          "played": 12,
-          "minutes": 12,
-          "goals": 12
         },
         "calendar_complete": true
       },
@@ -24500,57 +24444,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631198",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "PEÑA TORREJONENSE SAN ISIDRO 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-09-27",
-      "time": "19:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631198",
-      "venue": "TORREJÓN DE ARDOZ - 'GUTI' (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011604663_ESCUDO_2023_PTSI_RFMF.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 3,
-      "score_away": 4,
-      "round": 1,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "10987881",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:43+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:40+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5676233",
       "federation": "madrid",
       "player_ids": [
@@ -30177,57 +30070,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631206",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "CLUB CIUDAD HENARES",
-      "date": "2026-10-04",
-      "time": "21:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631206",
-      "venue": "CAMPO VALDEBERNARDO 2 (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014258349_CLUB_CIUDAD_HENARES.png",
-      "score_home": 1,
-      "score_away": 3,
-      "round": 2,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "4922523",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:42+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:40+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-ffcm-23077218-1-C-D-GUADALAJARA-C-C-D-SIGUENZA-A",
       "federation": "madrid",
       "player_ids": [
@@ -34092,57 +33934,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-62526250-46ee-4948-ac5f-35fc000dd68f"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631213",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE ARGENTINO DE FUTBOL 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-10-11",
-      "time": "12:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631213",
-      "venue": "ALCALA - DISTRITO 2 LA GAL(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011916580_descarga.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 1,
-      "score_away": 4,
-      "round": 3,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24010042",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:41+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T17:34:40+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "is_internal_matchup": false
     },
@@ -39205,57 +38996,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-327c7b24-937c-4dd7-919d-5cf271aea7ef"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631221",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "C.F.D. FUTURO SAN FRANCISCO",
-      "date": "2026-10-18",
-      "time": "12:45",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631221",
-      "venue": "CAMPO VALDEBERNARDO 2 (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0000048000_3343_futurosanfranciscoesc.jpg",
-      "score_home": 2,
-      "score_away": 2,
-      "round": 4,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "1338",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:43+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:39+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -50453,57 +50193,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631236",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "S.A.D. ESPARTALES SUR 'B'",
-      "date": "2026-11-01",
-      "time": "13:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631236",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011255480_S.A.D._A.V._ESPARTALES_SUR.png",
-      "score_home": 7,
-      "score_away": 1,
-      "round": 6,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "847180",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:42+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:39+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646366",
       "federation": "madrid",
       "player_ids": [
@@ -56369,57 +56058,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631244",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "CAMARMA C.F. 'C'",
-      "date": "2026-11-08",
-      "time": "12:30",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631244",
-      "venue": "CAMPO VALDEBERNARDO 2 (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014336124_3AAF038D_A91C_4B65_A30E_C43F0E5043BE_2.PNG",
-      "score_home": 3,
-      "score_away": 1,
-      "round": 7,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "27333450",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:40+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T21:35:39+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646375",
       "federation": "madrid",
       "player_ids": [
@@ -61269,57 +60907,6 @@
         "p-01ac3a21-0ef4-4ec6-a54d-f7e88384342c"
       ],
       "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631253",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "ESC. FUT. EL OLIVO DE COSLADA 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-11-15",
-      "time": "11:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631253",
-      "venue": "COSLADA - BARRIO DEL PUERTO (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011108074_olivo.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 1,
-      "score_away": 2,
-      "round": 8,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "1946",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T23:20:57+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T23:20:52+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
       "is_internal_matchup": false
     },
     {
@@ -67726,57 +67313,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-30526fbe-539f-4f16-8ac4-d0411f729499"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631261",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "A.D. LA PLATA-TR82 'B'",
-      "date": "2026-11-22",
-      "time": "11:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631261",
-      "venue": "CAMPO VALDEBERNARDO 2 (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014276356_la_plata.png",
-      "score_home": 4,
-      "score_away": 0,
-      "round": 9,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "17134169",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T23:20:55+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-10T23:20:52+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -75323,57 +74859,6 @@
       "is_internal_matchup": true
     },
     {
-      "id": "madrid-5631270",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "LOS SANTOS DE LA HUMOSA C.F.",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-11-29",
-      "time": "18:15",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631270",
-      "venue": "LOS SANTOS DE LA HUMOSA (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0012097154_file_00000000252c71f4966c11431b2ab379.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 1,
-      "score_away": 3,
-      "round": 10,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "466673",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-13T15:37:55+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-13T15:37:49+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "murcia-14452266-11",
       "federation": "murcia",
       "player_ids": [
@@ -76559,57 +76044,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "iker-piqueras-mora"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5738941",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "A.D. CHORRILLO DISTRITO VIII",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-12-05",
-      "time": "10:30",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5738941",
-      "venue": "ALCALA - CIUDAD DPTVA. EL VAL 1 (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0012078668_AD_CHORRILLO_escudo_2024_page_0001.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 2,
-      "score_away": 1,
-      "round": 5,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "13555226",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-15T11:39:29+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-15T11:39:23+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "is_internal_matchup": false
     },
@@ -82091,57 +81525,6 @@
       "is_internal_matchup": true
     },
     {
-      "id": "madrid-5631278",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "C.D.E. REMAR C.F.",
-      "date": "2026-12-13",
-      "time": "15:00",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631278",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": null,
-      "score_home": 3,
-      "score_away": 4,
-      "round": 11,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "24026721",
-      "away_team_id": "2733719",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-25T19:05:17+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-25T19:05:15+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "catalunya-4194713",
       "federation": "catalunya",
       "player_ids": [
@@ -87620,57 +87003,6 @@
       "schedule_status": "ok",
       "updated_at": "2026-12-22T19:02:33+00:00",
       "participation_source": {}
-    },
-    {
-      "id": "madrid-5631287",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE. POLIGONO H SAN BLAS 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2026-12-20",
-      "time": "12:40",
-      "status": "finished",
-      "source": "https://www.rffm.es/acta-partido/5631287",
-      "venue": "COLEGIO EL SOL (HA)(HA)",
-      "locality": null,
-      "address": null,
-      "latitude": null,
-      "longitude": null,
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014258092_ESC_C.D.E._POLIGONO_H_SAN_BLAS.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": 0,
-      "score_away": 2,
-      "round": 12,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": {
-          "called_up": 0,
-          "starts": 0,
-          "bench": 0,
-          "played": 0,
-          "minutes": 0,
-          "goals": 0
-        }
-      },
-      "home_team_id": "6818224",
-      "away_team_id": "24026721",
-      "participation_checked_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-25T19:05:16+00:00"
-      },
-      "participation_attempted_at": {
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e": "2026-12-25T19:05:15+00:00"
-      },
-      "updated_at": "2026-12-25T19:05:17+00:00",
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
     },
     {
       "id": "murcia-24069902-13",
@@ -95957,44 +95289,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631295",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "SINABRO PCAH F.C.",
-      "date": "2027-01-17",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631295",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011755785_______1.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 13,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "12234752",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646432",
       "federation": "madrid",
       "player_ids": [
@@ -100345,44 +99639,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631304",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "A.D. NAYA 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-01-24",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631304",
-      "venue": "ALCALA - ISIDRO CEDIEL (HA)(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "CALLE CUESTA DE TEATINOS S/N",
-      "latitude": "40.4945269",
-      "longitude": "-3.3602959",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011707116_escudo_naya.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 14,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "9032683",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646442",
       "federation": "madrid",
       "player_ids": [
@@ -104640,44 +103896,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631312",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "DEPORTIVO ARDOZ",
-      "date": "2027-01-31",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631312",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0010965242_Sin_titulo.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 15,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "12235273",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646450",
       "federation": "madrid",
       "player_ids": [
@@ -108415,44 +107633,6 @@
       "away_player_ids": [
         "p-c62c99d8-afe4-4010-a0ef-53fc084ed921"
       ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631318",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "PEÑA TORREJONENSE SAN ISIDRO 'B'",
-      "date": "2027-02-07",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631318",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011604663_ESCUDO_2023_PTSI_RFMF.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 16,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "10987881",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
       "is_internal_matchup": false
     },
     {
@@ -112783,44 +111963,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631326",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CLUB CIUDAD HENARES",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-02-14",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631326",
-      "venue": "ALCALA - I.E.S. ANTONIO MACHADO (HA)(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "CALLE ALALPARDO 2",
-      "latitude": "40.4907467",
-      "longitude": "-3.3704347",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014258349_CLUB_CIUDAD_HENARES.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 17,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "4922523",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646468",
       "federation": "madrid",
       "player_ids": [
@@ -116770,44 +115912,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-5caca805-bf45-40ee-8c28-624512fe640c"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631333",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "CDE ARGENTINO DE FUTBOL 'B'",
-      "date": "2027-02-21",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631333",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011916580_descarga.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 18,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "24010042",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -121259,44 +120363,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631341",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "C.F.D. FUTURO SAN FRANCISCO",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-02-28",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631341",
-      "venue": "ALCALA - DISTRITO 2 LA GAL(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "CALLE CAMINO DE LAS CALLEJUELAS Nº 2",
-      "latitude": "40.4821813",
-      "longitude": "-3.3809977",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0000048000_3343_futurosanfranciscoesc.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 19,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "1338",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646485",
       "federation": "madrid",
       "player_ids": [
@@ -125618,44 +124684,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631348",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "A.D. CHORRILLO DISTRITO VIII",
-      "date": "2027-03-07",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631348",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0012078668_AD_CHORRILLO_escudo_2024_page_0001.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 20,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "13555226",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646493",
       "federation": "madrid",
       "player_ids": [
@@ -129869,44 +128897,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631356",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "S.A.D. ESPARTALES SUR 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-03-14",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631356",
-      "venue": "ALCALA - ESPARTALES (HA)(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "ROTONDA PADRE SOLER 37",
-      "latitude": "40.503016",
-      "longitude": "-3.373271",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011255480_S.A.D._A.V._ESPARTALES_SUR.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 21,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "847180",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646502",
       "federation": "madrid",
       "player_ids": [
@@ -131744,44 +130734,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-c62c99d8-afe4-4010-a0ef-53fc084ed921"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631364",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CAMARMA C.F. 'C'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-03-21",
-      "time": "13:00",
-      "status": "scheduled",
-      "source": "https://www.rffm.es/acta-partido/5631364",
-      "venue": "CAMARMA DE ESTERUELAS - PVO. MUNICIPAL (HA)(HA)",
-      "locality": "Camarma De Esteruelas",
-      "address": "CAMINO DEL MOLINO S/N",
-      "latitude": "40.5364406",
-      "longitude": "-3.3776259",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014336124_3AAF038D_A91C_4B65_A30E_C43F0E5043BE_2.PNG",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 22,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "27333450",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "is_internal_matchup": false
     },
@@ -137880,44 +136832,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631373",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "ESC. FUT. EL OLIVO DE COSLADA 'B'",
-      "date": "2027-04-04",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631373",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011108074_olivo.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 23,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "1946",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646519",
       "federation": "madrid",
       "player_ids": [
@@ -142128,44 +141042,6 @@
       "home_player_ids": [],
       "away_player_ids": [
         "p-c62c99d8-afe4-4010-a0ef-53fc084ed921"
-      ],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631381",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "A.D. LA PLATA-TR82 'B'",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-04-11",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631381",
-      "venue": "TORREJÓN DE ARDOZ - 'GUTI' (HA)(HA)",
-      "locality": "Torrejón De Ardoz",
-      "address": "AVDA. DE LA CONSTITUCIÓN 193",
-      "latitude": "40.463410229165454",
-      "longitude": "-3.4479211946558306",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014276356_la_plata.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 24,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "17134169",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "is_internal_matchup": false
     },
@@ -146476,44 +145352,6 @@
         "p-5caca805-bf45-40ee-8c28-624512fe640c"
       ],
       "is_internal_matchup": true
-    },
-    {
-      "id": "madrid-5631390",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "LOS SANTOS DE LA HUMOSA C.F.",
-      "date": "2027-04-18",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631390",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0012097154_file_00000000252c71f4966c11431b2ab379.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 25,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "466673",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
     },
     {
       "id": "madrid-5646538",
@@ -150950,44 +149788,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631398",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "C.D.E. REMAR C.F.",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-04-25",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631398",
-      "venue": "ALCALA - DISTRITO 2 LA GAL(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "CALLE CAMINO DE LAS CALLEJUELAS Nº 2",
-      "latitude": "40.4821813",
-      "longitude": "-3.3809977",
-      "home_logo": null,
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 26,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "2733719",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646547",
       "federation": "madrid",
       "player_ids": [
@@ -155313,44 +154113,6 @@
       "participation_source": {},
       "home_player_ids": [
         "p-5caca805-bf45-40ee-8c28-624512fe640c"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631407",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "CDE. POLIGONO H SAN BLAS 'B'",
-      "date": "2027-05-02",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631407",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014258092_ESC_C.D.E._POLIGONO_H_SAN_BLAS.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 27,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "6818224",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
       ],
       "away_player_ids": [],
       "is_internal_matchup": false
@@ -159713,44 +158475,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631415",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "SINABRO PCAH F.C.",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-05-09",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631415",
-      "venue": "ALCALA - DISTRITO 2 LA GAL(HA)",
-      "locality": "Alcalá De Henares",
-      "address": "CALLE CAMINO DE LAS CALLEJUELAS Nº 2",
-      "latitude": "40.4821813",
-      "longitude": "-3.3809977",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011755785_______1.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 28,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "12234752",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646569",
       "federation": "madrid",
       "player_ids": [
@@ -163667,44 +162391,6 @@
       "is_internal_matchup": false
     },
     {
-      "id": "madrid-5631424",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "CDE RACING VICALVARO",
-      "away": "A.D. NAYA 'B'",
-      "date": "2027-05-16",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631424",
-      "venue": "CAMPO VALDEBERNARDO 1 (HA) (HA)",
-      "locality": "Madrid",
-      "address": "AVDA. DE LA AURORA BOREAL, 4",
-      "latitude": "40.4002411",
-      "longitude": "-3.6108976",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0011707116_escudo_naya.jpg",
-      "score_home": null,
-      "score_away": null,
-      "round": 29,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "24026721",
-      "away_team_id": "9032683",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
       "id": "madrid-5646576",
       "federation": "madrid",
       "player_ids": [
@@ -167234,44 +165920,6 @@
         "p-c62c99d8-afe4-4010-a0ef-53fc084ed921"
       ],
       "away_player_ids": [],
-      "is_internal_matchup": false
-    },
-    {
-      "id": "madrid-5631432",
-      "federation": "madrid",
-      "player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
-      "home": "DEPORTIVO ARDOZ",
-      "away": "CDE RACING VICALVARO",
-      "date": "2027-05-23",
-      "time": null,
-      "status": "time_pending",
-      "source": "https://www.rffm.es/acta-partido/5631432",
-      "venue": "TORREJÓN DE ARDOZ - ESTADIO J.A. SAMARANCH (HA)(HA)",
-      "locality": "Torrejón De Ardoz",
-      "address": "CALLE DE SAN FERNANDO S/N",
-      "latitude": "40.4614336",
-      "longitude": "-3.4887685",
-      "home_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0010965242_Sin_titulo.jpg",
-      "away_logo": "https://appweb.rffm.es/pnfg/pimg/Clubes/00100_0014298854_5251_racing_vilcavaro.png",
-      "score_home": null,
-      "score_away": null,
-      "round": 30,
-      "competition_id": "26738300",
-      "group_id": "26738304",
-      "season": "2026-2027",
-      "participation": {},
-      "home_team_id": "12235273",
-      "away_team_id": "24026721",
-      "participation_checked_at": {},
-      "updated_at": "2026-12-15T11:39:29+00:00",
-      "participation_attempted_at": {},
-      "participation_source": {},
-      "home_player_ids": [],
-      "away_player_ids": [
-        "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e"
-      ],
       "is_internal_matchup": false
     },
     {

@@ -1,9 +1,16 @@
 {
   "schema_version": 1,
   "resolver_version": 18,
-  "revision": 65,
-  "checked_at": "2026-12-28T10:18:59+00:00",
+  "revision": 66,
+  "checked_at": "2026-12-28T10:35:01+00:00",
   "players": [
+    {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-28T10:32:59+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+    },
     {
       "id": "p-9f5db05a-3a2d-40fd-8dc2-1b1ca1be660a",
       "state": "pending",
@@ -303,11 +310,7 @@
     },
     {
       "id": "p-f2a6ecbf-8bbe-4936-8d7f-c7b48388ac0e",
-      "state": "verified",
-      "checked_at": "2026-12-10T13:23:11+00:00",
-      "control_fingerprint": "f30c38fd15dce458fa525ad45b5f8c23bcb496314a8ff3f94235947e1a96310d",
-      "priority_calendar": false,
-      "calendar_attempted_at": "2026-12-10T13:23:13+00:00"
+      "state": "inactive"
     },
     {
       "id": "p-074fd601-5fdb-412c-b493-564bb61f64d0",
@@ -417,14 +420,6 @@
       "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
       "checked_at": "2026-12-28T09:34:21+00:00",
       "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969"
-    },
-    {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-28T09:46:23+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
-      "waiting_priority": true
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",

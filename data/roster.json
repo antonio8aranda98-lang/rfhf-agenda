@@ -3021,7 +3021,7 @@
       "federation": "madrid",
       "collaborator": "Mario Rodriguez",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "senior",
       "identity_revision": 48
     },
@@ -3168,5 +3168,5 @@
       "identity_revision": 52
     }
   ],
-  "registry_revision": 65
+  "registry_revision": 66
 }
