@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T15:17:13+00:00",
+  "generated_at": "2026-12-29T15:31:53+00:00",
   "season": "2026-2027",
-  "registry_revision": 69,
+  "registry_revision": 70,
   "federations": [
     {
       "id": "madrid",
@@ -1072,7 +1072,7 @@
       "failed_players": [
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
-      "retry_after": "2026-12-29T12:46:24+00:00",
+      "retry_after": "2026-12-29T16:31:52+00:00",
       "fixtures_checked_at": "2026-12-29T11:46:25+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
