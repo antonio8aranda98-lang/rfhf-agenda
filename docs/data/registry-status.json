@@ -2,14 +2,21 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 67,
-  "checked_at": "2026-12-29T06:16:40+00:00",
+  "checked_at": "2026-12-29T06:46:46+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-29T06:16:40+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "checked_at": "2026-12-29T06:46:46+00:00",
+      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
+    },
+    {
+      "id": "p-8167645e-ac79-49a9-9eae-b0ed6e5e0119",
+      "state": "pending",
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-29T06:46:46+00:00",
+      "control_fingerprint": "41b68d486b37cabda9dfb200c7b98bd8312710aacf416f7e91a1632753e33e0a"
     },
     {
       "id": "jorge-martin-andres",
@@ -424,6 +431,14 @@
       "calendar_attempted_at": "2026-12-28T22:47:32+00:00"
     },
     {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-29T06:16:40+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
+    },
+    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
@@ -757,13 +772,6 @@
       "state": "inactive"
     },
     {
-      "id": "p-3fcc9fee-48a0-498d-90ef-5c6c2793a17c",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-28T21:17:17+00:00",
-      "control_fingerprint": "bc18a4a2e872bd14b829053a81ddfd7c5d9195313488cb85eb4fec3755c6ef0b"
-    },
-    {
       "id": "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c",
       "state": "verified",
       "checked_at": "2026-12-17T07:26:00+00:00",
@@ -784,13 +792,6 @@
       "message": "El nombre completo no confirma un único equipo con ficha y calendario de esta temporada. Se reintentará automáticamente; revisa nombre, filial y categoría en Hundra OS.",
       "checked_at": "2026-12-29T04:02:52+00:00",
       "control_fingerprint": "7f45566bdba7ba7687e0b9f891d14c9719d4381fc95adb64868aad1609d761e4"
-    },
-    {
-      "id": "p-8167645e-ac79-49a9-9eae-b0ed6e5e0119",
-      "state": "pending",
-      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
-      "checked_at": "2026-12-28T21:17:17+00:00",
-      "control_fingerprint": "41b68d486b37cabda9dfb200c7b98bd8312710aacf416f7e91a1632753e33e0a"
     }
   ],
   "wana_retry_after": "2026-12-29T05:07:37.857824+00:00",
@@ -810,6 +811,6 @@
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "priority",
+  "intake_mode": "backfill",
   "intake_ids": []
 }
