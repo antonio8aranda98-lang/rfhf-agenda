@@ -2,14 +2,14 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 68,
-  "checked_at": "2026-12-29T07:32:57+00:00",
+  "checked_at": "2026-12-29T07:47:22+00:00",
   "players": [
     {
-      "id": "p-ad2f09cb-4249-4170-859f-0afe3cc8486e",
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
       "state": "pending",
-      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
-      "checked_at": "2026-12-29T07:32:57+00:00",
-      "control_fingerprint": "f82c4236a5ff663cd32b34d281e2f695dcbfc321a2715fcf952d33f13bdf1c4e"
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-29T07:47:22+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
     },
     {
       "id": "jorge-martin-andres",
@@ -424,14 +424,6 @@
       "calendar_attempted_at": "2026-12-28T22:47:32+00:00"
     },
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-29T07:02:57+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
-      "waiting_priority": true
-    },
-    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
@@ -799,6 +791,13 @@
       "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
       "checked_at": "2026-12-29T06:46:46+00:00",
       "control_fingerprint": "41b68d486b37cabda9dfb200c7b98bd8312710aacf416f7e91a1632753e33e0a"
+    },
+    {
+      "id": "p-ad2f09cb-4249-4170-859f-0afe3cc8486e",
+      "state": "pending",
+      "message": "Sin equipo indicado en Hundra OS. La búsqueda se iniciará automáticamente cuando tenga club.",
+      "checked_at": "2026-12-29T07:32:57+00:00",
+      "control_fingerprint": "f82c4236a5ff663cd32b34d281e2f695dcbfc321a2715fcf952d33f13bdf1c4e"
     }
   ],
   "wana_retry_after": "2026-12-29T05:07:37.857824+00:00",
