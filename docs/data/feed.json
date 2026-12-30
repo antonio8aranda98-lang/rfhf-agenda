@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T19:03:04+00:00",
+  "generated_at": "2026-12-30T19:25:36+00:00",
   "season": "2026-2027",
   "registry_revision": 70,
   "federations": [
@@ -16,13 +16,65 @@
       "failed_players": [
         "p-caa0133b-9b5f-4165-961a-2349bf6e02e5"
       ],
-      "fixtures_checked_at": "2026-12-30T19:02:25+00:00",
-      "fixtures_status": "ok",
-      "fixtures_groups_checked": 67,
+      "fixtures_checked_at": "2026-12-30T19:25:35+00:00",
+      "fixtures_status": "partial",
+      "fixtures_groups_checked": 57,
       "fixtures_groups_total": 67,
-      "fixtures_failed_groups": [],
-      "fixtures_errors": [],
-      "fixtures_updated_at": "2026-12-30T19:02:25+00:00",
+      "fixtures_failed_groups": [
+        "ffcm-229284",
+        "rfcylf-15245",
+        "rfef-23289693",
+        "frf-2007200301",
+        "ffcm-1857647",
+        "rfef-23289692",
+        "frf-2007214201",
+        "ffcm-33272",
+        "ffcm-33266",
+        "ffcm-30995"
+      ],
+      "fixtures_errors": [
+        {
+          "team": "C.D. GUADALAJARA \"C\"",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "C.D. Isoba",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "AD Sporting Hortaleza",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "ALFARO",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "C.D. ALAMEDA DE LA SAGRA E.M.F.",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "CF Trival Valderas Alcorcón",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "LA CALZADA",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "C.D. AZUQUECA SAD",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "C.D. GUADALAJARA \"B\"",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "C.D. GUADALAJARA",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        }
+      ],
+      "fixtures_updated_at": "2026-12-30T19:25:35+00:00",
       "fixtures_last_success": "2026-12-30T19:02:25+00:00",
       "fixtures_backup_groups": [],
       "fixtures_interrupted": false,
@@ -50,93 +102,93 @@
             "members": {
               "p-0029c9b5-bf44-46c2-af2a-bb4afeac950b": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:05+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:22:49+00:00",
             "last_success_at": "2026-12-30T13:04:05+00:00",
-            "next_check_at": "2026-12-30T19:04:05+00:00"
+            "next_check_at": "2026-12-30T19:52:49+00:00"
           },
           "7e59db5f88f047f501dd842e": {
             "members": {
               "p-d31e3297-f329-4af6-a3ef-04b33c70887e": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:06+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:24:22+00:00",
             "last_success_at": "2026-12-30T13:04:06+00:00",
-            "next_check_at": "2026-12-30T19:04:06+00:00"
+            "next_check_at": "2026-12-30T19:54:22+00:00"
           },
           "39ef436c3f0a6362f6821c9f": {
             "members": {
               "p-456b34e2-dcb5-41e1-84f9-b846e9b0a82c": 55
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:09+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:25:32+00:00",
             "last_success_at": "2026-12-30T13:04:09+00:00",
-            "next_check_at": "2026-12-30T19:04:09+00:00"
+            "next_check_at": "2026-12-30T19:55:32+00:00"
           },
           "88fcf00b00bd8dfd13329871": {
             "members": {
               "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:50+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:20:44+00:00",
             "last_success_at": "2026-12-30T13:03:50+00:00",
-            "next_check_at": "2026-12-30T19:03:50+00:00"
+            "next_check_at": "2026-12-30T19:50:44+00:00"
           },
           "2dc6a7441a1222a731d13305": {
             "members": {
               "p-6326a3bb-e873-41f8-8f01-d6e5e810d15d": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:09+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:24:57+00:00",
             "last_success_at": "2026-12-30T13:04:09+00:00",
-            "next_check_at": "2026-12-30T19:04:09+00:00"
+            "next_check_at": "2026-12-30T19:54:57+00:00"
           },
           "7e41d1a120052fa80d928786": {
             "members": {
               "p-9258719a-7296-44bf-9a09-41eb00107cda": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:05+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:23:13+00:00",
             "last_success_at": "2026-12-30T13:04:05+00:00",
-            "next_check_at": "2026-12-30T19:04:05+00:00"
+            "next_check_at": "2026-12-30T19:53:13+00:00"
           },
           "160656ab1ec4d05eafdc73a8": {
             "members": {
               "p-a1bb9309-65b3-451b-96ee-080aa8537660": 0,
               "p-4756c9a7-0982-40ff-b10f-f4cc5d1511ed": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:01+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:22:15+00:00",
             "last_success_at": "2026-12-30T13:04:01+00:00",
-            "next_check_at": "2026-12-30T19:04:01+00:00"
+            "next_check_at": "2026-12-30T19:52:15+00:00"
           },
           "63d249e8867e50cb2a9a6e16": {
             "members": {
               "p-ee275004-f785-42ef-99df-be2df81d225e": 0,
               "p-de77b47c-d2ae-4cb9-ab18-373a4dc26a68": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:58+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:21:41+00:00",
             "last_success_at": "2026-12-30T13:03:58+00:00",
-            "next_check_at": "2026-12-30T19:03:58+00:00"
+            "next_check_at": "2026-12-30T19:51:41+00:00"
           },
           "5e1aefb393453a5d1ed4d766": {
             "members": {
               "p-5ae2cf0b-fdcb-4ab3-91cd-8ee188983405": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:54+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:21:18+00:00",
             "last_success_at": "2026-12-30T13:03:54+00:00",
-            "next_check_at": "2026-12-30T19:03:54+00:00"
+            "next_check_at": "2026-12-30T19:51:18+00:00"
           },
           "64a908b49023fe797e9b2926": {
             "members": {
               "p-a53947ba-45d7-4e5a-962f-26696e074f29": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:05+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:23:48+00:00",
             "last_success_at": "2026-12-30T13:04:05+00:00",
-            "next_check_at": "2026-12-30T19:04:05+00:00"
+            "next_check_at": "2026-12-30T19:53:48+00:00"
           },
           "a3cb80efa5e9507b310132a1": {
             "members": {
@@ -146,18 +198,18 @@
               "p-c8d1118c-4f5b-4ebd-b236-40fb2aa6daa8": 59
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:24+00:00",
-            "last_success_at": "2026-12-30T13:03:24+00:00",
-            "next_check_at": "2026-12-30T19:03:24+00:00"
+            "last_attempt_at": "2026-12-30T19:19:41+00:00",
+            "last_success_at": "2026-12-30T19:19:41+00:00",
+            "next_check_at": "2026-12-31T01:19:41+00:00"
           },
           "a8618b01cbd4936fdd1c5d78": {
             "members": {
               "p-b26a4868-f958-4714-b575-feeeadd6de2b": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:39+00:00",
-            "last_success_at": "2026-12-30T13:03:39+00:00",
-            "next_check_at": "2026-12-30T19:03:39+00:00"
+            "last_attempt_at": "2026-12-30T19:20:00+00:00",
+            "last_success_at": "2026-12-30T19:20:00+00:00",
+            "next_check_at": "2026-12-31T01:20:00+00:00"
           },
           "e4b7755229da9105a2078eff": {
             "members": {
@@ -248,18 +300,18 @@
               "p-4eb8c0b4-9a99-48de-adf7-175894e34b52": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:30+00:00",
-            "last_success_at": "2026-12-30T13:03:30+00:00",
-            "next_check_at": "2026-12-30T19:03:30+00:00"
+            "last_attempt_at": "2026-12-30T19:19:48+00:00",
+            "last_success_at": "2026-12-30T19:19:48+00:00",
+            "next_check_at": "2026-12-31T01:19:48+00:00"
           },
           "3fedcd95116e78dfad571ca0": {
             "members": {
               "p-01ac3a21-0ef4-4ec6-a54d-f7e88384342c": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:33+00:00",
-            "last_success_at": "2026-12-30T13:03:33+00:00",
-            "next_check_at": "2026-12-30T19:03:33+00:00"
+            "last_attempt_at": "2026-12-30T19:19:52+00:00",
+            "last_success_at": "2026-12-30T19:19:52+00:00",
+            "next_check_at": "2026-12-31T01:19:52+00:00"
           },
           "b115dddb6740bb5c85215468": {
             "members": {
@@ -288,9 +340,9 @@
               "p-3b53f8a0-f6e4-4a0e-b23c-3e0d8538c882": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:34+00:00",
-            "last_success_at": "2026-12-30T13:03:34+00:00",
-            "next_check_at": "2026-12-30T19:03:34+00:00"
+            "last_attempt_at": "2026-12-30T19:19:53+00:00",
+            "last_success_at": "2026-12-30T19:19:53+00:00",
+            "next_check_at": "2026-12-31T01:19:53+00:00"
           },
           "76c4fbcc9274a7454f86f474": {
             "members": {
@@ -300,27 +352,27 @@
               "p-8331d66f-11f8-46a2-ba70-e1b577dfb24b": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:40+00:00",
-            "last_success_at": "2026-12-30T13:03:40+00:00",
-            "next_check_at": "2026-12-30T19:03:40+00:00"
+            "last_attempt_at": "2026-12-30T19:20:01+00:00",
+            "last_success_at": "2026-12-30T19:20:01+00:00",
+            "next_check_at": "2026-12-31T01:20:01+00:00"
           },
           "c86e238c803f39394e44f567": {
             "members": {
               "p-8f643924-4932-457d-839f-dd3b87cd5722": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:40+00:00",
-            "last_success_at": "2026-12-30T13:03:40+00:00",
-            "next_check_at": "2026-12-30T19:03:40+00:00"
+            "last_attempt_at": "2026-12-30T19:20:01+00:00",
+            "last_success_at": "2026-12-30T19:20:01+00:00",
+            "next_check_at": "2026-12-31T01:20:01+00:00"
           },
           "44a7403223522a00bf064cb5": {
             "members": {
               "p-3b744ab9-4dc8-4dde-be1a-a737ffd2a491": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:34+00:00",
-            "last_success_at": "2026-12-30T13:03:34+00:00",
-            "next_check_at": "2026-12-30T19:03:34+00:00"
+            "last_attempt_at": "2026-12-30T19:19:53+00:00",
+            "last_success_at": "2026-12-30T19:19:53+00:00",
+            "next_check_at": "2026-12-31T01:19:53+00:00"
           },
           "97390997f5ddd3f2af11ce83": {
             "members": {
@@ -355,9 +407,9 @@
               "p-2fb0301e-10cd-4e1d-9e61-4671ba184626": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:34+00:00",
-            "last_success_at": "2026-12-30T13:03:34+00:00",
-            "next_check_at": "2026-12-30T19:03:34+00:00"
+            "last_attempt_at": "2026-12-30T19:19:53+00:00",
+            "last_success_at": "2026-12-30T19:19:53+00:00",
+            "next_check_at": "2026-12-31T01:19:53+00:00"
           },
           "66a1bbdb4daaf4ea75dee3d6": {
             "members": {
@@ -366,18 +418,18 @@
               "p-5ad0a64a-a890-4ad4-b377-e13eb992ddb9": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:34+00:00",
-            "last_success_at": "2026-12-30T13:03:34+00:00",
-            "next_check_at": "2026-12-30T19:03:34+00:00"
+            "last_attempt_at": "2026-12-30T19:19:53+00:00",
+            "last_success_at": "2026-12-30T19:19:53+00:00",
+            "next_check_at": "2026-12-31T01:19:53+00:00"
           },
           "92501ae63c53599876888ef4": {
             "members": {
               "p-327c7b24-937c-4dd7-919d-5cf271aea7ef": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:26+00:00",
-            "last_success_at": "2026-12-30T13:03:26+00:00",
-            "next_check_at": "2026-12-30T19:03:26+00:00"
+            "last_attempt_at": "2026-12-30T19:19:44+00:00",
+            "last_success_at": "2026-12-30T19:19:44+00:00",
+            "next_check_at": "2026-12-31T01:19:44+00:00"
           },
           "749b53b549a1f69b54b506e1": {
             "members": {
@@ -385,27 +437,27 @@
               "p-c5003565-9f7d-4408-af9d-bd9a3b2bd5cd": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:34+00:00",
-            "last_success_at": "2026-12-30T13:03:34+00:00",
-            "next_check_at": "2026-12-30T19:03:34+00:00"
+            "last_attempt_at": "2026-12-30T19:19:53+00:00",
+            "last_success_at": "2026-12-30T19:19:53+00:00",
+            "next_check_at": "2026-12-31T01:19:53+00:00"
           },
           "f7b8764079ba5bd6a84962f6": {
             "members": {
               "p-566b1ac5-7f6f-4df3-bcea-8d0e00ec892f": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:29+00:00",
-            "last_success_at": "2026-12-30T13:03:29+00:00",
-            "next_check_at": "2026-12-30T19:03:29+00:00"
+            "last_attempt_at": "2026-12-30T19:19:47+00:00",
+            "last_success_at": "2026-12-30T19:19:47+00:00",
+            "next_check_at": "2026-12-31T01:19:47+00:00"
           },
           "3d3466767debfb27b677a80a": {
             "members": {
               "p-0add7609-8c81-415e-950f-0c75cb5eadb1": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:28+00:00",
-            "last_success_at": "2026-12-30T13:03:28+00:00",
-            "next_check_at": "2026-12-30T19:03:28+00:00"
+            "last_attempt_at": "2026-12-30T19:19:45+00:00",
+            "last_success_at": "2026-12-30T19:19:45+00:00",
+            "next_check_at": "2026-12-31T01:19:45+00:00"
           },
           "928541c5847fa3a40c46a2f1": {
             "members": {
@@ -421,9 +473,9 @@
               "p-23a8ba0a-896b-4390-9573-76a4d215ac4e": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:35+00:00",
-            "last_success_at": "2026-12-30T13:03:35+00:00",
-            "next_check_at": "2026-12-30T19:03:35+00:00"
+            "last_attempt_at": "2026-12-30T19:19:55+00:00",
+            "last_success_at": "2026-12-30T19:19:55+00:00",
+            "next_check_at": "2026-12-31T01:19:55+00:00"
           },
           "f933635b102275da90bfd265": {
             "members": {
@@ -431,18 +483,18 @@
               "p-57ec6fd7-afeb-4124-bf0f-9b04d09a6629": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:36+00:00",
-            "last_success_at": "2026-12-30T13:03:36+00:00",
-            "next_check_at": "2026-12-30T19:03:36+00:00"
+            "last_attempt_at": "2026-12-30T19:19:57+00:00",
+            "last_success_at": "2026-12-30T19:19:57+00:00",
+            "next_check_at": "2026-12-31T01:19:57+00:00"
           },
           "c7b1b3e4ecce44b71575ce5d": {
             "members": {
               "p-61e89fc6-9ca1-492e-9e6f-f8eece8acc8f": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:41+00:00",
-            "last_success_at": "2026-12-30T13:03:41+00:00",
-            "next_check_at": "2026-12-30T19:03:41+00:00"
+            "last_attempt_at": "2026-12-30T19:20:03+00:00",
+            "last_success_at": "2026-12-30T19:20:03+00:00",
+            "next_check_at": "2026-12-31T01:20:03+00:00"
           },
           "e14b661afcf34d9a38b24d99": {
             "members": {
@@ -467,9 +519,9 @@
               "p-e3e6662d-a256-47f4-b837-48158d44512f": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:42+00:00",
-            "last_success_at": "2026-12-30T13:03:42+00:00",
-            "next_check_at": "2026-12-30T19:03:42+00:00"
+            "last_attempt_at": "2026-12-30T19:20:05+00:00",
+            "last_success_at": "2026-12-30T19:20:05+00:00",
+            "next_check_at": "2026-12-31T01:20:05+00:00"
           },
           "4fedef12f6e6d6fd4ccc62dc": {
             "members": {
@@ -485,18 +537,18 @@
               "p-95d2dae8-8136-41cc-af8a-60447bb2281a": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:42+00:00",
-            "last_success_at": "2026-12-30T13:03:42+00:00",
-            "next_check_at": "2026-12-30T19:03:42+00:00"
+            "last_attempt_at": "2026-12-30T19:20:05+00:00",
+            "last_success_at": "2026-12-30T19:20:05+00:00",
+            "next_check_at": "2026-12-31T01:20:05+00:00"
           },
           "4fa65cdfcbca5319d7327ab2": {
             "members": {
               "p-11f72ff7-a013-4711-b466-df8127bec80d": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:43+00:00",
-            "last_success_at": "2026-12-30T13:03:43+00:00",
-            "next_check_at": "2026-12-30T19:03:43+00:00"
+            "last_attempt_at": "2026-12-30T19:20:06+00:00",
+            "last_success_at": "2026-12-30T19:20:06+00:00",
+            "next_check_at": "2026-12-31T01:20:06+00:00"
           },
           "9310fe5dfc4dc817b09ac3ac": {
             "members": {
@@ -512,9 +564,9 @@
               "p-89e40494-578f-4315-bb91-4100ba2f6929": 0
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:36+00:00",
-            "last_success_at": "2026-12-30T13:03:36+00:00",
-            "next_check_at": "2026-12-30T19:03:36+00:00"
+            "last_attempt_at": "2026-12-30T19:19:57+00:00",
+            "last_success_at": "2026-12-30T19:19:57+00:00",
+            "next_check_at": "2026-12-31T01:19:57+00:00"
           },
           "792f5235ac90c8641e0e5a9a": {
             "members": {
@@ -530,18 +582,18 @@
               "p-c62c99d8-afe4-4010-a0ef-53fc084ed921": 12
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:23+00:00",
-            "last_success_at": "2026-12-30T13:03:23+00:00",
-            "next_check_at": "2026-12-30T19:03:23+00:00"
+            "last_attempt_at": "2026-12-30T19:19:39+00:00",
+            "last_success_at": "2026-12-30T19:19:39+00:00",
+            "next_check_at": "2026-12-31T01:19:39+00:00"
           },
           "d667f6205a8de4fa70cbd08c": {
             "members": {
               "p-5caca805-bf45-40ee-8c28-624512fe640c": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:12+00:00",
-            "last_success_at": "2026-12-30T13:04:12+00:00",
-            "next_check_at": "2026-12-30T19:04:12+00:00"
+            "last_attempt_at": "2026-12-30T19:25:35+00:00",
+            "last_success_at": "2026-12-30T19:25:35+00:00",
+            "next_check_at": "2026-12-31T01:25:35+00:00"
           },
           "725862aa9e34349a6f0c9b9f": {
             "members": {
@@ -549,45 +601,45 @@
               "p-93ad6552-db56-4c11-97e0-54f274b6cb7b": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:46+00:00",
-            "last_success_at": "2026-12-30T13:03:46+00:00",
-            "next_check_at": "2026-12-30T19:03:46+00:00"
+            "last_attempt_at": "2026-12-30T19:20:09+00:00",
+            "last_success_at": "2026-12-30T19:20:09+00:00",
+            "next_check_at": "2026-12-31T01:20:09+00:00"
           },
           "85b7b4de5774cd3323371f3b": {
             "members": {
               "p-7d9db757-0ff4-4832-8e47-1861287d0b0f": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:25+00:00",
-            "last_success_at": "2026-12-30T13:03:25+00:00",
-            "next_check_at": "2026-12-30T19:03:25+00:00"
+            "last_attempt_at": "2026-12-30T19:19:42+00:00",
+            "last_success_at": "2026-12-30T19:19:42+00:00",
+            "next_check_at": "2026-12-31T01:19:42+00:00"
           },
           "90f6ccb35cb78180bc4c3e96": {
             "members": {
               "p-4cdaa4af-82f2-4025-b34e-574c80a10f9f": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:36+00:00",
-            "last_success_at": "2026-12-30T13:03:36+00:00",
-            "next_check_at": "2026-12-30T19:03:36+00:00"
+            "last_attempt_at": "2026-12-30T19:19:57+00:00",
+            "last_success_at": "2026-12-30T19:19:57+00:00",
+            "next_check_at": "2026-12-31T01:19:57+00:00"
           },
           "64fd1062e36e6dbaf729d68a": {
             "members": {
               "p-85788fbf-28ec-422a-bb16-b627987f3fb4": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:12+00:00",
-            "last_success_at": "2026-12-30T13:04:12+00:00",
-            "next_check_at": "2026-12-30T19:04:12+00:00"
+            "last_attempt_at": "2026-12-30T19:25:35+00:00",
+            "last_success_at": "2026-12-30T19:25:35+00:00",
+            "next_check_at": "2026-12-31T01:25:35+00:00"
           },
           "aaef8726a6ed1f5e05f369d2": {
             "members": {
               "p-403930cf-154c-4985-a680-97a768fbd595": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:04:10+00:00",
-            "last_success_at": "2026-12-30T13:04:10+00:00",
-            "next_check_at": "2026-12-30T19:04:10+00:00"
+            "last_attempt_at": "2026-12-30T19:25:33+00:00",
+            "last_success_at": "2026-12-30T19:25:33+00:00",
+            "next_check_at": "2026-12-31T01:25:33+00:00"
           },
           "7bcbf25b0112ebb2034c19e0": {
             "members": {
@@ -603,27 +655,27 @@
               "p-882f5095-1c86-47c9-b30f-070a59fb5964": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:42+00:00",
-            "last_success_at": "2026-12-30T13:03:42+00:00",
-            "next_check_at": "2026-12-30T19:03:42+00:00"
+            "last_attempt_at": "2026-12-30T19:20:05+00:00",
+            "last_success_at": "2026-12-30T19:20:05+00:00",
+            "next_check_at": "2026-12-31T01:20:05+00:00"
           },
           "2dc744d6a9cc7e6fee3b6ec7": {
             "members": {
               "p-14f0efbb-4d12-45c2-98b6-b11bed4f8405": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:31+00:00",
-            "last_success_at": "2026-12-30T13:03:31+00:00",
-            "next_check_at": "2026-12-30T19:03:31+00:00"
+            "last_attempt_at": "2026-12-30T19:19:50+00:00",
+            "last_success_at": "2026-12-30T19:19:50+00:00",
+            "next_check_at": "2026-12-31T01:19:50+00:00"
           },
           "db0c764963f35e5ea7d64c1a": {
             "members": {
               "p-b5b862b3-35b6-4a3b-87bc-602409f340f8": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:43+00:00",
-            "last_success_at": "2026-12-30T13:03:43+00:00",
-            "next_check_at": "2026-12-30T19:03:43+00:00"
+            "last_attempt_at": "2026-12-30T19:20:06+00:00",
+            "last_success_at": "2026-12-30T19:20:06+00:00",
+            "next_check_at": "2026-12-31T01:20:06+00:00"
           },
           "1f7443de468e6c1e7af1be2d": {
             "members": {
@@ -631,27 +683,27 @@
               "p-ba3838cf-b999-4764-b449-d9d73912bb02": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:37+00:00",
-            "last_success_at": "2026-12-30T13:03:37+00:00",
-            "next_check_at": "2026-12-30T19:03:37+00:00"
+            "last_attempt_at": "2026-12-30T19:19:58+00:00",
+            "last_success_at": "2026-12-30T19:19:58+00:00",
+            "next_check_at": "2026-12-31T01:19:58+00:00"
           },
           "bdbd4181dedc7bc221c54985": {
             "members": {
               "p-b2f9fc89-652e-4862-8d30-f973dcec5215": 13
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:44+00:00",
-            "last_success_at": "2026-12-30T13:03:44+00:00",
-            "next_check_at": "2026-12-30T19:03:44+00:00"
+            "last_attempt_at": "2026-12-30T19:20:08+00:00",
+            "last_success_at": "2026-12-30T19:20:08+00:00",
+            "next_check_at": "2026-12-31T01:20:08+00:00"
           },
           "aa7dcb4732ea5ed7056c7e2a": {
             "members": {
               "p-c263c5a6-b2b8-446a-b380-55d530629551": 47
             },
             "failures": 0,
-            "last_attempt_at": "2026-12-30T13:03:37+00:00",
-            "last_success_at": "2026-12-30T13:03:37+00:00",
-            "next_check_at": "2026-12-30T19:03:37+00:00"
+            "last_attempt_at": "2026-12-30T19:19:58+00:00",
+            "last_success_at": "2026-12-30T19:19:58+00:00",
+            "next_check_at": "2026-12-31T01:19:58+00:00"
           },
           "2b37fe44065abd7aa7faa48f": {
             "members": {
@@ -675,10 +727,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-30T19:02:11+00:00",
-          "calendars_read": 19,
-          "calendars_reused": 48,
-          "next_check_at": "2026-12-30T19:03:23+00:00"
+          "planned_at": "2026-12-30T19:19:38+00:00",
+          "calendars_read": 44,
+          "calendars_reused": 23,
+          "next_check_at": "2026-12-30T19:35:21+00:00"
         }
       }
     },
@@ -695,36 +747,51 @@
         "p-47bbeba1-c04c-42b3-be12-9c4834885cbd",
         "p-0167707f-f560-4aea-ada1-2df59b4a2b4d"
       ],
-      "fixtures_checked_at": "2026-12-30T19:02:11+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:38+00:00",
       "fixtures_status": "error",
       "fixtures_groups_checked": 0,
       "fixtures_groups_total": 13,
       "fixtures_failed_groups": [
-        "lp-30603",
-        "lp-63518",
-        "wana-949302",
-        "34788204",
-        "34032"
+        "40788987",
+        "25685008",
+        "33960",
+        "33091",
+        "44581",
+        "54319905",
+        "28484298",
+        "34028"
       ],
       "fixtures_errors": [
         {
-          "team": "Sant Andreu Barca B",
-          "error": "El editor solicita una verificación; no se repite la consulta"
-        },
-        {
-          "team": "Canyelles A.E. B",
-          "error": "Suscripciones pausadas hasta 2026-12-30T19:07:04.542340+00:00; se respetará la espera entre ejecuciones"
-        },
-        {
-          "team": "Club Polidet Vallès Esportiu",
-          "error": "El editor ha limitado las consultas; se reintentará más adelante"
-        },
-        {
-          "team": "FUNDACIÓ P. F.BASE REUS \"A\"",
+          "team": "ESCOLA DE FUTBOL STOITCHKOV-RACING SARRIA  \"A\"",
           "error": "HTTP Error 403: Forbidden"
         },
         {
-          "team": "MOLLERUSSA C.F.J. \"A\"",
+          "team": "GIMNASTIC TARRAGONA, C. \"C\"",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "SAN MAURO, U.D. \"A\"",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "RIUDEBITLLES, C.E. \"A\"",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "UNIO F. BASE JABAC I TERRASSA A",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "MANRESA, C.E. \"A\"",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "AQUA HOTEL FUTBOL CLUB \"B\"",
+          "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
+        },
+        {
+          "team": "CERDANYOLA VALLES, F.C.  \"B\"",
           "error": "El respaldo ha limitado esta consulta; se reintentará más adelante"
         }
       ],
@@ -752,7 +819,7 @@
       "fixtures_updated_at": "2026-12-20T22:18:04+00:00",
       "fixtures_last_success": "2026-12-10T11:49:31+00:00",
       "fixtures_interrupted": false,
-      "fixtures_wana_retry_after": "2026-12-30T19:07:04.542340+00:00",
+      "fixtures_wana_retry_after": "2026-12-30T19:24:17.820738+00:00",
       "fixtures_wana_subscription_pauses": {
         "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-28T20:07:10.445292+00:00",
         "https://wanafutbol.com/equipo/aqua-hotel-futbol-club-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T07:53:04.244857+00:00",
@@ -761,7 +828,7 @@
         "https://wanafutbol.com/equipo/fundacio-pf-base-reus-lliga-nacional-juvenil-a/calendario.ics": "2026-12-28T11:22:05.197657+00:00",
         "https://wanafutbol.com/equipo/mollerussa-cfj-preferent-juvenils-a/calendario.ics": "2026-12-21T03:37:19.984290+00:00",
         "https://wanafutbol.com/equipo/fc-cerdanyola-valles-juvenil-primera-divisio-b/calendario.ics": "2026-12-20T02:06:48.902437+00:00",
-        "https://wanafutbol.com/equipo/escola-de-futbol-stoitchkov-racing-sarria-juvenil-primera-divisio-a/calendario.ics": "2026-12-30T13:08:00.657150+00:00",
+        "https://wanafutbol.com/equipo/escola-de-futbol-stoitchkov-racing-sarria-juvenil-primera-divisio-a/calendario.ics": "2026-12-30T19:24:17.820738+00:00",
         "https://wanafutbol.com/equipo/gimnastic-de-tarragona-preferent-juvenils-c/calendario.ics": "2026-12-17T10:09:36.458833+00:00",
         "https://wanafutbol.com/equipo/sant-andreu-de-la-barca-agrup-quarta-catalana-b/calendario.ics": "2026-12-30T19:07:04.542340+00:00",
         "https://wanafutbol.com/equipo/canyelles-assoc-esp-cf-quarta-catalana-b/calendario.ics": "2026-12-30T12:36:44.178516+00:00",
@@ -776,9 +843,9 @@
               "p-03234e3c-6d9f-4b31-9419-37a847dbb87f": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:16+00:00",
+            "last_attempt_at": "2026-12-30T19:19:32+00:00",
             "last_success_at": "2026-12-20T22:17:57+00:00",
-            "next_check_at": "2026-12-30T19:03:16+00:00"
+            "next_check_at": "2026-12-31T01:19:32+00:00"
           },
           "e62605c1a2a154f7eab8f259": {
             "members": {
@@ -786,27 +853,27 @@
               "p-aff68b7c-2a35-4445-b3d4-359e57a188d8": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:19+00:00",
+            "last_attempt_at": "2026-12-30T19:19:35+00:00",
             "last_success_at": "2026-12-20T22:18:00+00:00",
-            "next_check_at": "2026-12-30T19:03:19+00:00"
+            "next_check_at": "2026-12-31T01:19:35+00:00"
           },
           "667320dfd1ec247411bf5e96": {
             "members": {
               "p-4fb1ed37-b9b6-4449-b6c9-38e8c743c5e7": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:08+00:00",
+            "last_attempt_at": "2026-12-30T19:19:24+00:00",
             "last_success_at": "2026-12-20T19:16:06+00:00",
-            "next_check_at": "2026-12-30T19:03:08+00:00"
+            "next_check_at": "2026-12-31T01:19:24+00:00"
           },
           "9547f55bff1cc2114d1452b7": {
             "members": {
               "p-72d92a3a-e17a-4855-81e9-1a68effac7d5": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:11+00:00",
+            "last_attempt_at": "2026-12-30T19:19:27+00:00",
             "last_success_at": "2026-12-20T19:16:10+00:00",
-            "next_check_at": "2026-12-30T19:03:11+00:00"
+            "next_check_at": "2026-12-31T01:19:27+00:00"
           },
           "5c7143d5634f25ef9acfcc21": {
             "members": {
@@ -831,27 +898,27 @@
               "p-dd36db37-f4e0-4936-98b9-0dcdff256637": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:21+00:00",
+            "last_attempt_at": "2026-12-30T19:19:38+00:00",
             "last_success_at": "2026-12-20T22:18:04+00:00",
-            "next_check_at": "2026-12-30T19:03:21+00:00"
+            "next_check_at": "2026-12-31T01:19:38+00:00"
           },
           "8e8155cc3c83a142f6b3760e": {
             "members": {
               "p-f0996160-75ef-4861-813b-4e2c2d6313c1": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:03+00:00",
+            "last_attempt_at": "2026-12-30T19:19:19+00:00",
             "last_success_at": "2026-12-20T19:16:02+00:00",
-            "next_check_at": "2026-12-30T19:03:03+00:00"
+            "next_check_at": "2026-12-31T01:19:19+00:00"
           },
           "cf85b261253f4293b8d271fd": {
             "members": {
               "p-d1cf2c76-74bc-40f9-8d4a-3986fe4dacc1": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:05+00:00",
+            "last_attempt_at": "2026-12-30T19:19:21+00:00",
             "last_success_at": "2026-12-20T19:16:03+00:00",
-            "next_check_at": "2026-12-30T19:03:05+00:00"
+            "next_check_at": "2026-12-31T01:19:21+00:00"
           },
           "ed56d11092501fcd4c1c4256": {
             "members": {
@@ -874,9 +941,9 @@
               "aleix-camarasa-oros": 0
             },
             "failures": 5,
-            "last_attempt_at": "2026-12-30T13:03:13+00:00",
+            "last_attempt_at": "2026-12-30T19:19:30+00:00",
             "last_success_at": "2026-12-20T19:16:12+00:00",
-            "next_check_at": "2026-12-30T19:03:13+00:00"
+            "next_check_at": "2026-12-31T01:19:30+00:00"
           },
           "9394ea341a82fa94880d728e": {
             "members": {
@@ -890,10 +957,10 @@
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-30T19:02:03+00:00",
-          "calendars_read": 5,
-          "calendars_reused": 8,
-          "next_check_at": "2026-12-30T19:03:03+00:00"
+          "planned_at": "2026-12-30T19:19:15+00:00",
+          "calendars_read": 8,
+          "calendars_reused": 5,
+          "next_check_at": "2026-12-31T01:02:04+00:00"
         }
       }
     },
@@ -914,12 +981,44 @@
         "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4",
         "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83"
       ],
-      "fixtures_checked_at": "2026-12-30T19:02:03+00:00",
-      "fixtures_status": "ok",
-      "fixtures_groups_checked": 9,
+      "fixtures_checked_at": "2026-12-30T19:19:15+00:00",
+      "fixtures_status": "partial",
+      "fixtures_groups_checked": 3,
       "fixtures_groups_total": 9,
-      "fixtures_failed_groups": [],
-      "fixtures_errors": [],
+      "fixtures_failed_groups": [
+        "14472340",
+        "14448990",
+        "56859",
+        "34067",
+        "24069902",
+        "56738"
+      ],
+      "fixtures_errors": [
+        {
+          "team": "CLUB DEPORTIVO ESCUELA FORMATIVA DE FUTBOL JUMILLA",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "UCAM UNIVERSIDAD CATOLICA DE MURCIA C.F.",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "ARCHENA FC CREAMUR",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "CD PUEBLA DE SOTO",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "UNION MOLINENSE C.F.",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        },
+        {
+          "team": "UNION MOLINENSE C.F.",
+          "error": "La fuente no permite completar la consulta pública de navegador: La fuente no entrega contenido deportivo tras esperar el documento público "
+        }
+      ],
       "fixtures_updated_at": "2026-12-30T19:02:03+00:00",
       "fixtures_last_success": "2026-12-30T19:02:03+00:00",
       "fixtures_backup_groups": [],
@@ -931,38 +1030,38 @@
               "p-b2dd7482-24e2-4895-b761-d6e63264da85": 0,
               "p-787af8bf-494e-43a7-8f50-97c240e4efd6": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:15+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:18:18+00:00",
             "last_success_at": "2026-12-30T13:02:15+00:00",
-            "next_check_at": "2026-12-30T19:02:15+00:00"
+            "next_check_at": "2026-12-30T19:48:18+00:00"
           },
           "7090e4421617ba1d009c6a70": {
             "members": {
               "p-15a79cbf-3b9b-42f0-9f3e-8916c071f814": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:23+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:18:41+00:00",
             "last_success_at": "2026-12-30T13:02:23+00:00",
-            "next_check_at": "2026-12-30T19:02:23+00:00"
+            "next_check_at": "2026-12-30T19:48:41+00:00"
           },
           "715be970c7e72b932fec513b": {
             "members": {
               "p-093e1f03-53b8-4c04-8315-c64a44760528": 0,
               "p-34d1ab4d-76f4-4a20-ac2e-9f1503e1c7b4": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:31+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:18:52+00:00",
             "last_success_at": "2026-12-30T13:02:31+00:00",
-            "next_check_at": "2026-12-30T19:02:31+00:00"
+            "next_check_at": "2026-12-30T19:48:52+00:00"
           },
           "005a5dc5123ed5f5315ef254": {
             "members": {
               "p-7ea22551-e0c5-40aa-83d3-5cbc7b30ac83": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:47+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:19:15+00:00",
             "last_success_at": "2026-12-30T13:02:47+00:00",
-            "next_check_at": "2026-12-30T19:02:47+00:00"
+            "next_check_at": "2026-12-30T19:49:15+00:00"
           },
           "dbd22292073ee4cb487c433a": {
             "members": {
@@ -995,28 +1094,28 @@
             "members": {
               "iker-piqueras-mora": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:39+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:19:04+00:00",
             "last_success_at": "2026-12-30T13:02:39+00:00",
-            "next_check_at": "2026-12-30T19:02:39+00:00"
+            "next_check_at": "2026-12-30T19:49:04+00:00"
           },
           "0fc0c91aba809abcb583a95d": {
             "members": {
               "p-8ac9c7af-8a26-4557-bb6a-b06d1839d624": 0
             },
-            "failures": 0,
-            "last_attempt_at": "2026-12-30T13:02:23+00:00",
+            "failures": 1,
+            "last_attempt_at": "2026-12-30T19:18:30+00:00",
             "last_success_at": "2026-12-30T13:02:23+00:00",
-            "next_check_at": "2026-12-30T19:02:23+00:00"
+            "next_check_at": "2026-12-30T19:48:30+00:00"
           }
         }
       },
       "fixtures_refresh_schedule": {
         "regional": {
-          "planned_at": "2026-12-30T19:01:36+00:00",
-          "calendars_read": 3,
-          "calendars_reused": 6,
-          "next_check_at": "2026-12-30T19:02:15+00:00"
+          "planned_at": "2026-12-30T19:16:51+00:00",
+          "calendars_read": 6,
+          "calendars_reused": 3,
+          "next_check_at": "2026-12-30T19:48:18+00:00"
         }
       }
     },
@@ -1033,7 +1132,7 @@
         "p-719be684-ca03-49dd-994d-c16b2a6a27c3"
       ],
       "retry_after": "2026-12-30T18:32:03+00:00",
-      "fixtures_checked_at": "2026-12-30T19:03:04+00:00",
+      "fixtures_checked_at": "2026-12-30T18:31:57+00:00",
       "fixtures_status": "backup",
       "fixtures_failed_groups": [
         "905431882",
@@ -1601,15 +1700,15 @@
       },
       "fixtures_refresh_schedule": {
         "official": {
-          "planned_at": "2026-12-30T19:02:25+00:00",
+          "planned_at": "2026-12-30T19:25:35+00:00",
           "calendars_read": 0,
           "calendars_reused": 24,
           "next_check_at": "2026-12-31T00:31:56+00:00"
         },
         "backup": {
-          "planned_at": "2026-12-30T19:02:25+00:00",
-          "calendars_read": 30,
-          "calendars_reused": 3,
+          "planned_at": "2026-12-30T19:25:35+00:00",
+          "calendars_read": 0,
+          "calendars_reused": 33,
           "next_check_at": "2026-12-31T00:31:57+00:00"
         }
       }
@@ -2130,7 +2229,7 @@
       "source": "https://www.rffm.es/fichajugador/22525302",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:30:56+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:36+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:57+00:00",
       "team_id": "1075",
       "competition_id": "26737718",
       "group_id": "26737720",
@@ -2187,7 +2286,7 @@
       "source": "https://www.rffm.es/fichajugador/6970556",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:30:59+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "1594",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -2301,7 +2400,7 @@
       "source": "https://www.rffm.es/fichajugador/15094419",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:05+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:23+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:39+00:00",
       "team_id": "13562968",
       "competition_id": "26738300",
       "group_id": "26738312",
@@ -2358,7 +2457,7 @@
       "source": "https://www.rffm.es/fichajugador/14602204",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:09+00:00",
-      "fixtures_checked_at": "2026-12-30T19:02:25+00:00",
+      "fixtures_checked_at": "2026-12-30T19:25:35+00:00",
       "team_id": "2278108",
       "competition_id": "26737701",
       "group_id": "26737705",
@@ -2467,7 +2566,7 @@
       "source": "https://www.rffm.es/fichajugador/27341426",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:10+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:46+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:09+00:00",
       "team_id": "12325489",
       "competition_id": "26737718",
       "group_id": "26737722",
@@ -2524,7 +2623,7 @@
       "source": "https://www.rffm.es/fichajugador/27492835",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:13+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:46+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:09+00:00",
       "team_id": "12325489",
       "competition_id": "26737718",
       "group_id": "26737722",
@@ -2584,7 +2683,7 @@
       "source": "https://www.rffm.es/fichajugador/4641104",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:14+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:24+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:41+00:00",
       "team_id": "3353735",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -2641,7 +2740,7 @@
       "source": "https://www.rffm.es/fichajugador/4527452",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:16+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:25+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:42+00:00",
       "team_id": "334388",
       "competition_id": "26737701",
       "group_id": "26737705",
@@ -2698,7 +2797,7 @@
       "source": "https://www.rffm.es/fichajugador/19581798",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:18+00:00",
-      "fixtures_checked_at": "2026-12-30T19:02:18+00:00",
+      "fixtures_checked_at": "2026-12-30T19:25:35+00:00",
       "team_id": "2365",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -2807,7 +2906,7 @@
       "source": "https://www.rffm.es/fichajugador/6473404",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:20+00:00",
-      "fixtures_checked_at": "2026-12-30T13:35:56+00:00",
+      "fixtures_checked_at": "2026-12-30T19:25:33+00:00",
       "team_id": "24016238",
       "competition_id": "26737724",
       "group_id": "26737728",
@@ -2915,7 +3014,7 @@
       "source": "https://www.rffm.es/fichajugador/19919662",
       "provider": "federation",
       "stats_attempted_at": "2026-12-29T20:31:22+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:42+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:05+00:00",
       "team_id": "2129",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -3081,7 +3180,7 @@
       "source": "https://www.rffm.es/fichajugador/9756185",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:18+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:36+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:57+00:00",
       "team_id": "1795",
       "competition_id": "26738047",
       "group_id": "26738048",
@@ -3138,7 +3237,7 @@
       "source": "https://www.rffm.es/fichajugador/6681928",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:20+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:31+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:50+00:00",
       "team_id": "1231",
       "competition_id": "26737724",
       "group_id": "27173681",
@@ -3195,7 +3294,7 @@
       "source": "https://www.rffm.es/fichajugador/13166672",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:22+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:43+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:06+00:00",
       "team_id": "2728963",
       "competition_id": "26737718",
       "group_id": "26890632",
@@ -3252,7 +3351,7 @@
       "source": "https://www.rffm.es/fichajugador/14982948",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:24+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:37+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:58+00:00",
       "team_id": "850571",
       "competition_id": "26737742",
       "group_id": "26737750",
@@ -3309,7 +3408,7 @@
       "source": "https://www.rffm.es/fichajugador/9545778",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:26+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:37+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:58+00:00",
       "team_id": "850571",
       "competition_id": "26737742",
       "group_id": "26737750",
@@ -3422,7 +3521,7 @@
       "source": "https://www.rffm.es/fichajugador/14205619",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:21:34+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:44+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:08+00:00",
       "team_id": "689",
       "competition_id": "26737742",
       "group_id": "26737745",
@@ -3819,7 +3918,7 @@
       "source": "https://www.rffm.es/fichajugador/22003423",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:18+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:37+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:58+00:00",
       "team_id": "2733676",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -3933,7 +4032,7 @@
       "source": "https://www.rffm.es/fichajugador/9956559",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:21+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:24+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:41+00:00",
       "team_id": "3353735",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -4218,7 +4317,7 @@
       "source": "https://www.rffm.es/fichajugador/4396066",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:29+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:30+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:48+00:00",
       "team_id": "371",
       "competition_id": "26737718",
       "group_id": "26737723",
@@ -4275,7 +4374,7 @@
       "source": "https://www.rffm.es/fichajugador/3001042",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:31+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:33+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:52+00:00",
       "team_id": "349789",
       "competition_id": "26737706",
       "group_id": "26737714",
@@ -4503,7 +4602,7 @@
       "source": "https://www.rffm.es/fichajugador/14351875",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:37+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "680102",
       "competition_id": "26738047",
       "group_id": "26738048",
@@ -4560,7 +4659,7 @@
       "source": "https://www.rffm.es/fichajugador/9053418",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:39+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:40+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:01+00:00",
       "team_id": "47",
       "competition_id": "26737718",
       "group_id": "26890632",
@@ -4617,7 +4716,7 @@
       "source": "https://www.rffm.es/fichajugador/9649030",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:40+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:24+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:41+00:00",
       "team_id": "3353735",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -4674,7 +4773,7 @@
       "source": "https://www.rffm.es/fichajugador/3810873",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:41+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:40+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:01+00:00",
       "team_id": "1175",
       "competition_id": "26737715",
       "group_id": "26737716",
@@ -4731,7 +4830,7 @@
       "source": "https://www.rffm.es/fichajugador/8426900",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:43+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:40+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:01+00:00",
       "team_id": "47",
       "competition_id": "26737718",
       "group_id": "26890632",
@@ -4788,7 +4887,7 @@
       "source": "https://www.rffm.es/fichajugador/8415869",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:43+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "1630",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -4902,7 +5001,7 @@
       "source": "https://www.rffm.es/fichajugador/14497318",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:47+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:40+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:01+00:00",
       "team_id": "47",
       "competition_id": "26737718",
       "group_id": "26890632",
@@ -5016,7 +5115,7 @@
       "source": "https://www.rffm.es/fichajugador/4488190",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:49+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "2128",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5073,7 +5172,7 @@
       "source": "https://www.rffm.es/fichajugador/19582123",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:50+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "1594",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5187,7 +5286,7 @@
       "source": "https://www.rffm.es/fichajugador/23526744",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:52+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:26+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:44+00:00",
       "team_id": "24010138",
       "competition_id": "26737706",
       "group_id": "26737710",
@@ -5244,7 +5343,7 @@
       "source": "https://www.rffm.es/fichajugador/9901326",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:55+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:40+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:01+00:00",
       "team_id": "47",
       "competition_id": "26737718",
       "group_id": "26890632",
@@ -5358,7 +5457,7 @@
       "source": "https://www.rffm.es/fichajugador/14284757",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:56+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "73",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5415,7 +5514,7 @@
       "source": "https://www.rffm.es/fichajugador/9021963",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:58+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "73",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5472,7 +5571,7 @@
       "source": "https://www.rffm.es/fichajugador/19694950",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:22:58+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:28+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:45+00:00",
       "team_id": "534532",
       "competition_id": "26737706",
       "group_id": "26737711",
@@ -5529,7 +5628,7 @@
       "source": "https://www.rffm.es/fichajugador/13161910",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:00+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:29+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:47+00:00",
       "team_id": "60",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5643,7 +5742,7 @@
       "source": "https://www.rffm.es/fichajugador/4195706",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:02+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:34+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:53+00:00",
       "team_id": "1594",
       "competition_id": "26738130",
       "group_id": "26738131",
@@ -5700,7 +5799,7 @@
       "source": "https://www.rffm.es/fichaequipo/1032378",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:03+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:39+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:00+00:00",
       "team_id": "1032378",
       "competition_id": "26737718",
       "group_id": "26890633",
@@ -5858,7 +5957,7 @@
       "source": "https://www.rffm.es/fichajugador/19287319",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:05+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:41+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:03+00:00",
       "team_id": "8959584",
       "competition_id": "26737887",
       "group_id": "26737889",
@@ -5915,7 +6014,7 @@
       "source": "https://www.rffm.es/fichajugador/15210635",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:06+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:35+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:55+00:00",
       "team_id": "818",
       "competition_id": "26737718",
       "group_id": "26737720",
@@ -6086,7 +6185,7 @@
       "source": "https://www.rffm.es/fichajugador/12288234",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:09+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:42+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:05+00:00",
       "team_id": "466623",
       "competition_id": "26737768",
       "group_id": "26737801",
@@ -6200,7 +6299,7 @@
       "source": "https://www.rffm.es/fichajugador/21948896",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:11+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:42+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:05+00:00",
       "team_id": "1246",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -6257,7 +6356,7 @@
       "source": "https://www.rffm.es/fichajugador/21223177",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:11+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:43+00:00",
+      "fixtures_checked_at": "2026-12-30T19:20:06+00:00",
       "team_id": "467145",
       "competition_id": "26737715",
       "group_id": "26737717",
@@ -6371,7 +6470,7 @@
       "source": "https://www.rffm.es/fichajugador/9194367",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T07:23:13+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:36+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:57+00:00",
       "team_id": "3347198",
       "competition_id": "26737715",
       "group_id": "26737716",
@@ -6485,7 +6584,7 @@
       "source": "https://www.rffm.es/fichaequipo/3353735",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T15:04:07+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:24+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:41+00:00",
       "team_id": "3353735",
       "competition_id": "26737715",
       "group_id": "26834942",
@@ -6529,7 +6628,7 @@
       "source": "https://www.rffm.es/fichaequipo/1075",
       "provider": "federation",
       "stats_attempted_at": "2026-12-30T16:33:10+00:00",
-      "fixtures_checked_at": "2026-12-30T13:03:36+00:00",
+      "fixtures_checked_at": "2026-12-30T19:19:57+00:00",
       "team_id": "1075",
       "competition_id": "26737718",
       "group_id": "26737720",
@@ -89203,9 +89302,9 @@
       ],
       "away_player_ids": [],
       "is_internal_matchup": false,
-      "schedule_checked_at": "2026-12-30T13:04:12+00:00",
+      "schedule_checked_at": "2026-12-30T19:25:35+00:00",
       "schedule_status": "ok",
-      "updated_at": "2026-12-30T13:04:12+00:00",
+      "updated_at": "2026-12-30T19:25:35+00:00",
       "participation_checked_at": {},
       "participation_attempted_at": {},
       "participation_source": {}
