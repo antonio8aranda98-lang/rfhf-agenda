@@ -2,21 +2,14 @@
   "schema_version": 1,
   "resolver_version": 18,
   "revision": 70,
-  "checked_at": "2026-12-30T03:46:11+00:00",
+  "checked_at": "2026-12-30T04:01:58+00:00",
   "players": [
     {
-      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
       "state": "pending",
-      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
-      "checked_at": "2026-12-30T03:46:07+00:00",
-      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
-    },
-    {
-      "id": "p-ad2f09cb-4249-4170-859f-0afe3cc8486e",
-      "state": "pending",
-      "message": "La FFCV ha solicitado una pausa hasta 30/12 05:46 (hora de Madrid); se reintentará automáticamente.",
-      "checked_at": "2026-12-30T03:46:11+00:00",
-      "control_fingerprint": "1342976c19e5b1193f6388d8dcff7a733a634fa9b4d5e39edc879d1be1bd17a8"
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-30T04:01:58+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
     },
     {
       "id": "jorge-martin-andres",
@@ -362,6 +355,13 @@
       "state": "verified"
     },
     {
+      "id": "p-b26a4868-f958-4714-b575-feeeadd6de2b",
+      "state": "pending",
+      "message": "No se identifica un único jugador con ese nombre completo en la plantilla. Revisa apellidos y equipo; el alta queda pendiente.",
+      "checked_at": "2026-12-30T03:46:07+00:00",
+      "control_fingerprint": "8c9f546ff84a0fd067909f24f7438f3950450865e9f372315bc696c011f2dce0"
+    },
+    {
       "id": "p-72d92a3a-e17a-4855-81e9-1a68effac7d5",
       "state": "verified"
     },
@@ -418,14 +418,6 @@
       "control_fingerprint": "4c04414587cb7d31a29caa91cf7034938878f555fb96f774c3b4512b74315969",
       "priority_calendar": false,
       "calendar_attempted_at": "2026-12-29T23:47:07+00:00"
-    },
-    {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
-      "state": "pending",
-      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-30T03:03:14+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
-      "waiting_priority": true
     },
     {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
@@ -795,9 +787,15 @@
       "message": "La fuente oficial no está disponible. Volveremos a intentarlo automáticamente.",
       "checked_at": "2026-12-29T23:03:35+00:00",
       "control_fingerprint": "c02c5f9750672d6927985f5c7037d27a7edee52f597fced204521b6c33377262"
+    },
+    {
+      "id": "p-ad2f09cb-4249-4170-859f-0afe3cc8486e",
+      "state": "pending",
+      "message": "La FFCV ha solicitado una pausa hasta 30/12 05:46 (hora de Madrid); se reintentará automáticamente.",
+      "checked_at": "2026-12-30T03:46:11+00:00",
+      "control_fingerprint": "1342976c19e5b1193f6388d8dcff7a733a634fa9b4d5e39edc879d1be1bd17a8"
     }
   ],
-  "valencia_retry_after": "2026-12-30T04:46:11+00:00",
   "wana_retry_after": "2026-12-30T02:21:50.854774+00:00",
   "wana_subscription_pauses": {
     "https://wanafutbol.com/equipo/ce-manresa-preferent-cadet-s16-a/calendario.ics": "2026-12-28T20:07:10.445292+00:00",
@@ -815,6 +813,6 @@
     "https://wanafutbol.com/equipo/club-polidet-valles-esportiu-juvenil-segona-divisio-a/calendario.ics": "2026-12-20T04:06:59.330024+00:00"
   },
   "wana_access_status": "verification_required",
-  "intake_mode": "backfill",
+  "intake_mode": "priority",
   "intake_ids": []
 }
