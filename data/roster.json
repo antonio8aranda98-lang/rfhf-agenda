@@ -91,7 +91,7 @@
       "federation": "madrid",
       "collaborator": "Jesus Sanchez",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "senior"
     },
     {
@@ -110,7 +110,7 @@
       "federation": "madrid",
       "collaborator": "Jesus Sanchez",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "senior"
     },
     {
@@ -186,7 +186,7 @@
       "federation": "madrid",
       "collaborator": "Rafael Fernandez",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil"
     },
     {
@@ -1854,7 +1854,7 @@
       "federation": "valencia",
       "collaborator": "Carlos Baena",
       "match_duration": 90,
-      "active": true,
+      "active": false,
       "age_category": "juvenil"
     },
     {
@@ -3168,5 +3168,5 @@
       "identity_revision": 52
     }
   ],
-  "registry_revision": 70
+  "registry_revision": 71
 }

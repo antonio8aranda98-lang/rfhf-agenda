@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "resolver_version": 18,
-  "revision": 70,
-  "checked_at": "2026-12-30T23:32:15+00:00",
+  "revision": 71,
+  "checked_at": "2027-01-01T22:08:40+00:00",
   "players": [
     {
-      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "id": "p-118fe890-e5d6-418a-88a4-7aae18a02a69",
       "state": "pending",
       "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
-      "checked_at": "2026-12-30T23:32:15+00:00",
-      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a"
+      "checked_at": "2027-01-01T22:08:40+00:00",
+      "control_fingerprint": "3971c723db86a5ff251df120f2b7bc09904255677a4850bb0a851a1ba1c68df0"
     },
     {
       "id": "jorge-martin-andres",
@@ -29,11 +29,11 @@
     },
     {
       "id": "p-77a08f82-34fb-41ad-b85f-9352b3d85c33",
-      "state": "verified"
+      "state": "inactive"
     },
     {
       "id": "p-8acf6ddf-05eb-4793-bb03-cba682fff94a",
-      "state": "verified"
+      "state": "inactive"
     },
     {
       "id": "p-d6faacef-21ed-421e-a5bb-93e15b1afbf8",
@@ -57,7 +57,7 @@
     },
     {
       "id": "p-17fcaae5-2cd1-42dc-86cc-c522343ebd2f",
-      "state": "verified"
+      "state": "inactive"
     },
     {
       "id": "p-c0bd3ebe-c26b-465b-af61-f8d8e2e8c592",
@@ -420,6 +420,14 @@
       "calendar_attempted_at": "2026-12-30T22:17:25+00:00"
     },
     {
+      "id": "p-88cbc730-9eb2-4db3-a8c0-704eb44834fc",
+      "state": "pending",
+      "message": "No se encuentra todavía un equipo oficial que coincida con el club y categoría de Hundra OS. Se reintentará automáticamente.",
+      "checked_at": "2026-12-30T23:32:15+00:00",
+      "control_fingerprint": "f7539930e41dcb399dc7ee58180aeb518323809829b198994460677f363ca58a",
+      "waiting_priority": true
+    },
+    {
       "id": "p-13f88727-f0e1-4050-a4d9-36b1bc6e5527",
       "state": "verified"
     },
@@ -444,7 +452,7 @@
     },
     {
       "id": "p-14fe2d86-4679-4291-b2b2-ea2219f875bd",
-      "state": "verified"
+      "state": "inactive"
     },
     {
       "id": "p-5ab7cf3b-e9d5-4ed0-8ad9-6c20d922b3d0",
